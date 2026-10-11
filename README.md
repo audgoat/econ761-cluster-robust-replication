@@ -64,15 +64,33 @@ The initial repository commit preserves the original Stata files, and is tagged 
 
 ```text
 econ761-cluster-robust-replication/
-├── code/                  # Original Stata replication files
-├── data/                  # Original datasets (not tracked)
-├── output/                # Generated results (not tracked)
-├── guide-readme.txt       # Authors' original documentation
+├── code/
+│   ├── original/         # Authors' original Stata files (unchanged)
+│   ├── replication/      # Our replication and verification scripts
+│   └── extensions/       # Additional inference methods
+├── data/                 # Original datasets (not tracked by Git)
+├── output/
+│   ├── tables/           # Final regression tables and results (tracked)
+│   ├── figures/          # Final figures (tracked)
+│   └── temp/             # Temporary outputs (not tracked)
+├── guide-readme.txt      # Authors' original documentation
 ├── .gitignore
 └── README.md
 ```
 
-Additional directories for extensions and documentation will be created as needed.
+### Code organization
+
+- **`code/original/`** contains the authors' original Stata scripts and supporting files. These files are preserved unchanged.
+- **`code/replication/`** contains our scripts for reproducing, verifying, and documenting the published results.
+- **`code/extensions/`** contains implementations of additional inference procedures, including the proposed two-way cluster-jackknife methods.
+
+### Data and outputs
+
+The original datasets are excluded from Git and must be downloaded separately from the authors' website.
+
+Final tables, figures, and small result files are tracked on GitHub so that both collaborators can inspect the latest results without rerunning every estimation procedure.
+
+Temporary outputs, intermediate datasets, and Stata log files are excluded from version control.
 
 ## 5. Getting Started
 
