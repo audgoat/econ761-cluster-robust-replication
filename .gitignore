@@ -1,19 +1,17 @@
 # Mac system files
 .DS_Store
 
-# Original datasets (download separately)
+# Original datasets
 data/
 
-# Stata temporary and log files
+# Stata logs and temporary files
 *.log
 *.smcl
 *.tmp
-
-# Stata temporary datasets
 __*.dta
 
-# Generated results
-output/
+# Temporary output only
+output/temp/
 
-# Local machine-specific configuration
+# Local machine configuration
 config_local.do
