@@ -19,16 +19,23 @@ set more off
 capture log close
 set linesize 120
 
-local setup 1   // 1 = Audrey, 2 = Maria
+// local setup 1   // 1 = Audrey, 2 = Maria
 
-if `setup' == 1 {
-    global ROOT ///
-        "/Users/audreyruelgauthier/Documents/Code/econ761-cluster-robust-replication"
+// if `setup' == 1 {
+//     global ROOT ///
+//         "/Users/audreyruelgauthier/Documents/Code/econ761-cluster-robust-replication"
+// }
+//
+// else if `setup' == 2 {
+//     global ROOT ///
+//         "/Users/maria/Documents/GitHub/econ761-cluster-robust-replication"
+// }
+
+if "`c(username)'" == "audreyruelgauthier" {
+    global ROOT "/Users/audreyruelgauthier/Documents/Code/econ761-cluster-robust-replication"
 }
-
-else if `setup' == 2 {
-    global ROOT ///
-        "/PATH/TO/econ761-cluster-robust-replication"
+else if "`c(username)'" == "maria" {
+    global ROOT "/Users/maria/Documents/GitHub/econ761-cluster-robust-replication"
 }
 
 cd "$ROOT"
