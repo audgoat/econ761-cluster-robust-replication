@@ -1,0 +1,192 @@
+\documentclass[11pt]{article}
+
+% ---------- Encoding, typography, and page layout ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\onehalfspacing
+
+% ---------- Mathematics, tables, and figures ----------
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{float}
+
+% ---------- Citations, links, and cross-references ----------
+\usepackage[round,authoryear]{natbib}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{0,75,135}
+\usepackage[
+  colorlinks=true,
+  linkcolor=linkblue,
+  citecolor=linkblue,
+  urlcolor=linkblue
+]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+
+% ---------- Repository paths ----------
+% This file belongs in output/paper/.
+\newcommand{\figdir}{../figures}
+\newcommand{\tabdir}{../tables}
+\graphicspath{{../figures/}}
+
+% Useful for regression tables exported by Stata.
+\newcommand{\sym}[1]{\ifmmode^{#1}\else\(^{#1}\)\fi}
+
+% ---------- Paper information ----------
+\title{\textbf{Replication and Extension of}\\
+\textit{Cluster-Robust Inference: A Guide to Empirical Practice}}
+\author{
+  Audrey Ruel-Gauthier\\
+  \href{mailto:audrey.ruelgauthier@mail.mcgill.ca}{audrey.ruelgauthier@mail.mcgill.ca}
+  \and
+  Maria Sedhom\\
+  \href{mailto:maria.sedhom@mail.mcgill.ca}{maria.sedhom@mail.mcgill.ca}
+}
+\date{ECON 761 \quad McGill University\\[0.5em]\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+This paper replicates the principal empirical results in
+\citet{mackinnon_nielsen_webb_2023} and evaluates their robustness to
+alternative approaches to cluster-robust inference. We document the data and
+computational workflow, compare the reproduced estimates with the published
+results, and report the findings from our extensions.
+\end{abstract}
+
+\noindent\textbf{Keywords:} cluster-robust inference; replication; wild cluster bootstrap
+
+\medskip
+\noindent\textbf{JEL codes:} C12; C15; C21; C23
+
+\section{Introduction}
+\label{sec:introduction}
+
+State the paper's research question, explain why the replication is useful,
+and summarize the main replication and extension findings. The target article
+is \citet{mackinnon_nielsen_webb_2023}.
+
+\section{Original Study and Replication Scope}
+\label{sec:scope}
+
+Describe the original study, the results selected for replication, and the
+criteria used to judge whether the replication is successful.
+
+\section{Data and Computational Workflow}
+\label{sec:data}
+
+Describe the data, sample construction, variable definitions, software
+environment, and the sequence of scripts required to reproduce the analysis.
+Note any departures from the original materials.
+
+\section{Replication Results}
+\label{sec:replication}
+
+Compare the reproduced results with the published results. Discuss numerical
+differences, their likely causes, and whether they alter the substantive
+conclusions.
+
+\subsection{Example table}
+
+The following block is ready for a Stata-generated LaTeX fragment saved as
+\texttt{output/tables/example\_table.tex}. Replace the filename and caption
+when the final table is available.
+
+\begin{table}[H]
+  \centering
+  \caption{Example replication results}
+  \label{tab:example}
+  \begin{threeparttable}
+    \IfFileExists{\tabdir/example_table.tex}{
+      \input{\tabdir/example_table.tex}
+    }{
+      \begin{tabular}{lcc}
+        \toprule
+        & Original & Replication \\
+        \midrule
+        Estimate & --- & --- \\
+        Standard error & --- & --- \\
+        \bottomrule
+      \end{tabular}
+    }
+    \begin{tablenotes}\footnotesize
+      \item Notes: Replace this text with the sample, specification, clustering
+      level, and significance conventions used in the final table.
+    \end{tablenotes}
+  \end{threeparttable}
+\end{table}
+
+\subsection{Example figure}
+
+The following block looks for
+\texttt{output/figures/example\_figure.pdf}. PDF is preferred for vector
+graphics; PNG also works after changing the extension.
+
+\begin{figure}[H]
+  \centering
+  \IfFileExists{\figdir/example_figure.pdf}{
+    \includegraphics[width=0.82\textwidth]{\figdir/example_figure.pdf}
+  }{
+    \fbox{\parbox[c][2.25in][c]{0.78\textwidth}{
+      \centering Figure placeholder\\
+      Save the final file as \texttt{output/figures/example\_figure.pdf}.
+    }}
+  }
+  \caption{Example replication figure}
+  \label{fig:example}
+\end{figure}
+
+Reference objects in the text with \verb|\cref{tab:example}| and
+\verb|\cref{fig:example}|; for example, \cref{tab:example,fig:example}.
+
+\section{Extensions and Robustness Checks}
+\label{sec:extensions}
+
+Motivate each extension before presenting it. Useful comparisons may include
+alternative cluster-robust variance estimators, wild cluster bootstrap
+procedures, clustering levels, or sample definitions
+\citep{cameron_miller_2015,cameron_gelbach_miller_2008,mackinnon_webb_2017}.
+
+\section{Discussion}
+\label{sec:discussion}
+
+Explain what the replication confirms, where it differs from the original
+study, and what the extensions contribute. Separate computational
+discrepancies from economically meaningful differences.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Summarize the main findings, limitations, and lessons for empirical practice.
+
+\section*{Data and Code Availability}
+
+All replication code and tracked outputs are organized in the accompanying
+repository. Raw data are excluded from version control where required by the
+repository policy.
+
+\bibliographystyle{apalike}
+\bibliography{references}
+
+\appendix
+
+\section{Additional Results}
+\label{app:additional}
+
+Place supplementary tables, figures, and robustness checks here.
+
+\section{Replication Log}
+\label{app:log}
+
+Record software versions, package versions, execution order, and any manual
+steps needed to reproduce the final output.
+
+\end{document}

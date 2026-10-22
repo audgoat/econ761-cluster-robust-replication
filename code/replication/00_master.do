@@ -7,7 +7,6 @@
 *   2. Defines shared paths, regression controls, and bootstrap settings.
 *   3. Runs the selected replication and extension scripts.
 *
-* Set setup = 1 for Audrey or 2 for Maria.
 * Uncomment the do-file calls below to select which tables to run.
 * Each table script loads its data, resets the seed, and opens its log.
 * Tables, figures, and logs are saved in output/.
@@ -19,17 +18,6 @@ set more off
 capture log close
 set linesize 120
 
-// local setup 1   // 1 = Audrey, 2 = Maria
-
-// if `setup' == 1 {
-//     global ROOT ///
-//         "/Users/audreyruelgauthier/Documents/Code/econ761-cluster-robust-replication"
-// }
-//
-// else if `setup' == 2 {
-//     global ROOT ///
-//         "/Users/maria/Documents/GitHub/econ761-cluster-robust-replication"
-// }
 
 if "`c(username)'" == "audreyruelgauthier" {
     global ROOT "/Users/audreyruelgauthier/Documents/Code/econ761-cluster-robust-replication"
