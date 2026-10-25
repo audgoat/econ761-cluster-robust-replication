@@ -45,7 +45,7 @@ capture mkdir "$TABLES"
 capture mkdir "$FIGURES"
 capture mkdir "$LOGS"
 
-* Shared specification and published replication settings.
+* Shared specification and published replication settings. // Need to confirm below - this was recommended by chatgpt for replication 
 global REP_CONTROLS "black female i.educ i.age i.year i.state"
 global REP_XVARS    "black female"
 global REP_FEVARS   "educ age year state"
