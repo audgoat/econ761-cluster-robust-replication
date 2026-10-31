@@ -94,34 +94,37 @@ Compare the reproduced results with the published results. Discuss numerical
 differences, their likely causes, and whether they alter the substantive
 conclusions.
 
-\subsection{Example table}
+\subsection{Minimum-wage estimates}
 
-The following block is ready for a Stata-generated LaTeX fragment saved as
-\texttt{output/tables/example\_table.tex}. Replace the filename and caption
-when the final table is available.
+\Cref{tab:table1} reports the replicated minimum-wage coefficients and inference
+results for hours worked, employment, and school enrollment.
 
 \begin{table}[H]
   \centering
-  \caption{Example replication results}
-  \label{tab:example}
+  \caption{Replication of the minimum-wage estimates}
+  \label{tab:table1}
+  \small
+  \begin{singlespace}
+  \setlength{\tabcolsep}{5pt}
   \begin{threeparttable}
-    \IfFileExists{\tabdir/example_table.tex}{
-      \input{\tabdir/example_table.tex}
-    }{
-      \begin{tabular}{lcc}
-        \toprule
-        & Original & Replication \\
-        \midrule
-        Estimate & --- & --- \\
-        Standard error & --- & --- \\
-        \bottomrule
-      \end{tabular}
+    \IfFileExists{\tabdir/table_1.tex}{
+      \input{\tabdir/table_1.tex}
     }
-    \begin{tablenotes}\footnotesize
-      \item Notes: Replace this text with the sample, specification, clustering
-      level, and significance conventions used in the final table.
-    \end{tablenotes}
+      \begin{tablenotes}[flushleft]\footnotesize
+      \item Notes: Replication of Table~1 in
+      \citet{mackinnon_nielsen_webb_2023}. All columns report OLS coefficients
+      on the minimum wage, controlling for race and sex and including education,
+      age, year, and state fixed effects. Hours is usual weekly hours among
+      employed teenagers; Employed and Student are binary indicators.
+      Analytical reference distributions are shown in the table. WCR denotes
+      the wild cluster restricted bootstrap. The bootstrap uses 99,999
+      replications except when bootstrapping by year, where the 32,768
+      Rademacher weight combinations are enumerated. Webb weights are used
+      when bootstrapping by region and Rademacher weights otherwise.
+      Values are displayed to four decimal places.
+      \end{tablenotes}
   \end{threeparttable}
+   \end{singlespace}
 \end{table}
 
 \subsection{Example figure}
