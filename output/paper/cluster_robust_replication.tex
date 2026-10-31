@@ -107,10 +107,11 @@ results for hours worked, employment, and school enrollment.
   \begin{singlespace}
   \setlength{\tabcolsep}{5pt}
   \begin{threeparttable}
-    \IfFileExists{\tabdir/table_1.tex}{
-      \input{\tabdir/table_1.tex}
-    }
-      \begin{tablenotes}[flushleft]\footnotesize
+   \IfFileExists{\tabdir/table_1.tex}{
+  \input{\tabdir/table_1.tex}
+}{}
+      \begin{tablenotes}[flushleft]
+      \footnotesize
       \item Notes: Replication of Table~1 in
       \citet{mackinnon_nielsen_webb_2023}. All columns report OLS coefficients
       on the minimum wage, controlling for race and sex and including education,
