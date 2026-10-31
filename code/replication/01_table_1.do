@@ -268,5 +268,122 @@ matrix list TABLE1, format(%9.4f)
 putexcel set "$TABLES/table_1_hours_employed.xlsx", replace
 putexcel A1 = matrix(TABLE1), names nformat("0.0000")
 
-log close table1
 
+* ============================================================
+* COLUMN 3: STUDENT
+* Same specification and inference methods; outcome = student.
+* Continue the bootstrap random-number stream from the preceding columns.
+* Run the complete script through the master for reproducibility.
+* ============================================================
+
+insheet using "$CSV_EMPOP", clear
+
+matrix STUDENT = J(24, 1, .)
+matrix colnames STUDENT = Student
+
+* Use exactly the same row names and order as the preceding columns.
+local table1_rows : rownames HOURS
+matrix rownames STUDENT = `table1_rows'
+
+* ------------------------------------------------------------
+* 1. Coefficient and HC1 inference
+* ------------------------------------------------------------
+
+quietly regress student mw $REP_CONTROLS, vce(robust)
+
+display as text "Student estimation sample: " e(N)
+
+matrix STUDENT[1,1] = _b[mw]
+matrix STUDENT[2,1] = _b[mw] / _se[mw]
+matrix STUDENT[3,1] = 2 * normal(-abs(_b[mw] / _se[mw]))
+
+* ------------------------------------------------------------
+* 2. State-year clustering: CV1 and CV3
+* ------------------------------------------------------------
+
+summclust student mw $REP_XVARS, ///
+    fevar($REP_FEVARS) cluster(styear) nograph
+
+matrix STUDENT[4,1] = cvstuff[1,3]
+matrix STUDENT[5,1] = cvstuff[1,4]
+matrix STUDENT[7,1] = cvstuff[2,3]
+matrix STUDENT[8,1] = cvstuff[2,4]
+
+* ------------------------------------------------------------
+* 3. State clustering: CV1 and CV3
+* ------------------------------------------------------------
+
+summclust student mw $REP_XVARS, ///
+    fevar($REP_FEVARS) cluster(statefip) nograph
+
+matrix STUDENT[9,1]  = cvstuff[1,3]
+matrix STUDENT[10,1] = cvstuff[1,4]
+matrix STUDENT[12,1] = cvstuff[2,3]
+matrix STUDENT[13,1] = cvstuff[2,4]
+
+* ------------------------------------------------------------
+* 4. Region clustering: CV1 and CV3
+* ------------------------------------------------------------
+
+summclust student mw $REP_XVARS, ///
+    fevar($REP_FEVARS) cluster(region) nograph
+
+matrix STUDENT[14,1] = cvstuff[1,3]
+matrix STUDENT[15,1] = cvstuff[1,4]
+matrix STUDENT[17,1] = cvstuff[2,3]
+matrix STUDENT[18,1] = cvstuff[2,4]
+
+* ------------------------------------------------------------
+* 5. One-way WCR bootstrap p-values
+* ------------------------------------------------------------
+
+* Refit the original model after summclust's auxiliary regressions.
+quietly regress student mw $REP_CONTROLS, vce(robust)
+
+boottest mw = 0, cluster(styear) ///
+    weight(rademacher) reps($REP_B) noci
+matrix STUDENT[6,1] = r(p)
+
+boottest mw = 0, cluster(statefip) ///
+    weight(rademacher) reps($REP_B) noci
+matrix STUDENT[11,1] = r(p)
+
+boottest mw = 0, cluster(region) ///
+    weight(webb) reps($REP_B) noci
+matrix STUDENT[16,1] = r(p)
+
+* ------------------------------------------------------------
+* 6. Two-way state and year clustering
+* ------------------------------------------------------------
+
+waldtest mw = 0, cluster(statefip year) noci
+matrix STUDENT[19,1] = r(t)
+matrix STUDENT[20,1] = r(p)
+
+boottest mw = 0, cluster(statefip year) bootcluster(year) ///
+    weight(rademacher) reps($REP_B) noci
+matrix STUDENT[21,1] = r(p)
+
+* ------------------------------------------------------------
+* 7. Two-way region and year clustering
+* ------------------------------------------------------------
+
+waldtest mw = 0, cluster(region year) noci
+matrix STUDENT[22,1] = r(t)
+matrix STUDENT[23,1] = r(p)
+
+boottest mw = 0, cluster(region year) bootcluster(region) ///
+    weight(webb) reps($REP_B) noci
+matrix STUDENT[24,1] = r(p)
+
+* ------------------------------------------------------------
+* Display and export the complete three-column Table 1
+* ------------------------------------------------------------
+
+matrix TABLE1 = (HOURS, EMPLOYED, STUDENT)
+matrix list TABLE1, format(%9.4f)
+
+putexcel set "$TABLES/table_1.xlsx", replace
+putexcel A1 = matrix(TABLE1), names nformat("0.0000")
+
+log close table1
