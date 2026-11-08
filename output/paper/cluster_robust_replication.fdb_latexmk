@@ -1,15 +1,16 @@
 # Fdb version 4
-["bibtex cluster_robust_replication"] 1793483582.61467 "cluster_robust_replication.aux" "cluster_robust_replication.bbl" "cluster_robust_replication" 1793483583.6717 0
+["bibtex cluster_robust_replication"] 1794172896.78256 "cluster_robust_replication.aux" "cluster_robust_replication.bbl" "cluster_robust_replication" 1794172899.69127 0
   "./references.bib" 1792874585.42846 1359 75ab83648d504ce7085ac98375345414 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/base/apalike.bst" 1292289607 24635 604dafcc79f521a11ea73e506e1fbd98 ""
-  "cluster_robust_replication.aux" 1793483583.44451 3845 0d35e341942a34901781e9717d950360 "pdflatex"
+  "cluster_robust_replication.aux" 1794172899.47122 4201 874835bccc07fa2e64e5121f5a662c2b "pdflatex"
   (generated)
   "cluster_robust_replication.bbl"
   "cluster_robust_replication.blg"
   (rewritten before read)
-["pdflatex"] 1793483583.00771 "/Users/audreyruelgauthier/Documents/Code/econ761-cluster-robust-replication/output/paper/cluster_robust_replication.tex" "cluster_robust_replication.pdf" "cluster_robust_replication" 1793483583.67183 0
+["pdflatex"] 1794172898.98185 "/Users/audreyruelgauthier/Documents/Code/econ761-cluster-robust-replication/output/paper/cluster_robust_replication.tex" "cluster_robust_replication.pdf" "cluster_robust_replication" 1794172899.69139 0
   "../tables/table_1.tex" 1793477029.35474 2021 1039074a54b7c3a7bfc84f1d76f75c08 ""
-  "/Users/audreyruelgauthier/Documents/Code/econ761-cluster-robust-replication/output/paper/cluster_robust_replication.tex" 1793483581.74452 6313 33a61daf1ad45a83241a1a16bec2e22b ""
+  "../tables/table_3.tex" 1794172196.72854 1406 aa57044f269f297f5898ed5c0fa8de90 ""
+  "/Users/audreyruelgauthier/Documents/Code/econ761-cluster-robust-replication/output/paper/cluster_robust_replication.tex" 1794172895.89655 7284 027619e86d50d278ebf876d5b2139660 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecbx1000.tfm" 1136768653 3584 2d666ecf6d466d8b007246bc2f94d9da ""
@@ -24,6 +25,7 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecrm1200.tfm" 1136768653 3584 f80ddd985bd00e29e9a6047ebd9d4781 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecrm1440.tfm" 1136768653 3584 3169d30142b88a27d4ab0e3468e963a2 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecrm1728.tfm" 1136768653 3584 3c76ccb63eda935a68ba65ba9da29f1a ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecti1000.tfm" 1136768653 3072 3bce340d4c075dffe6d4ec732b4c32fe ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecti1095.tfm" 1136768653 3072 b73d2778cc3af44970de4de5e032d7f6 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecti1728.tfm" 1136768653 3072 c4e6e6654c343ab96bdbac99d696869b ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ectt1095.tfm" 1136768653 1536 a988bfe554c1f79514bd46d13c3c64ce ""
@@ -53,8 +55,14 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmsy9.tfm" 1136768653 1116 25a7bf822c58caf309a702ef79f4afbb ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb" 1248133631 30251 6afa5cb1d0204815a708a080681d4674 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb" 1248133631 36299 5f9df58c2139e7edcf37c8fca4bd384d ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi6.pfb" 1248133631 37166 8ab3487cbe3ab49ebce74c29ea2418db ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi7.pfb" 1248133631 36281 c355509802a035cadc5f15869451dcee ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi9.pfb" 1248133631 36094 798f80770b3b148ceedd006d487db67c ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb" 1248133631 35752 024fb6c41858982481f6968b5fc26508 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr7.pfb" 1248133631 32762 224316ccc9ad3ca0423a14971cfa7fc1 ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmr9.pfb" 1248133631 33993 9b89b85fd2d9df0482bd47194d1d3bf3 ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy6.pfb" 1248133631 32587 1788b0c1c5b39540c96f5e42ccd6dae8 ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb" 1248133631 32716 08e384dc442464e7285e891af9f45947 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb" 1215737283 145408 43d44302ca7d82d487f511f83e309505 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb" 1215737283 154600 ea54091d31de803b613ba9e80ca51709 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb" 1215737283 140176 d4962f948b4cc0adf4d3dde77a128c95 ""
@@ -64,6 +72,7 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1000.pfb" 1215737283 138258 6525c253f16cededa14c7fd0da7f67b2 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1095.pfb" 1215737283 145929 f25e56369a345c4ff583b067cd87ce8e ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfrm1200.pfb" 1215737283 136101 f533469f523533d38317ab5729d00c8a ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfti1000.pfb" 1215737283 186554 e8f0fa8ca05e038f257a06405232745f ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfti1095.pfb" 1215737283 196446 8fbbe4b97b83e5182def6d29a44e57fb ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sfti1728.pfb" 1215737283 179164 d2fc35b130efab2ed82ad3396ec43a38 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/cm-super/sftt1095.pfb" 1215737283 169670 48d12e69c9a3b23c81f6d703ccbd4554 ""
@@ -140,10 +149,10 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1793483329 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1774209607 3636776 dc5fa9b6b1453b9d196cd42edf876004 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "cluster_robust_replication.aux" 1793483583.44451 3845 0d35e341942a34901781e9717d950360 "pdflatex"
-  "cluster_robust_replication.bbl" 1793483583.00486 1015 aece3c539583f22dabb409fdb3556186 "bibtex cluster_robust_replication"
-  "cluster_robust_replication.out" 1793483583.44515 1645 59a8e79172a40f6686b779fba303c4e9 "pdflatex"
-  "cluster_robust_replication.tex" 1793483581.74452 6313 33a61daf1ad45a83241a1a16bec2e22b ""
+  "cluster_robust_replication.aux" 1794172899.47122 4201 874835bccc07fa2e64e5121f5a662c2b "pdflatex"
+  "cluster_robust_replication.bbl" 1794172898.97849 1015 aece3c539583f22dabb409fdb3556186 "bibtex cluster_robust_replication"
+  "cluster_robust_replication.out" 1794172899.47175 1645 59a8e79172a40f6686b779fba303c4e9 "pdflatex"
+  "cluster_robust_replication.tex" 1794172895.89655 7284 027619e86d50d278ebf876d5b2139660 ""
   (generated)
   "cluster_robust_replication.aux"
   "cluster_robust_replication.log"
