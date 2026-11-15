@@ -30,13 +30,14 @@ cd "$ROOT"
 
 global ORIGINAL    "$ROOT/code/original"
 global REPLICATION "$ROOT/code/replication"
+global EXTENSIONS  "$ROOT/code/extensions"
 global DATA        "$ROOT/data"
 global OUTPUT      "$ROOT/output"
 global TABLES      "$OUTPUT/tables"
 global FIGURES     "$OUTPUT/figures"
 global LOGS        "$OUTPUT/logs"
 global PAPER       "$OUTPUT/paper"
-global PRESENTATION       "$OUTPUT/presentation"
+global PRESENTATION "$OUTPUT/presentation"
 
 
 global CSV_HOURS "$DATA/min_wage_teen_hours2.csv"
@@ -46,6 +47,7 @@ capture mkdir "$OUTPUT"
 capture mkdir "$TABLES"
 capture mkdir "$FIGURES"
 capture mkdir "$LOGS"
+capture mkdir "$PRESENTATION"
 
 * Shared specification and published replication settings. // Need to confirm below - this was recommended by chatgpt for replication 
 global REP_CONTROLS "black female i.educ i.age i.year i.state"
@@ -68,5 +70,8 @@ set seed $REP_SEED
 
 * ============================================================
 * Extensions
-* Add calls here after validating the replication
+* Extension tables use their own numbering so additional replication
+* tables can be added without renaming the extension files.
 * ============================================================
+
+*do "$EXTENSIONS/01_extension_table_1.do"
