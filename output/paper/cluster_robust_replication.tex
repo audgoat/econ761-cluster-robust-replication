@@ -222,6 +222,90 @@ Reference objects in the text with \verb|\cref{tab:example}| and
 \section{Extensions and Robustness Checks}
 \label{sec:extensions}
 
+\subsection{Two-way cluster-jackknife inference}
+\label{sec:extension-cv3max}
+
+Our extension examines whether the conclusions of the minimum-wage application
+are sensitive to the choice of cluster-robust variance estimator. The original
+analysis primarily uses the conventional CV$_1$ estimator and the wild cluster
+restricted (WCR) bootstrap. We supplement these methods with CV$_3^{\max}$,
+the two-way cluster-jackknife estimator discussed by
+\citet{mackinnon_nielsen_webb_2023}.
+
+This extension is useful because conventional cluster-robust standard errors
+may be downward biased when there are few clusters or when some clusters are
+especially influential. The cluster-jackknife estimator addresses this problem
+by measuring how much the coefficient estimate changes when clusters are
+removed. CV$_3^{\max}$ extends this idea to two-way clustering.
+
+We consider the same two clustering specifications used in the original
+application:
+
+\begin{enumerate}
+    \item clustering by state and year; and
+    \item clustering by region and year.
+\end{enumerate}
+
+For each outcome, we report the minimum-wage coefficient, the conventional
+two-way CV$_1$ standard error and \(P\)-value, the WCR bootstrap \(P\)-value,
+and the CV$_3^{\max}$ standard error and \(P\)-value.
+
+\begin{table}[H]
+    \centering
+    \caption{Two-way cluster-jackknife inference}
+    \label{tab:extension1}
+    \small
+    \begin{singlespace}
+    \setlength{\tabcolsep}{4pt}
+    \begin{threeparttable}
+        \IfFileExists{\tabdir/extension_table_1.tex}{
+            \resizebox{\textwidth}{!}{
+                \input{\tabdir/extension_table_1.tex}
+            }
+        }{
+            \textit{Extension Table 1 has not yet been generated.}
+        }
+        \begin{tablenotes}[flushleft]
+            \footnotesize
+            \item \textit{Notes:} The dependent variables are weekly hours
+            worked, employment status, and student status. All regressions
+            include controls for race and sex and fixed effects for education,
+            age, year, and state. CV$_1$ is the conventional two-way
+            cluster-robust variance estimator. CV$_3^{\max}$ is the two-way
+            cluster-jackknife estimator. WCR denotes the wild cluster
+            restricted bootstrap. The WCR results use 99,999 bootstrap
+            replications. The reported tests are two-sided tests of the null
+            hypothesis that the minimum-wage coefficient equals zero.
+        \end{tablenotes}
+    \end{threeparttable}
+    \end{singlespace}
+\end{table}
+
+\subsubsection{Results}
+
+\Cref{tab:extension1} shows that the estimated coefficients do not change
+across inference methods because CV$_1$, WCR, and CV$_3^{\max}$ are applied to
+the same OLS estimates. What changes is the estimated uncertainty surrounding
+those coefficients.
+
+For hours worked with state-and-year clustering, the conventional CV$_1$
+\(P\)-value is \(0.0245\), while the CV$_3^{\max}$ \(P\)-value is \(0.0437\)
+and the WCR \(P\)-value is \(0.1281\). Thus, the evidence of an effect on hours
+is sensitive to the inference procedure. With region-and-year clustering, none
+of the three methods rejects the null hypothesis at the 5\% level.
+
+The estimated employment effect is not statistically significant under either
+clustering specification or any of the three inference procedures. In
+contrast, the positive student-status coefficient remains statistically
+significant at the 5\% level across both clustering specifications and all
+three inference methods.
+
+Overall, the extension shows that cluster-jackknife and bootstrap inference can
+produce more conservative conclusions than conventional CV$_1$ inference.
+The qualitative conclusion for student status is robust, whereas the evidence
+for an effect on hours worked is more sensitive to the clustering level and
+the method used to conduct inference.
+
 Motivate each extension before presenting it. Useful comparisons may include
 alternative cluster-robust variance estimators, wild cluster bootstrap
 procedures, clustering levels, or sample definitions
