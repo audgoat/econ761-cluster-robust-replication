@@ -1,0 +1,419 @@
+\documentclass[aspectratio=169,10.5pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+
+% ---------- Repository paths ----------
+% This file belongs in output/presentation/.
+\newcommand{\figdir}{../figures}
+\newcommand{\tabdir}{../tables}
+\graphicspath{{../figures/}}
+
+% ---------- Visual style ----------
+\definecolor{navy}{HTML}{202020}
+\definecolor{wine}{HTML}{006400}
+\definecolor{blue}{HTML}{2F6B45}
+\definecolor{green}{HTML}{006400}
+\definecolor{gold}{HTML}{5F7F2C}
+\definecolor{paper}{HTML}{FFFFFF}
+\definecolor{muted}{HTML}{666666}
+\definecolor{rose}{HTML}{EAF3EA}
+
+\setbeamercolor{normal text}{fg=navy,bg=paper}
+\setbeamercolor{structure}{fg=wine}
+\setbeamercolor{frametitle}{fg=navy,bg=paper}
+\setbeamercolor{title}{fg=navy}
+\setbeamercolor{subtitle}{fg=wine}
+\setbeamercolor{author}{fg=muted}
+\setbeamercolor{institute}{fg=muted}
+\setbeamercolor{date}{fg=muted}
+\setbeamercolor{alerted text}{fg=wine}
+\setbeamercolor{block body alerted}{fg=wine,bg=rose}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{wine}$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{blue}$\bullet$}
+\setbeamertemplate{frametitle}{%
+  \vspace{0.18cm}\insertframetitle\par
+  \vspace{0.05cm}{\color{wine}\rule{\textwidth}{0.7pt}}
+}
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \hbox{%
+    \begin{beamercolorbox}[wd=.88\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=.55cm]{normal text}%
+      \color{muted}
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.12\paperwidth,ht=2.6ex,dp=1.2ex,rightskip=.55cm plus1fil]{normal text}%
+      \color{muted}\scriptsize\hfill\insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}%
+  }
+}
+
+\setbeamerfont{title}{size=\LARGE,series=\bfseries}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{author}{size=\small}
+\setbeamerfont{institute}{size=\small}
+\setbeamerfont{date}{size=\small}
+
+\newcommand{\keypoint}[1]{%
+  \begin{beamercolorbox}[rounded=true,sep=0.50em,wd=\textwidth]{block body alerted}
+    \small\color{wine}\textbf{#1}
+  \end{beamercolorbox}
+}
+
+\newcommand{\source}[1]{%
+  \vfill\hfill{\scriptsize\color{muted}Source: #1}
+}
+
+\title{Replication and Extension of\\
+\textit{Cluster-Robust Inference: A Guide to Empirical Practice}}
+\author{Audrey Ruel-Gauthier \and Maria Sedhom}
+\institute{ECON 761, McGill University}
+\date{\today}
+
+\begin{document}
+
+%------------------------------------------------
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Research question and contribution}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    {\Large\color{wine}\textbf{Replication question}}\\[0.15cm]
+    Can we reproduce the minimum-wage application in MacKinnon, Nielsen, and Webb (2023)?
+
+    \vspace{0.45cm}
+    \textbf{Replication targets}
+    \begin{itemize}
+      \item Minimum-wage estimates and inference.
+      \item Tests for the appropriate clustering level.
+      \item Diagnostics for cluster heterogeneity.
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    {\Large\color{wine}\textbf{Extension question}}\\[0.15cm]
+    Do the empirical conclusions change under newer two-way cluster-jackknife methods?
+
+    \vspace{0.45cm}
+    \textbf{Planned comparison}
+    \begin{itemize}
+      \item Conventional two-way CV$_1$ inference.
+      \item Wild cluster restricted bootstrap inference.
+      \item Two-way cluster-jackknife inference.
+    \end{itemize}
+  \end{column}
+\end{columns}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Why clustering matters}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    {\color{wine}\textbf{The problem}}
+    \begin{itemize}
+      \item Observations within a cluster may share unobserved shocks.
+      \item Treating them as independent can make standard errors too small.
+      \item Statistical significance can then be overstated.
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    {\color{blue}\textbf{Cluster-robust inference}}
+    \begin{itemize}
+      \item Allows arbitrary heteroskedasticity and dependence within clusters.
+      \item Requires independence across clusters.
+      \item Depends on choosing a credible clustering structure.
+    \end{itemize}
+  \end{column}
+\end{columns}
+
+\vspace{0.35cm}
+\keypoint{The coefficient estimate does not change when the clustering method changes. The estimated uncertainty and the resulting inference do change.}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Minimum-wage application}
+\small
+The original application estimates
+\[
+  y_{ist}=\alpha+\beta\,\mathrm{MW}_{st}
+  +Z_{ist}\gamma+\delta_t+\eta_s+u_{ist},
+\]
+where $i$ indexes teenagers, $s$ states, and $t$ years.
+
+\vspace{0.15cm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    \textbf{Outcomes}
+    \begin{itemize}
+      \item Weekly hours among employed teenagers.
+      \item Employment status.
+      \item Student status.
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \textbf{Candidate clustering structures}
+    \begin{itemize}
+      \item State-year, state, or region.
+      \item State and year as two separate dimensions.
+      \item Region and year as two separate dimensions.
+    \end{itemize}
+  \end{column}
+\end{columns}
+
+\source{MacKinnon, Nielsen, and Webb (2023), Section 8}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Replication workflow}
+\small
+\begin{enumerate}
+  \setlength{\itemsep}{0.45em}
+  \item Reproduce the OLS coefficients using the authors' samples and controls.
+  \item Recalculate CV$_1$, CV$_3$, and WCR inference under the reported clustering structures.
+  \item Apply score-variance tests to compare finer and coarser clustering levels.
+  \item Summarize cluster sizes and the effective number of clusters.
+  \item Add two-way cluster-jackknife inference as the main extension.
+\end{enumerate}
+
+\vspace{0.35cm}
+\keypoint{The original scripts remain unchanged. Replication scripts write tables, figures, and logs to the output directory.}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Minimum-wage estimates}
+\small
+\renewcommand{\arraystretch}{1.20}
+\setlength{\tabcolsep}{7pt}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+ & Hours & Employed & Student \\
+\midrule
+$\widehat{\beta}$ & $-0.1539$ & $-0.0037$ & $0.0022$ \\
+\addlinespace
+State-year WCR $P$ value & $0.0027$ & $0.0149$ & $0.0003$ \\
+State WCR $P$ value & $0.0357$ & $0.2164$ & $0.0240$ \\
+State and year WCR $P$ value & $0.1281$ & $0.2148$ & $0.0034$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.22cm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    \textbf{Stable finding}
+
+    Higher minimum wages are associated with greater student enrollment.
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \textbf{Sensitive finding}
+
+    The hours result loses significance under the state-and-year WCR procedure.
+  \end{column}
+\end{columns}
+
+\source{Replication of Table 1}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Replication result: clustering-level tests}
+\footnotesize
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{5pt}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Comparison & Hours & Employed & Student \\
+\midrule
+None vs. state-year & $0.0000$ & $0.0000$ & $0.0021$ \\
+None vs. state & $0.0000$ & $0.0000$ & $0.0000$ \\
+None vs. region & $0.0000$ & $0.0000$ & $0.0033$ \\
+State-year vs. state & $0.0113$ & $0.0000$ & $0.0009$ \\
+State-year vs. region & $0.0058$ & $0.0000$ & $0.1020$ \\
+State vs. region & $0.2496$ & $0.0120$ & $0.6257$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.25cm}
+{\scriptsize One-sided asymptotic $P$ values. The null uses the finer clustering level shown first.}
+
+\vspace{0.30cm}
+\begin{itemize}
+  \item No clustering is rejected for every outcome.
+  \item State-year clustering is generally rejected in favor of state clustering.
+  \item Evidence for region clustering over state clustering is outcome-specific.
+\end{itemize}
+
+\source{Replication of Table 2}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Effective number of clusters}
+\footnotesize
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{8pt}
+\centering
+\begin{tabular}{llrr}
+\toprule
+Sample & Clustering & $G$ & $G_\beta^*(0)$ \\
+\midrule
+Hours & State-year & 765 & 79.4 \\
+Hours & State & 51 & 16.2 \\
+Hours & Region & 9 & 7.5 \\
+\addlinespace
+Employment/student & State-year & 765 & 66.0 \\
+Employment/student & State & 51 & 13.1 \\
+Employment/student & Region & 9 & 7.0 \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.18cm}
+$G$ counts the clusters. $G_\beta^*(0)$ measures how many equally influential clusters would provide the same identifying information for the minimum-wage coefficient.
+
+\vspace{0.10cm}
+\keypoint{The effective number of clusters is much smaller than the reported cluster count, especially for state-year and state clustering.}
+
+\source{Replication of Table 3}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{What the replication confirms}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    {\color{wine}\textbf{Numerical replication}}
+    \begin{itemize}
+      \item Replicated coefficients and analytical inference match the published results.
+      \item Cluster-size and effective-cluster diagnostics also match.
+      \item The full Table 2 bootstrap requires the authors' faster implementation.
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.47\textwidth}
+    {\color{blue}\textbf{Substantive interpretation}}
+    \begin{itemize}
+      \item Inference depends strongly on the clustering structure.
+      \item Employment shows the weakest evidence of a minimum-wage effect.
+      \item Few effective clusters motivate finite-sample corrections.
+    \end{itemize}
+  \end{column}
+\end{columns}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Extension design: two-way jackknife inference}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    {\color{wine}\textbf{Panel A}}
+
+    Two-way clustering by state and year.
+
+    \vspace{0.35cm}
+    {\color{wine}\textbf{Panel B}}
+
+    Two-way clustering by region and year.
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \textbf{Methods compared}
+    \begin{itemize}
+      \item Conventional two-way CV$_1$.
+      \item Original WCR procedure.
+      \item Two-way cluster jackknife.
+    \end{itemize}
+
+    \vspace{0.25cm}
+    \textbf{Reported quantities}
+    \begin{itemize}
+      \item Common OLS coefficient estimate.
+      \item Standard errors and $P$ values.
+      \item Changes in statistical conclusions.
+    \end{itemize}
+  \end{column}
+\end{columns}
+
+\source{Extension based on MacKinnon, Nielsen, and Webb (2024)}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Extension results table}
+\scriptsize
+\centering
+\IfFileExists{\tabdir/table_4_extension.tex}{%
+  \resizebox{\textwidth}{!}{\input{\tabdir/table_4_extension.tex}}%
+}{%
+  \renewcommand{\arraystretch}{1.18}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{llrrrrrr}
+  \toprule
+  Clustering & Outcome & $\widehat{\beta}$ & CV$_1$ SE & CV$_1$ $P$ & WCR $P$ & Jackknife SE & Jackknife $P$ \\
+  \midrule
+  State and year & Hours & TBD & TBD & TBD & TBD & TBD & TBD \\
+  State and year & Employed & TBD & TBD & TBD & TBD & TBD & TBD \\
+  State and year & Student & TBD & TBD & TBD & TBD & TBD & TBD \\
+  \addlinespace
+  Region and year & Hours & TBD & TBD & TBD & TBD & TBD & TBD \\
+  Region and year & Employed & TBD & TBD & TBD & TBD & TBD & TBD \\
+  Region and year & Student & TBD & TBD & TBD & TBD & TBD & TBD \\
+  \bottomrule
+  \end{tabular}
+}
+
+\vspace{0.35cm}
+\small
+Save the generated tabular fragment as
+\texttt{output/tables/table\_4\_extension.tex}. The slide will load it automatically.
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Interpretation of the extension}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    \textbf{If results remain similar}
+    \begin{itemize}
+      \item The original conclusions are robust to the newer correction.
+      \item The clustering choice matters more than the variance estimator.
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \textbf{If results change}
+    \begin{itemize}
+      \item Conventional two-way inference may understate uncertainty.
+      \item Conclusions based on marginal significance require caution.
+    \end{itemize}
+  \end{column}
+\end{columns}
+
+\vspace{0.45cm}
+\keypoint{The extension evaluates inference, not the economic specification or the OLS coefficient estimates.}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Next steps}
+\begin{enumerate}
+  \setlength{\itemsep}{0.55em}
+  \item Complete and validate the two-way cluster-jackknife calculations.
+  \item Export the extension table directly from Stata.
+  \item Compare significance decisions across CV$_1$, WCR, and jackknife inference.
+  \item Add computational details and limitations to the final paper.
+\end{enumerate}
+
+\vspace{0.35cm}
+\keypoint{The final presentation should distinguish replicated findings from extension results and clearly label any incomplete bootstrap calculations.}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}
+  \centering
+  \vfill
+  {\LARGE Thank you}\\[0.45cm]
+  \vfill
+\end{frame}
+
+\end{document}
