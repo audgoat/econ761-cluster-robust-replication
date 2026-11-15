@@ -36,6 +36,8 @@ global TABLES      "$OUTPUT/tables"
 global FIGURES     "$OUTPUT/figures"
 global LOGS        "$OUTPUT/logs"
 global PAPER       "$OUTPUT/paper"
+global PRESENTATION       "$OUTPUT/presentation"
+
 
 global CSV_HOURS "$DATA/min_wage_teen_hours2.csv"
 global CSV_EMPOP "$DATA/min_wage_teen_empop.csv"
