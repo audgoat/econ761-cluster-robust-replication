@@ -75,3 +75,4 @@ set seed $REP_SEED
 * ============================================================
 
 *do "$EXTENSIONS/01_extension_table_1.do"
+*do "$EXTENSIONS/02_extension_table_2.do"
