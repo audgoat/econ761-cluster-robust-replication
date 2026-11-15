@@ -31,6 +31,12 @@ Notes:
     file to omit CV3 while developing the code; the final table should use 1.
 *******************************************************************************/
 
+// // For a quick preliminary run - choose these globals, otherwise refer to the master
+// global EXT_B 99
+// global EXT_LOGIT_CV3 1
+// global EXT_LOGIT_SAMPLE 1
+
+
 version 16.0
 set more off
 

@@ -67,6 +67,10 @@ results, and report the findings from our extensions.
 \medskip
 \noindent\textbf{JEL codes:} C12; C15; C21; C23
 
+% ============================================================
+% SECTION: Introduction
+% ============================================================
+
 \section{Introduction}
 \label{sec:introduction}
 
@@ -74,11 +78,19 @@ State the paper's research question, explain why the replication is useful,
 and summarize the main replication and extension findings. The target article
 is \citet{mackinnon_nielsen_webb_2023}.
 
+% ============================================================
+% SECTION: Original Study and Replication Scope
+% ============================================================
+
 \section{Original Study and Replication Scope}
 \label{sec:scope}
 
 Describe the original study, the results selected for replication, and the
 criteria used to judge whether the replication is successful.
+
+% ============================================================
+% SECTION: Data and Computational Workflow
+% ============================================================
 
 \section{Data and Computational Workflow}
 \label{sec:data}
@@ -86,6 +98,10 @@ criteria used to judge whether the replication is successful.
 Describe the data, sample construction, variable definitions, software
 environment, and the sequence of scripts required to reproduce the analysis.
 Note any departures from the original materials.
+
+% ============================================================
+% SECTION: Replication Results
+% ============================================================
 
 \section{Replication Results}
 \label{sec:replication}
@@ -219,97 +235,254 @@ graphics; PNG also works after changing the extension.
 Reference objects in the text with \verb|\cref{tab:example}| and
 \verb|\cref{fig:example}|; for example, \cref{tab:example,fig:example}.
 
+
+% ============================================================
+% SECTION: Extensions and Robustness Checks
+% ============================================================
+
+
+% ============================================================
+% SECTION 5: EXTENSIONS AND ROBUSTNESS CHECKS
+% ============================================================
+
 \section{Extensions and Robustness Checks}
 \label{sec:extensions}
+
+We conduct two extensions of the minimum-wage application. First, we examine
+whether the conclusions change when conventional two-way cluster-robust
+inference is replaced with two-way cluster-jackknife inference. Second, we
+re-estimate the two binary-outcome specifications using a logit model.
+
+The two-way cluster-jackknife extension uses the full estimation samples and
+the final bootstrap settings. The logit extension is currently a preliminary
+computational exercise based on a random 1\% sample and 99 bootstrap
+replications. The logit results should therefore not yet be interpreted as
+final estimates.
+
+
+% ---------- Extension 1: Two-way cluster-jackknife inference ----------
 
 \subsection{Two-way cluster-jackknife inference}
 \label{sec:extension-cv3max}
 
-Our extension examines whether the conclusions of the minimum-wage application
-are sensitive to the choice of cluster-robust variance estimator. The original
-analysis primarily uses the conventional CV$_1$ estimator and the wild cluster
-restricted (WCR) bootstrap. We supplement these methods with CV$_3^{\max}$,
-the two-way cluster-jackknife estimator discussed by
-\citet{mackinnon_nielsen_webb_2023}.
+The first extension examines whether the conclusions of the minimum-wage
+application are sensitive to the choice of cluster-robust variance estimator.
+The original analysis uses the conventional CV$_1$ estimator and the wild
+cluster restricted (WCR) bootstrap. We supplement these methods with
+CV$_3^{\max}$, a two-way cluster-jackknife estimator.
 
-This extension is useful because conventional cluster-robust standard errors
-may be downward biased when there are few clusters or when some clusters are
-especially influential. The cluster-jackknife estimator addresses this problem
-by measuring how much the coefficient estimate changes when clusters are
-removed. CV$_3^{\max}$ extends this idea to two-way clustering.
+The cluster-jackknife measures how much the coefficient estimate changes when
+clusters are removed. It can provide more reliable inference when the number
+of clusters is small or when some clusters are much more influential than
+others.
 
-We consider the same two clustering specifications used in the original
-application:
+We consider two clustering specifications:
 
 \begin{enumerate}
     \item clustering by state and year; and
     \item clustering by region and year.
 \end{enumerate}
 
-For each outcome, we report the minimum-wage coefficient, the conventional
-two-way CV$_1$ standard error and \(P\)-value, the WCR bootstrap \(P\)-value,
-and the CV$_3^{\max}$ standard error and \(P\)-value.
+For each outcome, \Cref{tab:extension1} reports the minimum-wage coefficient,
+the conventional two-way CV$_1$ standard error and \(P\)-value, the WCR
+bootstrap \(P\)-value, and the CV$_3^{\max}$ standard error and \(P\)-value.
+
+
+% ---------- Extension 1: Results table ----------
 
 \begin{table}[H]
     \centering
     \caption{Two-way cluster-jackknife inference}
     \label{tab:extension1}
     \small
+
     \begin{singlespace}
-    \setlength{\tabcolsep}{4pt}
-    \begin{threeparttable}
-        \IfFileExists{\tabdir/extension_table_1.tex}{
-            \resizebox{\textwidth}{!}{
-                \input{\tabdir/extension_table_1.tex}
+        \setlength{\tabcolsep}{4pt}
+
+        \begin{threeparttable}
+
+            \resizebox{\textwidth}{!}{%
+                \input{\tabdir/extension_table_1.tex}%
             }
-        }{
-            \textit{Extension Table 1 has not yet been generated.}
-        }
-        \begin{tablenotes}[flushleft]
-            \footnotesize
-            \item \textit{Notes:} The dependent variables are weekly hours
-            worked, employment status, and student status. All regressions
-            include controls for race and sex and fixed effects for education,
-            age, year, and state. CV$_1$ is the conventional two-way
-            cluster-robust variance estimator. CV$_3^{\max}$ is the two-way
-            cluster-jackknife estimator. WCR denotes the wild cluster
-            restricted bootstrap. The WCR results use 99,999 bootstrap
-            replications. The reported tests are two-sided tests of the null
-            hypothesis that the minimum-wage coefficient equals zero.
-        \end{tablenotes}
-    \end{threeparttable}
+
+            \begin{tablenotes}[flushleft]
+                \footnotesize
+
+                \item \textit{Notes:} The dependent variables are weekly hours
+                worked, employment status, and student status. All regressions
+                control for race and sex and include education, age, year, and
+                state fixed effects. CV$_1$ is the conventional two-way
+                cluster-robust variance estimator. CV$_3^{\max}$ is the
+                two-way cluster-jackknife estimator. WCR denotes the wild
+                cluster restricted bootstrap. The results use the full
+                estimation samples, and the WCR calculations use 99,999
+                bootstrap replications. The reported tests are two-sided tests
+                of the null hypothesis that the minimum-wage coefficient
+                equals zero.
+
+            \end{tablenotes}
+
+        \end{threeparttable}
     \end{singlespace}
 \end{table}
 
+
+% ---------- Extension 1: Interpretation ----------
+
 \subsubsection{Results}
 
-\Cref{tab:extension1} shows that the estimated coefficients do not change
-across inference methods because CV$_1$, WCR, and CV$_3^{\max}$ are applied to
-the same OLS estimates. What changes is the estimated uncertainty surrounding
+The coefficient estimates in \Cref{tab:extension1} do not change across
+inference methods because CV$_1$, WCR, and CV$_3^{\max}$ are applied to the
+same OLS estimates. What changes is the estimated uncertainty surrounding
 those coefficients.
 
 For hours worked with state-and-year clustering, the conventional CV$_1$
-\(P\)-value is \(0.0245\), while the CV$_3^{\max}$ \(P\)-value is \(0.0437\)
-and the WCR \(P\)-value is \(0.1281\). Thus, the evidence of an effect on hours
-is sensitive to the inference procedure. With region-and-year clustering, none
-of the three methods rejects the null hypothesis at the 5\% level.
+\(P\)-value is \(0.0245\), the CV$_3^{\max}$ \(P\)-value is \(0.0437\), and
+the WCR \(P\)-value is \(0.1281\). CV$_1$ and CV$_3^{\max}$ therefore reject
+the null hypothesis at the 5\% level, while WCR does not. The conclusion for
+hours is consequently sensitive to the inference method.
+
+With region-and-year clustering, the CV$_1$, WCR, and CV$_3^{\max}$
+\(P\)-values for hours are \(0.0517\), \(0.0727\), and \(0.0794\),
+respectively. None of the three methods rejects the null hypothesis at the
+5\% level.
 
 The estimated employment effect is not statistically significant under either
-clustering specification or any of the three inference procedures. In
-contrast, the positive student-status coefficient remains statistically
-significant at the 5\% level across both clustering specifications and all
-three inference methods.
+clustering specification or any of the three inference methods. In contrast,
+the positive student-status coefficient remains statistically significant at
+the 5\% level across both clustering specifications and all three methods. Its
+largest reported \(P\)-value is \(0.0354\).
 
-Overall, the extension shows that cluster-jackknife and bootstrap inference can
-produce more conservative conclusions than conventional CV$_1$ inference.
-The qualitative conclusion for student status is robust, whereas the evidence
-for an effect on hours worked is more sensitive to the clustering level and
-the method used to conduct inference.
+Overall, the conclusion for student status is robust, and the conclusion for
+employment remains null. The evidence of an effect on hours worked is more
+sensitive to both the clustering level and the inference procedure.
 
-Motivate each extension before presenting it. Useful comparisons may include
-alternative cluster-robust variance estimators, wild cluster bootstrap
-procedures, clustering levels, or sample definitions
-\citep{cameron_miller_2015,cameron_gelbach_miller_2008,mackinnon_webb_2017}.
+
+% ---------- Extension 2: Logit robustness check ----------
+
+\subsection{Logit robustness check for binary outcomes}
+\label{sec:extension-logit}
+
+The second extension examines whether the conclusions for employment and
+student status are sensitive to replacing the linear probability model (LPM)
+with a logit model. Both outcomes are binary, but the original application
+estimates them using OLS.
+
+We retain the same controls and fixed effects as in the original specification.
+The primary difference is therefore the functional form used to model the
+conditional probability. The logit specification is
+
+\[
+    \Pr(y_{ig}=1 \mid X_{ig})
+    =
+    \Lambda\left(
+        \alpha
+        + \beta\,\text{MinimumWage}_{ig}
+        + X_{ig}'\gamma
+    \right),
+\]
+
+where \(y_{ig}\) denotes employment or student status and
+
+\[
+    \Lambda(z)=\frac{\exp(z)}{1+\exp(z)}
+\]
+
+is the logistic cumulative distribution function. The parameter of interest
+is \(\beta\), the coefficient on the minimum wage.
+
+Because a logit coefficient is not directly comparable with an OLS
+coefficient, we also report the average marginal effect (AME) of the minimum
+wage. The AME measures the average change in the predicted probability
+associated with a one-unit increase in the minimum wage.
+
+For inference, we apply the procedures discussed by
+\citet{mackinnon_nielsen_webb_2025}. We compare the conventional CV$_1$
+estimator with the exact cluster-jackknife estimator CV$_3$, its linearized
+counterpart CV$_{3L}$, and two restricted wild cluster bootstrap procedures.
+WCLR-C uses conventional empirical scores, while WCLR-S uses transformed
+scores.
+
+The \texttt{logitjack} procedure accepts one clustering variable at a time.
+We therefore report separate specifications with clustering by state and
+clustering by region.
+
+
+% ---------- Extension 2: Preliminary results table ----------
+
+\begin{table}[H]
+    \centering
+    \caption{Preliminary cluster-robust inference for the logit specifications}
+    \label{tab:extension2}
+    \small
+
+    \begin{singlespace}
+        \setlength{\tabcolsep}{3.5pt}
+
+        \begin{threeparttable}
+
+            \resizebox{\textwidth}{!}{%
+                \input{\tabdir/extension_table_2.tex}%
+            }
+
+            \begin{tablenotes}[flushleft]
+                \footnotesize
+
+                \item \textit{Notes:} These preliminary results use a random
+                1\% sample containing 15,314 observations and 99 bootstrap
+                replications. All specifications control for race and sex and
+                include education, age, year, and state fixed effects. LPM
+                denotes the linear probability model, and AME is the average
+                marginal effect from the logit model. CV$_1$ is the
+                conventional cluster-robust variance estimator. CV$_3$ is the
+                exact delete-one-cluster jackknife estimator, while
+                CV$_{3L}$ is its linearized counterpart. WCLR-C and WCLR-S are
+                restricted wild cluster bootstrap procedures. A dot indicates
+                that CV$_{3L}$ could not be computed for the student
+                specification in this small sample. The reported \(P\)-values
+                test the null hypothesis that the minimum-wage coefficient
+                equals zero. These results are a computational check and are
+                not the final full-sample estimates.
+
+            \end{tablenotes}
+
+        \end{threeparttable}
+    \end{singlespace}
+\end{table}
+
+
+% ---------- Extension 2: Interpretation and limitations ----------
+
+\subsubsection{Preliminary results}
+
+The preliminary point estimates in \Cref{tab:extension2} are broadly consistent
+across the two functional forms. For employment, the LPM coefficient is
+\(-0.0003\), while the logit AME is \(-0.0001\). Both estimates are effectively
+zero. CV$_1$ and CV$_3$ produce \(P\)-values close to \(0.99\), regardless of
+whether clustering is by state or region.
+
+For student status, both specifications imply a positive probability effect.
+The LPM coefficient is \(0.0114\), while the logit AME is \(0.0130\). With
+state clustering, the CV$_1$ and CV$_3$ \(P\)-values are \(0.0010\) and
+\(0.0026\), respectively. With region clustering, the corresponding values are
+\(0.0077\) and \(0.0119\). The preliminary CV$_1$ and exact-CV$_3$ results
+therefore reject the null hypothesis at the 5\% level.
+
+The remaining columns should not yet be interpreted substantively. CV$_{3L}$
+could not be computed for the student model in the 1\% sample. Moreover, the
+WCLR results use only 99 bootstrap replications and differ sharply from the
+analytical and exact-CV$_3$ results. These values should be treated as
+diagnostic outputs rather than evidence about the minimum-wage effect.
+
+The full estimation sample and the final number of bootstrap replications are
+required before drawing conclusions about the logit robustness exercise.
+Nevertheless, the preliminary results suggest that the null employment result
+and the positive student-status result are not driven solely by the use of a
+linear probability model.
+
+% ============================================================
+% SECTION: Discussion
+% ============================================================
 
 \section{Discussion}
 \label{sec:discussion}
@@ -317,6 +490,10 @@ procedures, clustering levels, or sample definitions
 Explain what the replication confirms, where it differs from the original
 study, and what the extensions contribute. Separate computational
 discrepancies from economically meaningful differences.
+
+% ============================================================
+% SECTION: Conclusion
+% ============================================================
 
 \section{Conclusion}
 \label{sec:conclusion}
