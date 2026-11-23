@@ -79,38 +79,208 @@ and summarize the main replication and extension findings. The target article
 is \citet{mackinnon_nielsen_webb_2023}.
 
 % ============================================================
-% SECTION: Original Study and Replication Scope
+% SECTION 2: Theoretical Framework
 % ============================================================
 
-\section{Original Study and Replication Scope}
+\section{Theoretical Framework}
+\label{sec:theory}
+
+This section sets out the regression framework and inference procedures used
+in the replication. The distinction between estimating a coefficient and
+estimating its uncertainty is central to the comparisons below.
+
+\subsection{Linear regression with clustered disturbances}
+\label{sec:clustered-model}
+
+Consider the linear model
+\begin{equation}
+    y_i = x_i'\boldsymbol{\theta} + u_i,
+    \qquad E(u_i\mid X)=0,
+    \label{eq:linear-model}
+\end{equation}
+where $X$ contains $N$ observations on $K$ linearly independent regressors,
+including the retained fixed-effect indicators. Write
+$A=(X'X)^{-1}$, so that
+$\widehat{\boldsymbol{\theta}}=AX'y$ and
+$\widehat{u}_i=y_i-x_i'\widehat{\boldsymbol{\theta}}$.
+The coefficient of interest, $\beta$, is the element of
+$\boldsymbol{\theta}$ associated with the minimum wage.
+
+Under one-way clustering, observations are partitioned into $G$ disjoint
+groups. Disturbances may be heteroskedastic and dependent within a group,
+while different groups are assumed independent. The empirical score for
+cluster $g$ is $\widehat{s}_g=X_g'\widehat{u}_g$.
+Following \citet{mackinnon_nielsen_webb_2023}, inference allows for this
+dependence without specifying every within-cluster covariance.
+
+\subsection{\texorpdfstring{HC$_1$ and CV$_1$ variance estimation}{HC1 and CV1 variance estimation}}
+\label{sec:hc1-cv1}
+
+The heteroskedasticity-robust HC$_1$ covariance estimator is
+\begin{equation}
+    \widehat{V}_{\mathrm{HC}_1}
+    = \frac{N}{N-K}\,A
+      \left(\sum_{i=1}^{N}x_i x_i'\widehat{u}_i^2\right)A.
+    \label{eq:hc1}
+\end{equation}
+It accommodates unequal error variances but excludes covariance between
+different observations. The conventional one-way cluster-robust estimator
+instead aggregates scores within clusters:
+\begin{equation}
+    \widehat{V}_{\mathrm{CV}_1}
+    = \frac{G}{G-1}\frac{N-1}{N-K}\,A
+      \left(\sum_{g=1}^{G}\widehat{s}_g\widehat{s}_g'\right)A.
+    \label{eq:cv1}
+\end{equation}
+The score products retain within-cluster covariance terms, and the leading
+scalar adjusts for degrees of freedom. HC$_1$ is the special case with one
+observation per cluster, $G=N$. Changing the covariance estimator leaves
+the OLS coefficient estimates unchanged.
+
+\subsection{\texorpdfstring{CV$_3$ and the cluster jackknife}{CV3 and the cluster jackknife}}
+\label{sec:cv3}
+
+Let $\widehat{\boldsymbol{\theta}}_{(-g)}$ denote the OLS estimator after
+deleting cluster $g$, whenever the coefficients of interest remain
+identified. The one-way CV$_3$ estimator can be written as
+\begin{equation}
+    \widehat{V}_{\mathrm{CV}_3}
+    = \frac{G-1}{G}\sum_{g=1}^{G}
+      (\widehat{\boldsymbol{\theta}}_{(-g)}
+       -\widehat{\boldsymbol{\theta}})
+      (\widehat{\boldsymbol{\theta}}_{(-g)}
+       -\widehat{\boldsymbol{\theta}})'.
+    \label{eq:cv3}
+\end{equation}
+This representation centers the deletion estimates on the full-sample
+estimate. It adjusts for cluster leverage and makes sensitivity to
+influential clusters explicit. For the minimum-wage coefficient, the
+corresponding diagonal element is
+$(G-1)G^{-1}\sum_g(\widehat{\beta}_{(-g)}-\widehat{\beta})^2$.
+The full-sample coefficient remains the reported point estimate; cluster
+deletions determine its estimated variance.
+
+\subsection{Two-way clustering}
+\label{sec:two-way-theory}
+
+Two-way clustering allows dependence whenever observations share a cluster
+in either of two dimensions. With $G$ groups in the first dimension and
+$H$ in the second, conventional two-way CV$_1$ combines the covariance
+components as
+\begin{equation}
+    \widehat{V}_{\mathrm{CV}_1,\mathrm{2way}}
+    = \widehat{V}_G + \widehat{V}_H
+      - \widehat{V}_{G\cap H},
+    \label{eq:two-way-cv1}
+\end{equation}
+where each component uses its own CV$_1$ correction and $G\cap H$ denotes
+the intersection clusters. The subtraction avoids double counting.
+For state and year clustering, dependence can extend across years within a
+state and across states within a year. One-way state-year clustering allows
+dependence only within the same state-year cell. The two-way jackknife
+extension is presented in \cref{sec:extension-cv3max}.
+
+\subsection{Hypothesis testing and bootstrap inference}
+\label{sec:testing}
+
+For $H_0:\beta=0$, covariance estimator $m$ gives
+\begin{equation}
+    t_m = \frac{\widehat{\beta}}
+    {\sqrt{[\widehat{V}_m]_{\beta\beta}}},
+    \qquad
+    P_m = 2\left[1-F_m(|t_m|)\right],
+    \label{eq:analytical-inference}
+\end{equation}
+where $F_m$ is the chosen null reference distribution. The replicated
+Table~1 uses the standard normal distribution for HC$_1$ and Student's
+$t(G-1)$ distribution for both one-way CV$_1$ and CV$_3$.
+Two-way CV$_1$ uses $t(\min\{G,H\}-1)$. These are reference approximations;
+their finite-sample accuracy depends on the cluster structure.
+
+The wild cluster restricted (WCR) bootstrap generates outcomes under the
+null by adding null-restricted fitted values to restricted residuals
+multiplied by cluster-level random weights. Re-estimating the model and its
+cluster-robust standard error gives bootstrap statistics $t_b^*$.
+For a two-sided test, the bootstrap $P$ value is the fraction more extreme
+than the observed statistic:
+\begin{equation}
+    \widehat{P}_{\mathrm{WCR}}
+    = \frac{1}{B}\sum_{b=1}^{B}
+      \mathbf{1}\{|t_b^*|>|t_{\mathrm{obs}}|\}.
+    \label{eq:wcr-pvalue}
+\end{equation}
+Thus an analytical test and WCR can yield different $P$ values for the
+same observed CV$_1$ statistic. The replication retains the weight choices
+and bootstrap clustering dimensions used for each specification.
+
+\subsection{Clustering diagnostics and finite-sample reliability}
+\label{sec:cluster-diagnostics}
+
+Score-variance tests compare a finer clustering structure under the null
+with a coarser alternative. Their standardized statistic
+$\widehat{\tau}$ has an asymptotic standard normal reference distribution;
+the one-sided analytical $P$ value is $1-\Phi(\widehat{\tau})$.
+These tests complement evidence about the sources of dependence.
+
+Cluster-size variation, leverage, and the changes in
+$\widehat{\beta}_{(-g)}$ help assess whether information is concentrated in
+a few groups. The coefficient-specific effective cluster count,
+$G_\beta^*(0)$, provides an additional diagnostic of that concentration.
+A large observation count or nominal cluster count alone does not establish
+the reliability of cluster-robust inference. The replication reports these
+diagnostics alongside the tests of the minimum-wage coefficient.
+
+% ============================================================
+% SECTION 3: Replication
+% ============================================================
+
+\section{Replication}
+\label{sec:replication}
+
+\subsection{Original study and replication scope}
 \label{sec:scope}
 
 Describe the original study, the results selected for replication, and the
 criteria used to judge whether the replication is successful.
 
-% ============================================================
-% SECTION: Data and Computational Workflow
-% ============================================================
+% ---------- Data and computational workflow ----------
 
-\section{Data and Computational Workflow}
+\subsection{Data and computational workflow}
 \label{sec:data}
 
 Describe the data, sample construction, variable definitions, software
 environment, and the sequence of scripts required to reproduce the analysis.
 Note any departures from the original materials.
 
-% ============================================================
-% SECTION: Replication Results
-% ============================================================
+% ---------- Empirical specification ----------
 
-\section{Replication Results}
-\label{sec:replication}
+\subsection{Empirical specification}
+\label{sec:empirical-specification}
+
+The minimum-wage application estimates
+\begin{equation}
+    y_{ist}=\alpha+\beta\,\mathrm{MW}_{st}
+      + Z_{ist}'\gamma+\delta_t+\eta_s+u_{ist},
+    \label{eq:minimum-wage}
+\end{equation}
+where $i$ indexes teenagers, $s$ states, and $t$ years. The outcomes are
+weekly hours among employed teenagers, employment status, and student
+status. The control vector includes race and sex indicators and education
+and age fixed effects; $\delta_t$ and $\eta_s$ denote year and state fixed
+effects. Within each outcome, the replication holds the estimation sample
+and regressors fixed while changing the covariance estimator, clustering
+structure, or bootstrap procedure.
+
+% ---------- Replication results ----------
+
+\subsection{Replication results}
+\label{sec:replication-results}
 
 Compare the reproduced results with the published results. Discuss numerical
 differences, their likely causes, and whether they alter the substantive
 conclusions.
 
-\subsection{Minimum-wage estimates}
+\subsubsection{Minimum-wage estimates}
 
 \Cref{tab:table1} reports the replicated minimum-wage coefficients and inference
 results for hours worked, employment, and school enrollment.
@@ -119,6 +289,7 @@ results for hours worked, employment, and school enrollment.
   \centering
   \caption{Replication of the minimum-wage estimates}
   \label{tab:table1}
+  \label{tab:example} % Retain the illustrative appendix cross-reference.
   \small
   \begin{singlespace}
   \setlength{\tabcolsep}{5pt}
@@ -144,7 +315,7 @@ results for hours worked, employment, and school enrollment.
    \end{singlespace}
 \end{table}
 
-\subsection{Score-variance tests for the level of clustering}
+\subsubsection{Score-variance tests for the level of clustering}
 
 \Cref{tab:table2} reports score-variance tests comparing successively coarser
 levels of clustering. The null hypothesis uses the finer clustering level,
@@ -181,6 +352,8 @@ evidence in favor of clustering at the coarser level.
   \end{singlespace}
 \end{table}
 
+\subsubsection{Cluster heterogeneity and effective cluster counts}
+
 \Cref{tab:table3} reports variation across clusters. 
 
 \begin{table}[H]
@@ -212,40 +385,12 @@ evidence in favor of clustering at the coarser level.
     \end{threeparttable}
   \end{singlespace}
 \end{table}
-\subsection{Example figure}
-
-The following block looks for
-\texttt{output/figures/example\_figure.pdf}. PDF is preferred for vector
-graphics; PNG also works after changing the extension.
-
-\begin{figure}[H]
-  \centering
-  \IfFileExists{\figdir/example_figure.pdf}{
-    \includegraphics[width=0.82\textwidth]{\figdir/example_figure.pdf}
-  }{
-    \fbox{\parbox[c][2.25in][c]{0.78\textwidth}{
-      \centering Figure placeholder\\
-      Save the final file as \texttt{output/figures/example\_figure.pdf}.
-    }}
-  }
-  \caption{Example replication figure}
-  \label{fig:example}
-\end{figure}
-
-Reference objects in the text with \verb|\cref{tab:example}| and
-\verb|\cref{fig:example}|; for example, \cref{tab:example,fig:example}.
-
 
 % ============================================================
-% SECTION: Extensions and Robustness Checks
+% SECTION 4: Extensions
 % ============================================================
 
-
-% ============================================================
-% SECTION 5: EXTENSIONS AND ROBUSTNESS CHECKS
-% ============================================================
-
-\section{Extensions and Robustness Checks}
+\section{Extensions}
 \label{sec:extensions}
 
 We conduct two extensions of the minimum-wage application. First, we examine
@@ -481,7 +626,7 @@ and the positive student-status result are not driven solely by the use of a
 linear probability model.
 
 % ============================================================
-% SECTION: Discussion
+% SECTION 5: Discussion
 % ============================================================
 
 \section{Discussion}
@@ -492,7 +637,7 @@ study, and what the extensions contribute. Separate computational
 discrepancies from economically meaningful differences.
 
 % ============================================================
-% SECTION: Conclusion
+% SECTION 6: Conclusion
 % ============================================================
 
 \section{Conclusion}
@@ -509,12 +654,36 @@ repository policy.
 \bibliographystyle{apalike}
 \bibliography{references}
 
+\clearpage
 \appendix
 
 \section{Additional Results}
 \label{app:additional}
 
 Place supplementary tables, figures, and robustness checks here.
+
+\subsection{Example figure}
+
+The following block looks for
+\texttt{output/figures/example\_figure.pdf}. PDF is preferred for vector
+graphics; PNG also works after changing the extension.
+
+\begin{figure}[H]
+  \centering
+  \IfFileExists{\figdir/example_figure.pdf}{
+    \includegraphics[width=0.82\textwidth]{\figdir/example_figure.pdf}
+  }{
+    \fbox{\parbox[c][2.25in][c]{0.78\textwidth}{
+      \centering Figure placeholder\\
+      Save the final file as \texttt{output/figures/example\_figure.pdf}.
+    }}
+  }
+  \caption{Example replication figure}
+  \label{fig:example}
+\end{figure}
+
+Reference objects in the text with \verb|\cref{tab:example}| and
+\verb|\cref{fig:example}|; for example, \cref{tab:example,fig:example}.
 
 \section{Replication Log}
 \label{app:log}
