@@ -449,35 +449,141 @@ State and year WCR $P$ value & $0.1281$ & $0.2148$ & $0.0034$ \\
 \end{frame}
 
 %------------------------------------------------
+% \begin{frame}{Replication result: clustering-level tests}
+% \footnotesize
+% \renewcommand{\arraystretch}{1.14}
+% \setlength{\tabcolsep}{5pt}
+% \centering
+% \begin{tabular}{lrrr}
+% \toprule
+% Comparison & Hours & Employed & Student \\
+% \midrule
+% None vs. state-year & $0.0000$ & $0.0000$ & $0.0021$ \\
+% None vs. state & $0.0000$ & $0.0000$ & $0.0000$ \\
+% None vs. region & $0.0000$ & $0.0000$ & $0.0033$ \\
+% State-year vs. state & $0.0113$ & $0.0000$ & $0.0009$ \\
+% State-year vs. region & $0.0058$ & $0.0000$ & $0.1020$ \\
+% State vs. region & $0.2496$ & $0.0120$ & $0.6257$ \\
+% \bottomrule
+% \end{tabular}
+
+% \vspace{0.25cm}
+% {\scriptsize One-sided asymptotic $P$ values. The null uses the finer clustering level shown first.}
+
+% \vspace{0.30cm}
+% \begin{itemize}
+%   \item No clustering is rejected for every outcome.
+%   \item State-year clustering is generally rejected in favor of state clustering.
+%   \item Evidence for region clustering over state clustering is outcome-specific.
+% \end{itemize}
+
+% \source{Replication of Table 2}
+% \end{frame}
+
+%%%%%%%%%%%
 \begin{frame}{Replication result: clustering-level tests}
-\footnotesize
-\renewcommand{\arraystretch}{1.14}
-\setlength{\tabcolsep}{5pt}
-\centering
-\begin{tabular}{lrrr}
-\toprule
-Comparison & Hours & Employed & Student \\
-\midrule
-None vs. state-year & $0.0000$ & $0.0000$ & $0.0021$ \\
-None vs. state & $0.0000$ & $0.0000$ & $0.0000$ \\
-None vs. region & $0.0000$ & $0.0000$ & $0.0033$ \\
-State-year vs. state & $0.0113$ & $0.0000$ & $0.0009$ \\
-State-year vs. region & $0.0058$ & $0.0000$ & $0.1020$ \\
-State vs. region & $0.2496$ & $0.0120$ & $0.6257$ \\
-\bottomrule
-\end{tabular}
+  \footnotesize
+  \centering
+  \renewcommand{\arraystretch}{1.05}
+  \setlength{\tabcolsep}{3pt}
 
-\vspace{0.25cm}
-{\scriptsize One-sided asymptotic $P$ values. The null uses the finer clustering level shown first.}
+  % Load the generated Table 2 and limit its height to fit the slide.
+  \sbox{0}{%
+    \resizebox{\linewidth}{!}{%
+      \input{\tabdir/table_2.tex}%
+    }%
+  }
+  \ifdim\dimexpr\ht0+\dp0\relax>0.52\textheight
+    \resizebox*{!}{0.52\textheight}{\usebox{0}}%
+  \else
+    \usebox{0}%
+  \fi
+  \par
 
-\vspace{0.30cm}
-\begin{itemize}
-  \item No clustering is rejected for every outcome.
-  \item State-year clustering is generally rejected in favor of state clustering.
-  \item Evidence for region clustering over state clustering is outcome-specific.
-\end{itemize}
+  \vspace{0.15cm}
+  {\scriptsize The null uses the finer clustering level shown first.
+  All \(P\)-values are one-sided.\par}
 
-\source{Replication of Table 2}
+  \vspace{0.15cm}
+  Using the asymptotic \(P\)-values at the 5\% level:
+  \begin{itemize}
+    \item The tests reject no clustering for all three outcomes.
+    \item State-year clustering is rejected in favor of state clustering
+          for all three outcomes.
+    \item State clustering is rejected in favor of region clustering
+          only for employment.
+  \end{itemize}
+
+  \source{Replication of Table 2}
+\end{frame}
+
+
+% ---------- Table 2: What the test compares ----------
+
+\begin{frame}{What does Table 2 test?}
+  \small
+
+  The score-variance test asks whether moving to a broader clustering
+  level increases the variance of the minimum-wage coefficient.
+
+  \begin{itemize}
+    \item \textbf{Finer level:} State-year clustering allows dependence
+          among observations in the same state and year.
+    \item \textbf{Broader level:} State clustering also allows dependence
+          across years within the same state.
+    \item \textbf{Null hypothesis:} The two levels imply the same variance
+          for the coefficient. A small one-sided \(P\)-value supports the
+          broader level.
+  \end{itemize}
+
+  \source{MacKinnon, Nielsen, and Webb (2023), Section 3.3}
+\end{frame}
+
+
+% ---------- Table 2: Worked example ----------
+
+\begin{frame}{State-year versus state clustering for hours worked}
+  \small
+
+  In the \textbf{Hours} column, the published test gives
+  \[
+    \widehat{\tau}=2.2800, \qquad
+    P_{\text{asymptotic}}=0.0113, \qquad
+    P_{\text{bootstrap}}=0.0227.
+  \]
+
+  \begin{itemize}
+    \item Both \(P\)-values are below \(0.05\), so we reject the
+          state-year null in favor of state clustering.
+    \item For hours worked, accounting for dependence across years
+          within a state matters for inference.
+    \item The test concerns the uncertainty around the minimum-wage
+          estimate. The estimated coefficient stays the same.
+  \end{itemize}
+
+  \source{MacKinnon, Nielsen, and Webb (2023), published Table 2}
+\end{frame}
+
+
+% ---------- Table 2: Authors' recommendation ----------
+
+\begin{frame}{Why the authors prefer state clustering}
+  \small
+
+  \begin{itemize}
+    \item The authors compare nested levels in order: no clustering
+          versus state-year, state-year versus state, then state
+          versus region. For a one-way choice, they suggest stopping
+          at the first null they fail to reject.
+    \item For this application, they favor \textbf{state clustering}
+          for all three outcomes. It allows dependence across years
+          within a state and gives 51 clusters. Region clustering
+          leaves only nine clusters, which makes inference harder.
+    \item Their placebo regressions also support using state-level
+          \(\mathrm{CV}_3\) and wild cluster bootstrap inference.
+  \end{itemize}
+
+  \source{MacKinnon, Nielsen, and Webb (2023), Section 8 and Table 4}
 \end{frame}
 
 %------------------------------------------------
