@@ -1,9 +1,9 @@
 # Fdb version 4
-["pdflatex"] 1795632483.53231 "/Users/maria/Documents/GitHub/econ761-cluster-robust-replication/output/presentation/cluster_robust_replication_slides.tex" "cluster_robust_replication_slides.pdf" "cluster_robust_replication_slides" 1795632485.50378 0
+["pdflatex"] 1795635471.30431 "/Users/maria/Documents/GitHub/econ761-cluster-robust-replication/output/presentation/cluster_robust_replication_slides.tex" "cluster_robust_replication_slides.pdf" "cluster_robust_replication_slides" 1795635473.42473 0
   "../tables/extension_table_1.tex" 1794780852.32265 926 4f620b68ac07a43ea8f017c35ca7d65a ""
-  "../tables/extension_table_2.tex" 1794782071.49261 826 57d1b8a6a359b5cc1c0e71a9f1e8ed8c ""
+  "../tables/extension_table_2.tex" 1795635154.84372 1347 67307197c23046e7f10f320b8410c4db ""
   "../tables/table_2.tex" 1794174002.55156 1786 0da49fba5b918566ae6053f58903cd8e ""
-  "/Users/maria/Documents/GitHub/econ761-cluster-robust-replication/output/presentation/cluster_robust_replication_slides.tex" 1795632481.2453 27543 b7f657b8239f167443b7216d3f48c362 ""
+  "/Users/maria/Documents/GitHub/econ761-cluster-robust-replication/output/presentation/cluster_robust_replication_slides.tex" 1795635471.0998 30342 49e94d90f1f6e1d014f930655f2851a1 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1254269338 2375 baa924870cfb487815765f9094cf3728 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc" 1202520719 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc" 1202520719 2405 5dcf2c1b967ee25cc46c58cd52244aed ""
@@ -260,10 +260,10 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1759955955 5467155 19efa205003f9ecad95fbbaa6ff24da1 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1741450574 3345740 46b66fdb0378f7bf5921b5eabf1762b8 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "cluster_robust_replication_slides.aux" 1795632485.2921 3657 326d769d85856df1c882340b683ed8bf "pdflatex"
-  "cluster_robust_replication_slides.nav" 1795632485.29384 2504 f282411faecc54988344dd4ba00e9875 "pdflatex"
-  "cluster_robust_replication_slides.out" 1795632484.32164 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
-  "cluster_robust_replication_slides.tex" 1795632481.2453 27543 b7f657b8239f167443b7216d3f48c362 ""
+  "cluster_robust_replication_slides.aux" 1795635473.20958 3915 81fafe1f88badd64665aebd40176826b "pdflatex"
+  "cluster_robust_replication_slides.nav" 1795635473.21121 2690 5474d22c5ffff884555771824040e220 "pdflatex"
+  "cluster_robust_replication_slides.out" 1795635472.19565 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "cluster_robust_replication_slides.tex" 1795635471.0998 30342 49e94d90f1f6e1d014f930655f2851a1 ""
   (generated)
   "cluster_robust_replication_slides.aux"
   "cluster_robust_replication_slides.log"

@@ -724,26 +724,105 @@ Save the generated tabular fragment as
 \keypoint{The extension evaluates inference, not the economic specification or the OLS coefficient estimates.}
 \end{frame}
 
-% ---------- Extension 2: Preliminary logit results ----------
+% % ---------- Extension 2: Preliminary logit results ----------
 
-\begin{frame}{Extension 2: Logit results for employment and schooling}
+% \begin{frame}{Extension 2: Logit results for employment and schooling}
+%   \centering
+%   \scriptsize
+%   \setlength{\tabcolsep}{3pt}
+
+%   \resizebox{\linewidth}{!}{%
+%     \input{\tabdir/extension_table_2.tex}%
+%   }
+
+%   \vspace{0.25cm}
+%   \begin{itemize}
+%     \item Compare the linear probability model coefficient with the
+%           logit average marginal effect. Both are in probability units.
+%     \item The inference columns report separate results for state
+%           clustering and region clustering.
+%   \end{itemize}
+
+%   \source{Extension Table 2}
+% \end{frame}
+
+
+% ---------- Extension 2: Matched-sample logit comparison ----------
+
+\begin{frame}{Extension 2: LPM and logit results}
   \centering
   \scriptsize
   \setlength{\tabcolsep}{3pt}
 
-  \resizebox{\linewidth}{!}{%
-    \input{\tabdir/extension_table_2.tex}%
-  }
+  \sbox{0}{\input{\tabdir/extension_table_2.tex}}
+  \ifdim\wd0>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{0}}%
+  \else
+    \usebox{0}%
+  \fi
+  \par
 
-  \vspace{0.25cm}
-  \begin{itemize}
-    \item Compare the linear probability model coefficient with the
-          logit average marginal effect. Both are in probability units.
-    \item The inference columns report separate results for state
-          clustering and region clustering.
-  \end{itemize}
+  \vspace{0.15cm}
+  Panel A compares probability effects and clustered standard errors.
+  Panel B reports tests of the logit coefficient.\\
+  Preliminary run based on a 1\% sample and 99 bootstrap draws.
 
   \source{Extension Table 2}
+\end{frame}
+
+
+% ---------- Extension 2: Interpretation ----------
+
+\begin{frame}{How sensitive are the results to using logit?}
+  \small
+  \begin{itemize}
+    \item \textbf{Employment.} Both estimated effects are close to zero.
+          With state clustering, the standard errors are \(0.664\)
+          for the LPM and \(0.667\) for logit.
+
+    \item \textbf{School enrollment.} With state clustering, the
+          LPM estimate is \(1.164\) (SE \(0.361\)) and the logit
+          marginal effect is \(1.302\) (SE \(0.370\)). The estimated
+          effect is a little larger under logit. Precision is similar.
+
+    \item \textbf{Bootstrap inference.} For enrollment, the logit
+          bootstrap \(P\)-value is \(0.010\) by state and \(0.081\)
+          by region. The decision at the 5\% level depends on the
+          clustering choice in this preliminary run.
+  \end{itemize}
+
+  {\scriptsize Effects and standard errors are in percentage points
+    per dollar of minimum wage. The two models use the same observations
+    and clustering for each comparison.\par}
+
+  \source{Extension Table 2}
+\end{frame}
+
+
+% ---------- Extension 2: Link to Section 4.4 ----------
+
+\begin{frame}{Cluster-robust inference for logit}
+  \small
+
+  Section 4.4 of MacKinnon, Nielsen, and Webb (2023) explains how
+  cluster-robust standard errors extend to nonlinear models such as logit.
+
+  \begin{itemize}
+    \item \textbf{Panel A compares effects on the probability scale.}
+          We use the clustered logit covariance matrix to calculate the
+          standard error of the average marginal effect. That puts it in
+          the same units as the LPM standard error.
+
+    \item \textbf{Panel B compares inference methods within logit.}
+          CV$_1$ uses the conventional clustered variance estimator
+          described in Section 4.4. The jackknife and wild cluster
+          bootstrap methods come from the authors' 2025 logit paper.
+  \end{itemize}
+
+  \source{\href{https://doi.org/10.1016/j.jeconom.2022.04.001}
+    {MacKinnon, Nielsen, and Webb (2023), Section 4.4, Eq.~(29)}
+    and \href{https://doi.org/10.1080/07474938.2025.2515161}
+    {MacKinnon, Nielsen, and Webb (2025)}}
 \end{frame}
 
 
@@ -760,6 +839,9 @@ Save the generated tabular fragment as
 \vspace{0.35cm}
 \keypoint{The final presentation should distinguish replicated findings from extension results and clearly label any incomplete bootstrap calculations.}
 \end{frame}
+
+
+
 
 %------------------------------------------------
 \begin{frame}{Recommendations for practitioners}

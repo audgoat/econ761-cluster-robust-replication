@@ -19,9 +19,11 @@ Outputs:
 Rows:
     Employment and student status, with one-way clustering by state or region.
 
-Columns:
-    LPM coefficient, logit coefficient, logit average marginal effect (AME),
-    and P-values based on CV1, CV3L, CV3, WCLR-C, and WCLR-S.
+Panels:
+    A. LPM coefficient and logit average marginal effect (AME), with clustered
+       standard errors on a common estimation sample. Both are in percentage
+       points per dollar of minimum wage.
+    B. Logit coefficient (log odds) and CV1, CV3L, CV3, WCLR-C, and WCLR-S P-values.
 
 Notes:
     logitjack currently accepts one clustering variable. State and region
@@ -86,6 +88,7 @@ insheet using "$CSV_EMPOP", clear
 * Optional development-only sample. For example, defining
 * EXT_LOGIT_SAMPLE=1 uses a random 1 percent sample. Leave the global empty for
 * the final analysis so the full sample is used.
+local sample_note "Full input sample"
 if "$EXT_LOGIT_SAMPLE" != "" {
     local sample_percent $EXT_LOGIT_SAMPLE
     if missing(`sample_percent') | `sample_percent' <= 0 | ///
@@ -95,61 +98,72 @@ if "$EXT_LOGIT_SAMPLE" != "" {
         exit 198
     }
     sample `sample_percent'
+    local sample_note "Random `sample_percent'% of input sample"
     display as text "Development sample: `sample_percent'% of observations."
 }
 
 * Rows 1-2: state clustering. Rows 3-4: region clustering.
-* Columns: LPM beta, logit beta, AME, and five P-values.
-matrix EXTENSION_TABLE_2 = J(4, 8, .)
-matrix rownames EXTENSION_TABLE_2 = ///
-    State_Employed State_Student Region_Employed Region_Student
-matrix colnames EXTENSION_TABLE_2 = ///
-    LPM_beta Logit_beta AME CV1_p CV3L_p CV3_p WCLRC_p WCLRS_p
-
-local lpm_beta_1 = .
-local lpm_beta_2 = .
-local logit_beta_1 = .
-local logit_beta_2 = .
-local ame_1 = .
-local ame_2 = .
+matrix EXTENSION_TABLE_2_EFFECTS = J(4, 6, .)
+matrix EXTENSION_TABLE_2 = J(4, 6, .)
+local row_names State_Employed State_Student Region_Employed Region_Student
+matrix rownames EXTENSION_TABLE_2_EFFECTS = `row_names'
+matrix rownames EXTENSION_TABLE_2 = `row_names'
+matrix colnames EXTENSION_TABLE_2_EFFECTS = LPM_pp LPM_se_pp AME_pp AME_se_pp N G
+matrix colnames EXTENSION_TABLE_2 = Logit_beta CV1_p CV3L_p CV3_p WCLRC_p WCLRS_p
 
 local outcome_number = 0
-
 foreach outcome in empop student {
-    local outcome_number = `outcome_number' + 1
-
-    * The LPM estimate provides the functional-form benchmark.
-    quietly regress `outcome' mw $REP_CONTROLS
-    local lpm_beta_`outcome_number' = _b[mw]
-
-    * Obtain the logit point estimate and its average marginal effect once.
-    * These do not depend on the choice of variance estimator or clustering.
-    quietly logit `outcome' mw $REP_CONTROLS
-    local logit_beta_`outcome_number' = _b[mw]
-
-    tempname ame_result
-    quietly margins, dydx(mw) predict(pr)
-    matrix `ame_result' = r(b)
-    local ame_`outcome_number' = `ame_result'[1,1]
-
+    local ++outcome_number
     foreach cluster_variable in statefip region {
-        if "`cluster_variable'" == "statefip" {
-            local row = `outcome_number'
-            local cluster_label "State"
-        }
-        else {
-            local row = `outcome_number' + 2
-            local cluster_label "Region"
-        }
+        local row = `outcome_number'
+        if "`cluster_variable'" == "region" local row = `row' + 2
 
         display as text _newline ///
-            "Logit outcome: `outcome'; clustering: `cluster_label'."
+            "Outcome: `outcome'; clustering: `cluster_variable'."
 
+        preserve
+        * Use the same pool for both clustering definitions. Then use logit's
+        * actual estimation sample for all calculations in this row.
+        quietly keep if !missing(statefip, region)
+        quietly logit `outcome' mw $REP_CONTROLS, vce(cluster `cluster_variable')
+        if e(converged) != 1 | missing(_se[mw]) | _se[mw] <= 0 {
+            display as error "The logit slope is unavailable or the model did not converge."
+            restore
+            log close extension_table_2
+            exit 498
+        }
+        local logit_beta = _b[mw]
+        local observations = e(N)
+        local clusters = e(N_clust)
+        tempvar analysis_sample
+        quietly generate byte `analysis_sample' = e(sample)
+
+        * The delta method uses the clustered covariance matrix from logit.
+        tempname margins_table
+        quietly margins, dydx(mw) predict(pr)
+        matrix `margins_table' = r(table)
+        local ame = `margins_table'[1,1]
+        local ame_se = `margins_table'[2,1]
+
+        quietly keep if `analysis_sample'
+        quietly regress `outcome' mw $REP_CONTROLS, vce(cluster `cluster_variable')
+        if e(N) != `observations' | e(N_clust) != `clusters' | ///
+            missing(_se[mw], `ame', `ame_se') | _se[mw] <= 0 | `ame_se' <= 0 {
+            display as error "The matched sample or a probability-scale standard error is unavailable."
+            restore
+            log close extension_table_2
+            exit 498
+        }
+        matrix EXTENSION_TABLE_2_EFFECTS[`row',1] = ///
+            (100*_b[mw], 100*_se[mw], 100*`ame', 100*`ame_se', `observations', `clusters')
+
+        * Run the logit inference comparison on the same observations.
         capture noisily logitjack `outcome' mw $REP_XVARS, ///
             fevar($REP_FEVARS) cluster(`cluster_variable') ///
             bootstrap reps(`boot_reps') `jackknife_option'
-
         local logitjack_rc = _rc
+        restore
+
         if `logitjack_rc' {
             display as error ///
                 "logitjack failed for `outcome' clustered by `cluster_variable'."
@@ -160,35 +174,26 @@ foreach outcome in empop student {
         tempname cv_results bootstrap_results
         matrix `cv_results' = cvtable
         matrix `bootstrap_results' = bootstuff
+        if missing(`cv_results'[1,1]) | ///
+            abs(`cv_results'[1,1] - `logit_beta') > 1e-6 * max(1, abs(`logit_beta')) {
+            display as error "The logit and logitjack coefficient estimates differ."
+            log close extension_table_2
+            exit 498
+        }
 
-        local cv1_p = `cv_results'[1,4]
         local cv3_p = .
-
+        local cv3l_row = 2
         if `include_cv3' == 1 {
             local cv3_p = `cv_results'[2,4]
-            local cv3l_p = `cv_results'[3,4]
+            local cv3l_row = 3
         }
-        else {
-            local cv3l_p = `cv_results'[2,4]
-        }
-
-        local wclrc_p = `bootstrap_results'[1,4]
-        local wclrs_p = `bootstrap_results'[2,4]
-
         matrix EXTENSION_TABLE_2[`row',1] = ///
-            `lpm_beta_`outcome_number''
-        matrix EXTENSION_TABLE_2[`row',2] = ///
-            `logit_beta_`outcome_number''
-        matrix EXTENSION_TABLE_2[`row',3] = ///
-            `ame_`outcome_number''
-        matrix EXTENSION_TABLE_2[`row',4] = `cv1_p'
-        matrix EXTENSION_TABLE_2[`row',5] = `cv3l_p'
-        matrix EXTENSION_TABLE_2[`row',6] = `cv3_p'
-        matrix EXTENSION_TABLE_2[`row',7] = `wclrc_p'
-        matrix EXTENSION_TABLE_2[`row',8] = `wclrs_p'
+            (`logit_beta', `cv_results'[1,4], `cv_results'[`cv3l_row',4], ///
+            `cv3_p', `bootstrap_results'[1,4], `bootstrap_results'[2,4])
     }
 }
 
+matrix list EXTENSION_TABLE_2_EFFECTS, format(%12.4f)
 matrix list EXTENSION_TABLE_2, format(%10.4f)
 
 local clustering_1 "State"
@@ -207,79 +212,112 @@ local outcome_4 "Student"
 
 putexcel set "$TABLES/extension_table_2.xlsx", replace
 putexcel A1 = ("Extension Table 2. Logit robustness check")
-putexcel A3 = ("Clustering") B3 = ("Outcome") ///
-    C3 = ("LPM beta") D3 = ("Logit beta") E3 = ("Logit AME") ///
-    F3 = ("CV1 P value") G3 = ("CV3L P value") ///
-    H3 = ("CV3 P value") I3 = ("WCLR-C P value") ///
-    J3 = ("WCLR-S P value")
+putexcel A3 = ("Panel A. Probability effects (percentage points per dollar)")
+putexcel A4 = ("Clustering") B4 = ("Outcome") C4 = ("LPM effect") ///
+    D4 = ("LPM SE") E4 = ("Logit AME") F4 = ("AME SE") ///
+    G4 = ("Observations") H4 = ("Clusters")
+
+putexcel A10 = ("Panel B. Inference for the logit coefficient")
+putexcel A11 = ("Clustering") B11 = ("Outcome") C11 = ("Logit coef.") ///
+    D11 = ("CV1 P") E11 = ("CV3L P") F11 = ("CV3 P") ///
+    G11 = ("WCLR-C P") H11 = ("WCLR-S P")
 
 forvalues row = 1/4 {
-    local excel_row = `row' + 3
-    putexcel A`excel_row' = ("`clustering_`row''") ///
-        B`excel_row' = ("`outcome_`row''")
+    local effects_row = `row' + 4
+    local logit_row = `row' + 11
+    putexcel A`effects_row' = ("`clustering_`row''") ///
+        B`effects_row' = ("`outcome_`row''") ///
+        A`logit_row' = ("`clustering_`row''") ///
+        B`logit_row' = ("`outcome_`row''")
 }
 
-putexcel C4 = matrix(EXTENSION_TABLE_2), nformat("0.0000")
-putexcel A9 = ("Notes:")
-putexcel A10 = ("AME is the average marginal effect of the minimum wage.")
-putexcel A11 = ("CV3L is the linearized cluster-jackknife estimator.")
-putexcel A12 = ("WCLR-C and WCLR-S are restricted logit wild cluster bootstraps.")
-putexcel A13 = ("Bootstrap replications:") B13 = (`boot_reps')
-putexcel A14 = ("Full CV3 calculated:") B14 = (`include_cv3')
+putexcel C5 = matrix(EXTENSION_TABLE_2_EFFECTS), nformat("0.000")
+putexcel G5:H8, nformat("#,##0")
+putexcel C12 = matrix(EXTENSION_TABLE_2), nformat("0.0000")
 
-putexcel A1:J14, font(Arial, 10)
-putexcel A1:J1, merge bold font(Arial, 14) vcenter
-putexcel A3:J3, bold hcenter vcenter fpattern(solid, green) ///
-    font(Arial, 10, white) border(all, thin, black)
-putexcel A4:J7, border(bottom, thin, gray)
-putexcel A9, bold
-putexcel A10:J14, font(Arial, 10, gray)
+putexcel A17 = ("Sample: `sample_note'. Bootstrap draws: `boot_reps'. Exact CV3 requested: `include_cv3'.")
+putexcel A18 = ("A: Both models use the same observations and clustering. AME = average marginal effect.")
+putexcel A19 = ("A: AME SE uses the delta method with the clustered logit covariance matrix.")
+putexcel A20 = ("B: Coefficients are in log odds. P-values test the logit coefficient against zero.")
+putexcel A21 = ("B: CV3L is the linearized jackknife. WCLR-C and WCLR-S are restricted logit bootstraps.")
+putexcel A22 = ("Blank numeric cells indicate unavailable or unrequested results.")
+
+putexcel A1:H22, font(Arial, 10)
+putexcel A1:H1, merge bold font(Arial, 14) vcenter
+putexcel A3:H3, merge bold
+putexcel A10:H10, merge bold
+foreach header_row in 4 11 {
+    putexcel A`header_row':H`header_row', bold hcenter vcenter ///
+        fpattern(solid, green) font(Arial, 10, white)
+}
+forvalues note_row = 17/22 {
+    putexcel A`note_row':H`note_row', merge font(Arial, 10, gray)
+}
+putexcel clear
+
+* Keep the exported columns readable on subsequent runs.
+local table_workbook "$TABLES/extension_table_2.xlsx"
+tempname excel_book
+mata:
+    `excel_book' = xl()
+    `excel_book'.load_book(st_local("table_workbook"))
+    `excel_book'.set_mode("open")
+    `excel_book'.set_sheet("Sheet1")
+    `excel_book'.set_column_width(1, 8, 15)
+    `excel_book'.close_book()
+end
+mata: mata drop `excel_book'
 
 * -----------------------------------------------------------------------------
-* LaTeX export: tabular fragment for the paper and presentation
+* LaTeX export: a single tabular fragment for the paper and slides
 * -----------------------------------------------------------------------------
 
-capture file close extensiontable2tex
-file open extensiontable2tex using ///
-    "$TABLES/extension_table_2.tex", write replace text
-
-file write extensiontable2tex ///
-    "% Generated by code/extensions/02_extension_table_2.do." _n
-file write extensiontable2tex ///
-    "% Bootstrap replications: `boot_reps'; CV3: `include_cv3'." _n
-file write extensiontable2tex ///
-    "\begin{tabular}{@{}llrrrrrrrr@{}}" _n
-file write extensiontable2tex "\toprule" _n
-file write extensiontable2tex ///
-    "Clustering & Outcome & LPM \(\widehat{\beta}\) & Logit \(\widehat{\beta}\) & AME & CV\(_1\) \(P\) & CV\(_{3L}\) \(P\) & CV\(_3\) \(P\) & WCLR-C \(P\) & WCLR-S \(P\) " ///
-    (char(92) + char(92)) _n
-file write extensiontable2tex "\midrule" _n
+tempname tex
+file open `tex' using "$TABLES/extension_table_2.tex", write replace text
+local row_break = char(92) + char(92)
+file write `tex' "% Generated by code/extensions/02_extension_table_2.do." _n
+file write `tex' "% Sample: `sample_note'. Bootstrap draws: `boot_reps'. Exact CV3 requested: `include_cv3'." _n
+file write `tex' "\begin{tabular}{@{}llrrrrrr@{}}" _n
+file write `tex' "\toprule" _n
+file write `tex' ///
+    "\multicolumn{8}{@{}l}{\textit{Panel A. Probability effects (pp per dollar)}}" ///
+    " `row_break'" _n
+file write `tex' "Clustering & Outcome & LPM effect & LPM SE & Logit AME & AME SE & \(N\) & \(G\)" ///
+    " `row_break'" _n
+file write `tex' "\midrule" _n
 
 forvalues row = 1/4 {
-    if `row' == 3 {
-        file write extensiontable2tex "\addlinespace[0.35em]" _n
+    file write `tex' "`clustering_`row'' & `outcome_`row'' & " ///
+        %9.3f (EXTENSION_TABLE_2_EFFECTS[`row',1]) " & " ///
+        %9.3f (EXTENSION_TABLE_2_EFFECTS[`row',2]) " & " ///
+        %9.3f (EXTENSION_TABLE_2_EFFECTS[`row',3]) " & " ///
+        %9.3f (EXTENSION_TABLE_2_EFFECTS[`row',4]) " & " ///
+        %9.0f (EXTENSION_TABLE_2_EFFECTS[`row',5]) " & " ///
+        %9.0f (EXTENSION_TABLE_2_EFFECTS[`row',6]) " `row_break'" _n
+}
+
+file write `tex' "\midrule" _n
+file write `tex' ///
+    "\multicolumn{8}{@{}l}{\textit{Panel B. Inference for the logit coefficient}}" ///
+    " `row_break'" _n
+file write `tex' ///
+    "Clustering & Outcome & Logit \(\widehat{\beta}\) & CV\(_1\) \(P\) & CV\(_{3L}\) \(P\) & CV\(_3\) \(P\) & WCLR-C \(P\) & WCLR-S \(P\)" ///
+    " `row_break'" _n
+file write `tex' "\midrule" _n
+
+forvalues row = 1/4 {
+    file write `tex' "`clustering_`row'' & `outcome_`row''"
+    forvalues column = 1/6 {
+        file write `tex' " & " %9.4f (EXTENSION_TABLE_2[`row',`column'])
     }
-
-    file write extensiontable2tex ///
-        "`clustering_`row'' & `outcome_`row'' & " ///
-        %9.4f (EXTENSION_TABLE_2[`row',1]) " & " ///
-        %9.4f (EXTENSION_TABLE_2[`row',2]) " & " ///
-        %9.4f (EXTENSION_TABLE_2[`row',3]) " & " ///
-        %9.4f (EXTENSION_TABLE_2[`row',4]) " & " ///
-        %9.4f (EXTENSION_TABLE_2[`row',5]) " & " ///
-        %9.4f (EXTENSION_TABLE_2[`row',6]) " & " ///
-        %9.4f (EXTENSION_TABLE_2[`row',7]) " & " ///
-        %9.4f (EXTENSION_TABLE_2[`row',8]) " " ///
-        (char(92) + char(92)) _n
+    file write `tex' " `row_break'" _n
 }
 
-file write extensiontable2tex "\bottomrule" _n
-file write extensiontable2tex "\end{tabular}" _n
-file close extensiontable2tex
+file write `tex' "\bottomrule" _n "\end{tabular}" _n
+file close `tex'
 
 display as result "Extension Table 2 completed."
 display as text "Excel: $TABLES/extension_table_2.xlsx"
 display as text "LaTeX: $TABLES/extension_table_2.tex"
 display as text "Log: $LOGS/extension_table_2.log"
-
 log close extension_table_2
