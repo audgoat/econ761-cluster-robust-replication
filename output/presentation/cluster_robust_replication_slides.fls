@@ -461,6 +461,9 @@ INPUT ../tables/extension_table_1.tex
 INPUT ../tables/extension_table_1.tex
 INPUT ../tables/extension_table_1.tex
 INPUT /usr/local/texlive/2025/texmf-dist/fonts/tfm/public/lm/ec-lmtt10.tfm
+INPUT ../tables/extension_table_2.tex
+INPUT ../tables/extension_table_2.tex
+INPUT ../tables/extension_table_2.tex
 OUTPUT cluster_robust_replication_slides.nav
 OUTPUT cluster_robust_replication_slides.toc
 OUTPUT cluster_robust_replication_slides.snm
