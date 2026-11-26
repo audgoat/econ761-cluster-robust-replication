@@ -194,86 +194,82 @@ where $i$ indexes teenagers, $s$ states, and $t$ years.
 \begin{frame}{Table 1 toolkit: HC$_1$ versus CV$_1$}
 \footnotesize
 
-Let $N$ be the sample size, $K$ the number of estimated coefficients
-(including fixed effects), and $G$ the number of clusters.
-Write $A=(X'X)^{-1}$ and $\widehat{u}_i=y_i-x_i'\widehat{\boldsymbol{\beta}}$.
+\textbf{Paper's notation:}
+$\boldsymbol{y}_g=\boldsymbol{X}_g\boldsymbol{\beta}+\boldsymbol{u}_g$,
+$g=1,\ldots,G$; $N=\sum_g N_g$ observations and $k$ regressors.
+The residuals and empirical cluster scores are
+\[
+  \widehat{\boldsymbol{u}}_g
+  =\boldsymbol{y}_g-\boldsymbol{X}_g\widehat{\boldsymbol{\beta}},
+  \qquad
+  \widehat{\boldsymbol{s}}_g
+  =\boldsymbol{X}_g^{\top}\widehat{\boldsymbol{u}}_g.
+\]
+\begin{equation*}
+  \mathrm{CV}_1:\quad
+  \frac{G(N-1)}{(G-1)(N-k)}
+  (\boldsymbol{X}^{\top}\boldsymbol{X})^{-1}
+  \left(\sum_{g=1}^{G}
+    \widehat{\boldsymbol{s}}_g\widehat{\boldsymbol{s}}_g^{\top}\right)
+  (\boldsymbol{X}^{\top}\boldsymbol{X})^{-1}.
+  \tag{8}
+\end{equation*}
 
-\vspace{0.18cm}
 \begin{columns}[T,onlytextwidth]
   \begin{column}{0.47\textwidth}
     {\color{wine}\textbf{HC$_1$: heteroskedasticity robust}}
-    \[
-      \widehat{V}_{\mathrm{HC}_1}
-      =\frac{N}{N-K}\,A
-      \left(\sum_{i=1}^{N}x_i x_i'\widehat{u}_i^2\right)A.
-    \]
     \begin{itemize}
-      \item Allows different error variances across individuals.
-      \item Assumes independence across individuals.
+      \item Set $G=N$: one observation per cluster.
+      \item Allows heteroskedasticity; omits covariance between different individuals.
     \end{itemize}
   \end{column}
   \begin{column}{0.48\textwidth}
     {\color{blue}\textbf{CV$_1$: cluster robust}}
-    \[
-      \widehat{V}_{\mathrm{CV}_1}
-      =\frac{G}{G-1}\frac{N-1}{N-K}\,A
-      \left(\sum_{g=1}^{G}\widehat{s}_g\widehat{s}_g'\right)A,
-    \]
-    where $\widehat{s}_g=\sum_{i\in g}x_i\widehat{u}_i$.
     \begin{itemize}
-      \item Allows dependence within each cluster.
-      \item Assumes independence across clusters.
+      \item Score products retain within-cluster covariance.
+      \item Scores are assumed uncorrelated across clusters.
     \end{itemize}
   \end{column}
 \end{columns}
 
-\vspace{0.18cm}
-\keypoint{HC$_1$ is the special case of CV$_1$ with one observation per cluster ($G=N$). Both use the same OLS coefficient estimates.}
-\source{\href{https://doi.org/10.1016/j.jeconom.2022.04.001}{MacKinnon, Nielsen, and Webb (2023), Section 2.2}}
+\vspace{0.08cm}
+\keypoint{The OLS coefficient stays fixed. HC$_1$ and CV$_1$ differ in the covariance terms used to estimate its uncertainty.}
+\source{MacKinnon, Nielsen, and Webb (2023), Eqs.~(1), (3), and (8); equation numbers follow the paper}
 \end{frame}
 
 %------------------------------------------------
 \begin{frame}{Table 1 toolkit: CV$_3$ and $t$ statistics}
 \footnotesize
 
-\begin{columns}[T,onlytextwidth]
-  \begin{column}{0.48\textwidth}
-    {\color{wine}\textbf{CV$_3$: cluster jackknife}}
+\textbf{Cluster jackknife:}
+$\widehat{\boldsymbol{\beta}}^{(g)}$ is the OLS estimate after deleting cluster $g$.
+\begin{equation*}
+  \mathrm{CV}_3:\quad
+  \frac{G-1}{G}\sum_{g=1}^{G}
+  (\widehat{\boldsymbol{\beta}}^{(g)}-\widehat{\boldsymbol{\beta}})
+  (\widehat{\boldsymbol{\beta}}^{(g)}-\widehat{\boldsymbol{\beta}})^{\top}.
+  \tag{18}
+\end{equation*}
+This adjusts for cluster leverage; large changes in
+$\widehat{\boldsymbol{\beta}}^{(g)}$ reveal influential clusters.
 
-    Delete cluster $g$ and re-estimate the minimum-wage coefficient,
-    giving $\widehat{\beta}_{(-g)}$.
-    \[
-      \widehat{\operatorname{Var}}_{\mathrm{CV}_3}(\widehat{\beta})
-      =\frac{G-1}{G}\sum_{g=1}^{G}
-      (\widehat{\beta}_{(-g)}-\widehat{\beta})^2.
-    \]
-    \begin{itemize}
-      \item Adjusts for cluster leverage through cluster deletion.
-      \item Large coefficient changes reveal influential clusters.
-    \end{itemize}
-  \end{column}
-  \begin{column}{0.47\textwidth}
-    {\color{blue}\textbf{The common test statistic}}
+\vspace{0.12cm}
+\textbf{The paper's test statistic:}
+test $H_0:\boldsymbol{a}^{\top}\boldsymbol{\beta}
+=\boldsymbol{a}^{\top}\boldsymbol{\beta}_0$ using
+\begin{equation*}
+  t_a=
+  \frac{\boldsymbol{a}^{\top}
+    (\widehat{\boldsymbol{\beta}}-\boldsymbol{\beta}_0)}
+  {(\boldsymbol{a}^{\top}\widehat{\boldsymbol{V}}\boldsymbol{a})^{1/2}}.
+  \tag{24}
+\end{equation*}
+Here $\boldsymbol{a}$ selects the minimum-wage coefficient and its null value
+is zero. $\widehat{\boldsymbol{V}}$ is the chosen covariance estimator.
 
-    Table 1 tests $H_0:\beta=0$ against $H_1:\beta\ne0$.
-    For method $m$,
-    \[
-      \operatorname{SE}_m(\widehat{\beta})
-      =\sqrt{[\widehat{V}_m]_{\beta\beta}},
-      \qquad
-      t_m=\frac{\widehat{\beta}-0}
-      {\operatorname{SE}_m(\widehat{\beta})}.
-    \]
-    \begin{itemize}
-      \item HC$_1$, CV$_1$, and CV$_3$ change the denominator.
-      \item A larger standard error gives a smaller $|t|$.
-    \end{itemize}
-  \end{column}
-\end{columns}
-
-\vspace{0.20cm}
-\keypoint{CV$_3$ uses cluster deletions to estimate uncertainty; the reported coefficient remains the full-sample OLS estimate.}
-\source{Table 1 replication code; \texttt{summclust}, CV$_1$ and CV$_3$ calculations}
+\vspace{0.12cm}
+\keypoint{In Table 1, $t_a=\widehat{\beta}/\operatorname{se}(\widehat{\beta})$. A larger CV$_3$ standard error gives a smaller $|t_a|$, with the same OLS coefficient.}
+\source{MacKinnon, Nielsen, and Webb (2023), Sections 3.4 and 4, Eqs.~(18) and (24)}
 \end{frame}
 
 %------------------------------------------------
@@ -284,46 +280,52 @@ Write $A=(X'X)^{-1}$ and $\widehat{u}_i=y_i-x_i'\widehat{\boldsymbol{\beta}}$.
   \begin{column}{0.47\textwidth}
     {\color{wine}\textbf{One-way state-year clustering}}
     \begin{itemize}
-      \item Each state-year cell is a separate cluster.
-      \item Allows dependence among teenagers in the same state and year.
-      \item Assumes independence across different cells, including the same state in different years.
+      \item Each $(g,h)$ cell is a separate cluster.
+      \item Dependence is allowed only within the same state and year.
     \end{itemize}
   \end{column}
   \begin{column}{0.48\textwidth}
     {\color{blue}\textbf{Two-way state and year clustering}}
     \begin{itemize}
-      \item Allows dependence within a state across years.
-      \item Also allows dependence across states within a year.
-      \item Assumes independence for observations sharing neither state nor year.
+      \item $g=1,\ldots,G$ states; $h=1,\ldots,H$ years.
+      \item Allows dependence within a state across years and within a year across states.
     \end{itemize}
   \end{column}
 \end{columns}
 
-\vspace{0.15cm}
-\[
-  \widehat{V}_{\text{state, year}}
-  =\widehat{V}_{\text{state}}
-   +\widehat{V}_{\text{year}}
-   -\widehat{V}_{\text{state-year}}
-  \qquad\text{(CV$_1$ components).}
-\]
-Each component includes its CV$_1$ correction. Subtracting the intersection
-avoids counting the same state-year covariance twice.
+\begin{equation*}
+\begin{aligned}
+  \widehat{\operatorname{Var}}(\widehat{\boldsymbol{\beta}})
+  &=(\boldsymbol{X}^{\top}\boldsymbol{X})^{-1}
+    \widehat{\boldsymbol{\Sigma}}
+    (\boldsymbol{X}^{\top}\boldsymbol{X})^{-1},\\[0.3em]
+  \widehat{\boldsymbol{\Sigma}}
+  &=\sum_{g=1}^{G}\widehat{\boldsymbol{s}}_g\widehat{\boldsymbol{s}}_g^{\top}
+   +\sum_{h=1}^{H}\widehat{\boldsymbol{s}}_h\widehat{\boldsymbol{s}}_h^{\top}
+   -\sum_{g=1}^{G}\sum_{h=1}^{H}
+    \widehat{\boldsymbol{s}}_{gh}\widehat{\boldsymbol{s}}_{gh}^{\top}.
+\end{aligned}
+\tag{23}
+\end{equation*}
+The intersection scores are
+$\widehat{\boldsymbol{s}}_{gh}=\boldsymbol{X}_{gh}^{\top}\widehat{\boldsymbol{u}}_{gh}$.
+Subtracting their products avoids double counting. In practice, each sum
+receives its own CV$_1$ degrees-of-freedom factor.
 
-\vspace{0.18cm}
-\keypoint{Table 1 uses 51 states, 15 years, and 765 state-year cells. Two-way inference uses both clustering dimensions.}
-\source{Table 1 replication code; \href{https://doi.org/10.1016/j.jeconom.2022.04.001}{MacKinnon, Nielsen, and Webb (2023), Section 3.6}}
+\vspace{0.08cm}
+\keypoint{Table 1: state and year use $G=51$, $H=15$; region and year use $G=9$, $H=15$. Clustering structure changes the standard error in $t_a$.}
+\source{MacKinnon, Nielsen, and Webb (2023), Section 3.6, Eqs.~(20)--(23), and Table 1}
 \end{frame}
 
 %------------------------------------------------
 \begin{frame}{From $t$ statistics to analytical $P$ values}
 \footnotesize
 
-A two-sided $P$ value uses both tails of the null reference distribution:
+Use the observed $t_a$ from Eq.~(24). A two-sided analytical $P$ value is
 \[
-  P=2\bigl[1-F_{\mathrm{ref}}(|t_{\mathrm{obs}}|)\bigr],
+  P=2\bigl[1-F(|t_a|)\bigr],
 \]
-Here $F_{\mathrm{ref}}$ is its cumulative distribution function.
+where $F$ is the cumulative distribution function of the reference below.
 
 \vspace{0.03cm}
 {\centering
@@ -333,7 +335,7 @@ Here $F_{\mathrm{ref}}$ is its cumulative distribution function.
 \toprule
 Method & Reference distribution & Table 1 reference \\
 \midrule
-HC$_1$ & Standard normal $\Phi$ & $N(0,1)$ \\
+HC$_1$ & Standard normal, $F=\Phi$ & $N(0,1)$ \\
 One-way CV$_1$, CV$_3$ & Student $t(G-1)$ & State-year: $t(764)$; state: $t(50)$; region: $t(8)$ \\
 Two-way CV$_1$ & Student $t(\min\{G,H\}-1)$ & State/year: $t(14)$; region/year: $t(8)$ \\
 \bottomrule
@@ -342,39 +344,47 @@ Two-way CV$_1$ & Student $t(\min\{G,H\}-1)$ & State/year: $t(14)$; region/year: 
 
 \vspace{0.03cm}
 \begin{itemize}
-  \item $G$ and $H$ count clusters. Fewer degrees of freedom give heavier Student-$t$ tails and larger $P$ values for the same $|t|$.
-  \item These approximations depend on the cluster structure for their accuracy.
+  \item CV$_1$ and CV$_3$ share $t(G-1)$ at a given one-way clustering level; their different standard errors change $t_a$.
+  \item Hours, CV$_3$: state $P=0.0261$ versus region $P=0.0756$.
 \end{itemize}
 
 \vspace{0.03cm}
-\keypoint{At a given one-way clustering level, CV$_1$ and CV$_3$ use the same reference distribution. Different standard errors produce different $t$ statistics and $P$ values.}
-\source{\texttt{01\_table\_1.do}; \texttt{summclust}; analytical reference labels in the replicated Table 1}
+\keypoint{Hold the test level $\alpha=0.05$ fixed: reject when $P<\alpha$. Inference changes because $t_a$ and its reference distribution change.}
+\source{MacKinnon, Nielsen, and Webb (2023), Section 4 and published Table 1}
 \end{frame}
 
 %------------------------------------------------
 \begin{frame}{From $t$ statistics to WCR $P$ values}
 \footnotesize
 
-\textbf{WCR = wild cluster restricted bootstrap: impose $H_0:\beta=0$.}
-\begin{enumerate}
-  \setlength{\itemsep}{0.10em}
-  \item Estimate the null-restricted model and obtain its fitted values and residuals.
-  \item Generate null bootstrap outcomes by multiplying residuals by one random weight per bootstrap cluster and adding the restricted fitted values.
-  \item Re-estimate the model and cluster-robust standard error to compute $t_b^*$. Repeat $B$ times.
-\end{enumerate}
-\[
-  \widehat{P}_{\mathrm{WCR}}
-  =\frac{1}{B}\sum_{b=1}^{B}
-  \mathbf{1}\!\left\{|t_b^*|>|t_{\mathrm{obs}}|\right\}.
-\]
+\textbf{WCR imposes the null.}
+$\widetilde{\boldsymbol{\beta}}$ is the restricted OLS estimate, with
+$\widetilde{\boldsymbol{u}}_g
+=\boldsymbol{y}_g-\boldsymbol{X}_g\widetilde{\boldsymbol{\beta}}$.
+\begin{equation*}
+  \boldsymbol{y}_g^{*b}
+  =\boldsymbol{X}_g\widetilde{\boldsymbol{\beta}}+\boldsymbol{u}_g^{*b},
+  \qquad
+  \boldsymbol{u}_g^{*b}=v_g^{*b}\widetilde{\boldsymbol{u}}_g.
+  \tag{35}
+\end{equation*}
+Use $\tau=|t_a|$ and bootstrap analogues $\tau_b^*$, recomputing CV$_1$
+standard errors for each draw. The paper's symmetric bootstrap $P$ value is
+\begin{equation*}
+  \widehat{P}^{*}(\tau)
+  =\frac{1}{B}\sum_{b=1}^{B}I(\tau_b^*>\tau),
+  \qquad I(\cdot)\text{ is an indicator.}
+  \tag{30}
+\end{equation*}
 
 \begin{itemize}
-  \item Table 1 uses Rademacher weights for state-year/state bootstraps and Webb weights for region bootstraps, with $B=99{,}999$.
-  \item For two-way clustering, retain the two-way variance estimator but bootstrap by year or region. The year bootstrap enumerates all $2^{15}=32{,}768$ Rademacher draws.
+  \item Table 1 uses Rademacher weights ($\pm1$), or Webb weights by region;
+  $B=99{,}999$, except the year bootstrap enumerates $2^{15}=32{,}768$ draws.
+  \item Two-way WCR bootstraps by year or region and keeps two-way standard errors.
 \end{itemize}
 
-\keypoint{WCR uses a simulated null distribution. The same observed CV$_1$ $t$ statistic can yield different analytical and bootstrap $P$ values.}
-\source{Table 1 replication code and bootstrap log; \texttt{boottest}}
+\keypoint{Hours, state and year: the same $t_a=-2.5197$ gives analytical $P=0.0245$ and WCR $P=0.1281$. Only the analytical test rejects at 5\%.}
+\source{MacKinnon, Nielsen, and Webb (2023), Eqs.~(30) and (35), and published Table 1}
 \end{frame}
 
 %------------------------------------------------
