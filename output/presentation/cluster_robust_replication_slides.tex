@@ -686,90 +686,145 @@ $G$ counts the clusters. $G_\beta^*(0)$ measures how many equally influential cl
 \end{frame}
 
 %------------------------------------------------
-\begin{frame}{Extension design: two-way jackknife inference}
+\begin{frame}{Extension 1: separating two adjustments}
+\small
+The OLS coefficient, estimation sample, controls, and fixed effects stay the same.
+
+\vspace{0.18cm}
 \begin{columns}[T,onlytextwidth]
   \begin{column}{0.47\textwidth}
-    {\color{wine}\textbf{Panel A}}
+    {\color{wine}\textbf{Clustering structures}}
+    \begin{itemize}
+      \item State and year: $G=51$, $H=15$.
+      \item Region and year: $G=9$, $H=15$.
+    \end{itemize}
 
-    Two-way clustering by state and year.
+    \vspace{0.15cm}
+    \textbf{Analytical reference distributions}
 
-    \vspace{0.35cm}
-    {\color{wine}\textbf{Panel B}}
-
-    Two-way clustering by region and year.
+    $t(14)$ for state and year; $t(8)$ for region and year.
   \end{column}
   \begin{column}{0.48\textwidth}
-    \textbf{Methods compared}
+    {\color{blue}\textbf{Methods compared}}
     \begin{itemize}
       \item Conventional two-way CV$_1$.
-      \item Original WCR procedure.
-      \item Two-way cluster jackknife.
-    \end{itemize}
-
-    \vspace{0.25cm}
-    \textbf{Reported quantities}
-    \begin{itemize}
-      \item Common OLS coefficient estimate.
-      \item Standard errors and $P$ values.
-      \item Changes in statistical conclusions.
+      \item Three-term jackknife CV$_3^{(3)}$.
+      \item Jackknife with max-SE: CV$_3^{(\max)}$.
+      \item Original WCR bootstrap.
     \end{itemize}
   \end{column}
 \end{columns}
 
-\source{Extension based on MacKinnon, Nielsen, and Webb (2024)}
+\vspace{0.20cm}
+\keypoint{CV$_1$ versus CV$_3^{(3)}$ isolates the jackknife adjustment. CV$_3^{(3)}$ versus CV$_3^{(\max)}$ isolates the max-SE step.}
+\source{Extension Table 1; MacKinnon, Nielsen, and Webb, \textit{Jackknife Inference with Two-Way Clustering}}
 \end{frame}
 
 %------------------------------------------------
-\begin{frame}{Extension results table}
+\begin{frame}{Two-way jackknife: three terms and max-SE}
+\footnotesize
+
+For each dimension $J\in\{G,H,I\}$, omit cluster $j$ and re-estimate
+$\widehat{\boldsymbol{\beta}}^{(j)}$. Here $I$ counts non-empty intersections.
+\begin{equation*}
+  \widehat{\boldsymbol{V}}_J^{\mathrm{JK}}
+  =\frac{J-1}{J}\sum_{j=1}^{J}
+  (\widehat{\boldsymbol{\beta}}^{(j)}-\widehat{\boldsymbol{\beta}})
+  (\widehat{\boldsymbol{\beta}}^{(j)}-\widehat{\boldsymbol{\beta}})^{\top}.
+  \tag{22}
+\end{equation*}
+The conventional three-term estimator uses inclusion--exclusion:
+\begin{equation*}
+  \widehat{\boldsymbol{V}}_3^{(3)}
+  =\widehat{\boldsymbol{V}}_G^{\mathrm{JK}}
+   +\widehat{\boldsymbol{V}}_H^{\mathrm{JK}}
+   -\widehat{\boldsymbol{V}}_I^{\mathrm{JK}}.
+  \tag{23}
+\end{equation*}
+For the minimum-wage coefficient, let $\widehat{v}$ denote the corresponding
+diagonal element. The max-SE procedure selects
+\[
+  \widehat{v}_3^{(\max)}
+  =\max\!\left\{\widehat{v}_3^{(3)},
+    \widehat{v}_G^{\mathrm{JK}},\widehat{v}_H^{\mathrm{JK}}\right\}.
+\]
+
+\keypoint{Both use $t(\min\{G,H\}-1)$. A negative conventional variance gives missing CV$_3^{(3)}$ SE and $P$; CV$_3^{(\max)}$ is reported separately.}
+\source{\href{https://arxiv.org/abs/2406.08880}{MacKinnon, Nielsen, and Webb, Sections 2--3, Eqs.~(22)--(23)}}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Extension 1: full-sample results}
 \scriptsize
 \centering
-\IfFileExists{\tabdir/extension_table_1.tex}{%
-  \resizebox{\textwidth}{!}{\input{\tabdir/extension_table_1.tex}}%
-}{%
-  \renewcommand{\arraystretch}{1.18}
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{llrrrrrr}
-  \toprule
-  Clustering & Outcome & $\widehat{\beta}$ & CV$_1$ SE & CV$_1$ $P$ & WCR $P$ & Jackknife SE & Jackknife $P$ \\
-  \midrule
-  State and year & Hours & TBD & TBD & TBD & TBD & TBD & TBD \\
-  State and year & Employed & TBD & TBD & TBD & TBD & TBD & TBD \\
-  State and year & Student & TBD & TBD & TBD & TBD & TBD & TBD \\
-  \addlinespace
-  Region and year & Hours & TBD & TBD & TBD & TBD & TBD & TBD \\
-  Region and year & Employed & TBD & TBD & TBD & TBD & TBD & TBD \\
-  Region and year & Student & TBD & TBD & TBD & TBD & TBD & TBD \\
-  \bottomrule
-  \end{tabular}
-}
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{2pt}
+\resizebox{\textwidth}{!}{\input{\tabdir/extension_table_1.tex}}
+\par
 
-\vspace{0.35cm}
-\small
-Save the generated tabular fragment as
-\texttt{output/tables/extension\_table\_1.tex}. The slide will load it automatically.
+\vspace{0.18cm}
+\footnotesize
+\begin{itemize}
+  \item All analytical $P$ values use $t(14)$ or $t(8)$, according to the clustering structure.
+  \item WCR uses 99,999 draws, except the year bootstrap enumerates all 32,768 Rademacher draws.
+\end{itemize}
+
+\vspace{0.12cm}
+\keypoint{The new CV$_3^{(3)}$ columns separate the jackknife adjustment from the max-SE procedure. All original CV$_1$, WCR, and CV$_3^{(\max)}$ results are unchanged.}
+\source{Generated Extension Table 1; full-sample Stata run}
 \end{frame}
 
 %------------------------------------------------
-\begin{frame}{Interpretation of the extension}
-\begin{columns}[T,onlytextwidth]
-  \begin{column}{0.47\textwidth}
-    \textbf{If results remain similar}
-    \begin{itemize}
-      \item The original conclusions are robust to the newer correction.
-      \item The clustering choice matters more than the variance estimator.
-    \end{itemize}
-  \end{column}
-  \begin{column}{0.48\textwidth}
-    \textbf{If results change}
-    \begin{itemize}
-      \item Conventional two-way inference may understate uncertainty.
-      \item Conclusions based on marginal significance require caution.
-    \end{itemize}
-  \end{column}
-\end{columns}
+\begin{frame}{Where does the max-SE step matter?}
+\small
+For \textbf{student status}, the coefficient is $\widehat{\beta}=0.0022$ throughout.
+The two jackknife procedures use the same Student-$t$ reference distribution.
 
-\vspace{0.45cm}
-\keypoint{The extension evaluates inference, not the economic specification or the OLS coefficient estimates.}
+\vspace{0.18cm}
+{\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.20}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lrrrr}
+\toprule
+ & \multicolumn{2}{c}{CV$_3^{(3)}$} & \multicolumn{2}{c}{CV$_3^{(\max)}$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Clustering & SE & $P$ & SE & $P$ \\
+\midrule
+State and year & $0.000651$ & $0.0043$ & $0.000793$ & $0.0145$ \\
+Region and year & $0.000700$ & $0.0134$ & $0.000828$ & $0.0283$ \\
+\bottomrule
+\end{tabular}
+\par}
+
+\vspace{0.18cm}
+\begin{itemize}
+  \item Max-SE increases the student-status standard error by about 22\% for state/year and 18\% for region/year clustering.
+\end{itemize}
+
+\vspace{0.10cm}
+\keypoint{Max-SE reduces precision for student status; the positive coefficient remains significant at 5\% under both jackknife procedures.}
+\source{Extension Table 1; SEs shown to six decimal places, percentage changes from unrounded estimates}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Extension 1: what changes in the conclusions?}
+\small
+\begin{itemize}
+  \setlength{\itemsep}{0.45em}
+  \item \textbf{Hours, state and year.}
+  CV$_1$ gives $P=0.0245$; both jackknife methods give $P=0.0437$.
+  All three analytical tests reject at 5\%, while WCR ($P=0.1281$) does not.
+  \item \textbf{Hours, region and year.}
+  CV$_1$ gives $P=0.0517$; both jackknife methods give $P=0.0794$.
+  WCR gives $P=0.0727$. None rejects at 5\%.
+  \item \textbf{Employment and student status.}
+  Employment remains insignificant and the positive student-status coefficient remains significant at 5\% across both clustering structures and all four methods.
+\end{itemize}
+
+\vspace{0.20cm}
+\keypoint{Max-SE adds no change for hours. For employment and student status, it widens standard errors but leaves the 5\% decisions unchanged.}
+\source{Extension Table 1; two-sided tests of the minimum-wage coefficient}
 \end{frame}
 
 % % ---------- Extension 2: Preliminary logit results ----------
@@ -878,14 +933,14 @@ Save the generated tabular fragment as
 \begin{frame}{Next steps}
 \begin{enumerate}
   \setlength{\itemsep}{0.55em}
-  \item Complete and validate the two-way cluster-jackknife calculations.
-  \item Export the extension table directly from Stata.
-  \item Compare significance decisions across CV$_1$, WCR, and jackknife inference.
+  \item Incorporate the validated CV$_3^{(3)}$ and CV$_3^{(\max)}$ comparison into the final paper.
+  \item Document the variance components and the max-SE selection.
+  \item Discuss significance decisions across CV$_1$, WCR, CV$_3^{(3)}$, and CV$_3^{(\max)}$.
   \item Add computational details and limitations to the final paper.
 \end{enumerate}
 
 \vspace{0.35cm}
-\keypoint{The final presentation should distinguish replicated findings from extension results and clearly label any incomplete bootstrap calculations.}
+\keypoint{The two-way jackknife comparison is complete; the logit results remain preliminary.}
 \end{frame}
 
 
