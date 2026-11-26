@@ -191,6 +191,44 @@ where $i$ indexes teenagers, $s$ states, and $t$ years.
 
 %------------------------------------------------
 % Tentative background slides for the replication of Table 1.
+\begin{frame}{The basics: estimation versus uncertainty}
+\footnotesize
+
+\textbf{Fixed data and regressors:}
+OLS gives $\widehat{\boldsymbol{\beta}}
+=(\boldsymbol{X}^{\top}\boldsymbol{X})^{-1}\boldsymbol{X}^{\top}\boldsymbol{y}$.
+Let $\boldsymbol{s}_g=\boldsymbol{X}_g^{\top}\boldsymbol{u}_g$
+be the score for cluster $g$ and $\boldsymbol{\beta}_0$ the true coefficient vector.
+\begin{equation*}
+  \widehat{\boldsymbol{\beta}}-\boldsymbol{\beta}_0
+  =(\boldsymbol{X}^{\top}\boldsymbol{X})^{-1}
+    \sum_{g=1}^{G}\boldsymbol{X}_g^{\top}\boldsymbol{u}_g
+  =\left(\sum_{g=1}^{G}\boldsymbol{X}_g^{\top}\boldsymbol{X}_g\right)^{-1}
+    \sum_{g=1}^{G}\boldsymbol{s}_g.
+  \tag{2}
+\end{equation*}
+\textbf{Regrouping leaves the OLS inputs unchanged:}
+$\sum_g\boldsymbol{X}_g^{\top}\boldsymbol{X}_g
+=\boldsymbol{X}^{\top}\boldsymbol{X}$ and
+$\sum_g\boldsymbol{X}_g^{\top}\boldsymbol{y}_g
+=\boldsymbol{X}^{\top}\boldsymbol{y}$.
+
+\vspace{0.10cm}
+\textbf{Uncertainty depends on the scores:}
+with $\boldsymbol{\Sigma}_g=E(\boldsymbol{s}_g\boldsymbol{s}_g^{\top})$
+and uncorrelated scores across clusters, the covariance uses
+\begin{equation*}
+  (\boldsymbol{X}^{\top}\boldsymbol{X})^{-1}
+  \left(\sum_{g=1}^{G}\boldsymbol{\Sigma}_g\right)
+  (\boldsymbol{X}^{\top}\boldsymbol{X})^{-1}.
+  \tag{4}
+\end{equation*}
+
+\keypoint{HC$_1$, CV$_1$, and CV$_3$ keep the same full-sample OLS estimate. They estimate score covariances differently, changing standard errors, $t$ statistics, and $P$ values.}
+\source{MacKinnon, Nielsen, and Webb (2023), Section 2.1, Eqs.~(2)--(4)}
+\end{frame}
+
+%------------------------------------------------
 \begin{frame}{Table 1 toolkit: HC$_1$ versus CV$_1$}
 \footnotesize
 
