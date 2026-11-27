@@ -229,6 +229,55 @@ and uncorrelated scores across clusters, the covariance uses
 \end{frame}
 
 %------------------------------------------------
+\begin{frame}{Table 1 toolkit: within-cluster covariance}
+\footnotesize
+
+\textbf{The middle of the variance formula:}
+Eq.~(4) sums the cluster score covariances
+$\boldsymbol{\Sigma}_g
+=E(\boldsymbol{s}_g\boldsymbol{s}_g^{\top})$.
+Each cluster score is the sum of its observation-level scores,
+$\boldsymbol{s}_g=\sum_{i=1}^{N_g}\boldsymbol{s}_{gi}$.
+Expanding the product gives
+\begin{equation*}
+  \boldsymbol{s}_g\boldsymbol{s}_g^{\top}
+  =
+  \sum_{i=1}^{N_g}
+    \boldsymbol{s}_{gi}\boldsymbol{s}_{gi}^{\top}
+  +
+  \sum_{i=1}^{N_g}\sum_{j\ne i}
+    \boldsymbol{s}_{gi}\boldsymbol{s}_{gj}^{\top}.
+  \tag{6}
+\end{equation*}
+
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    {\color{wine}\textbf{Same observation ($i=j$)}}
+    \begin{itemize}
+      \item The first sum gives each observation's contribution
+            to the score covariance.
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    {\color{blue}\textbf{Different observations ($i\ne j$)}}
+    \begin{itemize}
+      \item The second sum gives the cross-products for pairs
+            in the same cluster.
+      \item Their expectations are zero if the scores are uncorrelated.
+    \end{itemize}
+  \end{column}
+\end{columns}
+
+\vspace{0.08cm}
+\keypoint{Eq.~(7) isolates the expected cross-products. CV$_1$ accounts
+for them by summing fitted scores within each cluster before forming
+the outer product.}
+
+\source{MacKinnon, Nielsen, and Webb (2023), Section 2.1, Eqs.~(4), (6), and (7)}
+\end{frame}
+
+
+%------------------------------------------------
 \begin{frame}{Table 1 toolkit: HC$_1$ versus CV$_1$}
 \footnotesize
 
@@ -827,106 +876,167 @@ Region and year & $0.000700$ & $0.0134$ & $0.000828$ & $0.0283$ \\
 \source{Extension Table 1; two-sided tests of the minimum-wage coefficient}
 \end{frame}
 
-% % ---------- Extension 2: Preliminary logit results ----------
 
-% \begin{frame}{Extension 2: Logit results for employment and schooling}
-%   \centering
-%   \scriptsize
-%   \setlength{\tabcolsep}{3pt}
 
-%   \resizebox{\linewidth}{!}{%
-%     \input{\tabdir/extension_table_2.tex}%
-%   }
+%------------------------------------------------
+\begin{frame}{Extension 2: LPM versus logit}
+\small
 
-%   \vspace{0.25cm}
+For employment and student status, we fit both models on the same
+sample with the original controls and fixed effects.
+
+\vspace{0.05cm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    {\color{wine}\textbf{Linear probability model}}
+    \begin{itemize}
+      \item The minimum-wage coefficient is the slope of the fitted
+            probability.
+      \item The model gives the same slope for every observation.
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    {\color{blue}\textbf{Logit}}
+    \begin{itemize}
+      \item The coefficient is on the log-odds scale.
+      \item The slope of the fitted probability varies with $\widehat p_i$.
+            We report its average:
+            \[
+              \widehat{\mathrm{AME}}_{\mathrm{MW}}
+              = \frac{1}{N}\sum_{i=1}^{N}
+                \widehat\beta_{\mathrm{MW}}\widehat p_i(1-\widehat p_i).
+            \]
+    \end{itemize}
+  \end{column}
+\end{columns}
+
+\vspace{0.08cm}
+\keypoint{Panel A compares effects and clustered standard errors in
+percentage points per dollar of minimum wage.}
+\source{MacKinnon, Nielsen, and Webb (2023), Section 8, and Extension Table 2}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Extension 2: cluster-robust inference for logit}
+\footnotesize
+
+Section~4.4 extends the sandwich formula to nonlinear models. In logit,
+the score for cluster $g$ sums the observation-level contributions
+$\boldsymbol{x}_{gi}(y_{gi}-\widehat p_{gi})$.
+The inverse likelihood curvature $\widehat{\boldsymbol{J}}^{-1}$
+replaces $(\boldsymbol{X}^{\top}\boldsymbol{X})^{-1}$:
+\[
+  \widehat{\boldsymbol{V}}_{\mathrm{CV}_1}
+  \ \propto\
+  \widehat{\boldsymbol{J}}^{-1}
+  \left(\sum_{g=1}^{G}
+     \widehat{\boldsymbol{s}}_g\widehat{\boldsymbol{s}}_g^\top\right)
+  \widehat{\boldsymbol{J}}^{-1}.
+\]
+
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    {\color{wine}\textbf{Jackknife tests}}
+    \begin{itemize}
+      \item CV$_3$ refits logit after dropping each cluster.
+      \item CV$_{3L}$ approximates those refits using the scores
+            and curvature at the full-sample fit.
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    {\color{blue}\textbf{Bootstrap tests}}
+    \begin{itemize}
+      \item WCLR-C and WCLR-S use random cluster weights under the null.
+      \item WCLR-S adjusts the cluster scores before weighting them.
+    \end{itemize}
+  \end{column}
+\end{columns}
+
+\vspace{0.08cm}
+\keypoint{Panel B compares tests of the logit coefficient using one-way
+clustering by state or by region.}
+\source{\href{https://doi.org/10.1016/j.jeconom.2022.04.001}
+  {MNW (2023), Section 4.4, Eq.~(29)}
+  and \href{https://doi.org/10.1080/07474938.2025.2515161}
+  {MNW (2025), Sections 2--3}}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Extension 2: Full-sample logit results}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+
+\sbox{0}{\input{\tabdir/extension_table_2.tex}}
+\ifdim\wd0>\linewidth
+  \resizebox{\linewidth}{!}{\usebox{0}}%
+\else
+  \usebox{0}%
+\fi
+\par
+
+\vspace{0.16cm}
+\footnotesize
+Panel A compares LPM coefficients and logit average marginal effects
+on the same estimation sample within each outcome. Both use clustered
+standard errors, with the delta method used for the logit marginal effects.
+Panel B reports tests of the logit coefficient. Bootstrap $P$ values
+use 99{,}999 replications.
+
+\source{Extension Table 2}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Extension 2: what changes in the conclusions?}
+\small
+\begin{itemize}
+  \setlength{\itemsep}{0.45em}
+  \item \textbf{Employment.}
+  Both probability effects are close to zero. With state clustering,
+  the LPM and logit AME standard errors are $0.664$ and $0.667$.
+
+  \item \textbf{School enrollment.}
+  With state clustering, the LPM effect is $1.164$ (SE $0.361$)
+  and the logit AME is $1.302$ (SE $0.370$).
+  The estimated effect is slightly larger under logit and the
+  standard errors are similar.
+
+  \item \textbf{Inference for school enrollment.}
+  State-clustered CV$_3$ and CV$_{3L}$ give $P=0.0027$ and $P=0.0028$.
+  Both bootstrap variants give $P=0.0101$ by state and $P=0.0808$ by region.
+\end{itemize}
+
+\vspace{0.14cm}
+\keypoint{In the preliminary sample, the LPM and logit give similar precision.
+For enrollment, the bootstrap rejection at 5\% depends on the clustering level.}
+\source{Extension Table 2}
+\end{frame}
+
+% % ---------- Extension 2: Link to Section 4.4 ----------
+
+% \begin{frame}{Cluster-robust inference for logit}
+%   \small
+
+%   Section 4.4 of MacKinnon, Nielsen, and Webb (2023) explains how
+%   cluster-robust standard errors extend to nonlinear models such as logit.
+
 %   \begin{itemize}
-%     \item Compare the linear probability model coefficient with the
-%           logit average marginal effect. Both are in probability units.
-%     \item The inference columns report separate results for state
-%           clustering and region clustering.
+%     \item \textbf{Panel A compares effects on the probability scale.}
+%           We use the clustered logit covariance matrix to calculate the
+%           standard error of the average marginal effect. That puts it in
+%           the same units as the LPM standard error.
+
+%     \item \textbf{Panel B compares inference methods within logit.}
+%           CV$_1$ uses the conventional clustered variance estimator
+%           described in Section 4.4. The jackknife and wild cluster
+%           bootstrap methods come from the authors' 2025 logit paper.
 %   \end{itemize}
 
-%   \source{Extension Table 2}
+%   \source{\href{https://doi.org/10.1016/j.jeconom.2022.04.001}
+%     {MacKinnon, Nielsen, and Webb (2023), Section 4.4, Eq.~(29)}
+%     and \href{https://doi.org/10.1080/07474938.2025.2515161}
+%     {MacKinnon, Nielsen, and Webb (2025)}}
 % \end{frame}
-
-
-% ---------- Extension 2: Matched-sample logit comparison ----------
-
-\begin{frame}{Extension 2: LPM and logit results}
-  \centering
-  \scriptsize
-  \setlength{\tabcolsep}{3pt}
-
-  \sbox{0}{\input{\tabdir/extension_table_2.tex}}
-  \ifdim\wd0>\linewidth
-    \resizebox{\linewidth}{!}{\usebox{0}}%
-  \else
-    \usebox{0}%
-  \fi
-  \par
-
-  \vspace{0.15cm}
-  Panel A compares probability effects and clustered standard errors.
-  Panel B reports tests of the logit coefficient.\\
-  Preliminary run based on a 1\% sample and 99 bootstrap draws.
-
-  \source{Extension Table 2}
-\end{frame}
-
-
-% ---------- Extension 2: Interpretation ----------
-
-\begin{frame}{How sensitive are the results to using logit?}
-  \small
-  \begin{itemize}
-    \item \textbf{Employment.} Both estimated effects are close to zero.
-          With state clustering, the standard errors are \(0.664\)
-          for the LPM and \(0.667\) for logit.
-
-    \item \textbf{School enrollment.} With state clustering, the
-          LPM estimate is \(1.164\) (SE \(0.361\)) and the logit
-          marginal effect is \(1.302\) (SE \(0.370\)). The estimated
-          effect is a little larger under logit. Precision is similar.
-
-    \item \textbf{Bootstrap inference.} For enrollment, the logit
-          bootstrap \(P\)-value is \(0.010\) by state and \(0.081\)
-          by region. The decision at the 5\% level depends on the
-          clustering choice in this preliminary run.
-  \end{itemize}
-
-  {\scriptsize Effects and standard errors are in percentage points
-    per dollar of minimum wage. The two models use the same observations
-    and clustering for each comparison.\par}
-
-  \source{Extension Table 2}
-\end{frame}
-
-
-% ---------- Extension 2: Link to Section 4.4 ----------
-
-\begin{frame}{Cluster-robust inference for logit}
-  \small
-
-  Section 4.4 of MacKinnon, Nielsen, and Webb (2023) explains how
-  cluster-robust standard errors extend to nonlinear models such as logit.
-
-  \begin{itemize}
-    \item \textbf{Panel A compares effects on the probability scale.}
-          We use the clustered logit covariance matrix to calculate the
-          standard error of the average marginal effect. That puts it in
-          the same units as the LPM standard error.
-
-    \item \textbf{Panel B compares inference methods within logit.}
-          CV$_1$ uses the conventional clustered variance estimator
-          described in Section 4.4. The jackknife and wild cluster
-          bootstrap methods come from the authors' 2025 logit paper.
-  \end{itemize}
-
-  \source{\href{https://doi.org/10.1016/j.jeconom.2022.04.001}
-    {MacKinnon, Nielsen, and Webb (2023), Section 4.4, Eq.~(29)}
-    and \href{https://doi.org/10.1080/07474938.2025.2515161}
-    {MacKinnon, Nielsen, and Webb (2025)}}
-\end{frame}
 
 
 %------------------------------------------------
