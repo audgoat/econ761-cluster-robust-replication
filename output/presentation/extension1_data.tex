@@ -1,0 +1,74 @@
+% Presentation-only views of the existing Stata export.
+% Read on every LaTeX build: no estimation, generated-table edits, or copied
+% numerical results are needed when extension_table_1.tex is refreshed.
+\ExplSyntaxOn
+\ior_new:N \l_extension_input_ior
+\int_new:N \g_extension_row_int
+\seq_new:N \l_extension_cells_seq
+\tl_new:N \l_extension_value_tl
+\prop_new:N \g_extension_data_prop
+\seq_const_from_clist:Nn \c_extension_columns_seq
+  {clustering,outcome,beta,cvoneSE,cvoneP,wcrP,cvmaxSE,cvmaxP,cvthreeSE,cvthreeP}
+\cs_generate_variant:Nn \seq_set_split:Nnn { Nxn }
+\cs_generate_variant:Nn \prop_gput:Nnn { Nxx }
+
+\ior_open:Nn \l_extension_input_ior {\tabdir/extension_table_1.tex}
+\ior_str_map_inline:Nn \l_extension_input_ior
+  {
+    \regex_match:nnT {\A(?:State|Region)\s+and\s+year\s*\x{26}} {#1}
+      {
+        \int_gincr:N \g_extension_row_int
+        % The input is read as strings, so the ampersand has category 12.
+        \seq_set_split:Nxn \l_extension_cells_seq
+          {\char_generate:nn {38}{12}} {#1}
+        \int_compare:nNnF {\seq_count:N \l_extension_cells_seq} = {10}
+          {\PackageError{extension1-data}{Expected~ten~columns~in~Extension~Table~1}
+            {Check~the~Stata-generated~tabular~fragment.}}
+        \seq_map_indexed_inline:Nn \c_extension_columns_seq
+          {
+            \tl_set:Nx \l_extension_value_tl
+              {\seq_item:Nn \l_extension_cells_seq {##1}}
+            \regex_replace_all:nnN {\x{5C}} {} \l_extension_value_tl
+            \tl_trim_spaces:N \l_extension_value_tl
+            \prop_gput:Nxx \g_extension_data_prop
+              {\int_use:N \g_extension_row_int / ##2}
+              {\tl_use:N \l_extension_value_tl}
+          }
+      }
+  }
+\ior_close:N \l_extension_input_ior
+\int_compare:nNnF {\g_extension_row_int} = {6}
+  {\PackageError{extension1-data}{Expected~six~rows~in~Extension~Table~1}
+    {Check~the~Stata-generated~tabular~fragment.}}
+
+\NewExpandableDocumentCommand{\ExtValue}{mm}
+  {\prop_item:Nn \g_extension_data_prop {#1/#2}}
+\NewDocumentCommand{\ExtP}{mm}
+  {
+    \group_begin:
+    \tl_set:Nx \l_extension_value_tl {\ExtValue{#1}{#2}}
+    \str_if_eq:VnTF \l_extension_value_tl {.}
+      {\textcolor{muted}{---}}
+      {
+        \fp_compare:nNnTF {\l_extension_value_tl} < {0.05}
+          {\textcolor{wine}{\bfseries\tl_use:N \l_extension_value_tl}}
+          {\tl_use:N \l_extension_value_tl}
+      }
+    \group_end:
+  }
+\ExplSyntaxOff
+
+% Pale green identifies the two new jackknife columns; green bold numbers
+% identify P < 0.05 independently of the choice of column.
+\newcolumntype{J}{>{\columncolor{rose}}r}
+\newcommand{\ExtPTableRow}[1]{%
+  \ExtValue{#1}{clustering} & \ExtValue{#1}{outcome} &
+  \ExtP{#1}{cvoneP} & \ExtP{#1}{cvthreeP} &
+  \ExtP{#1}{cvmaxP} & \ExtP{#1}{wcrP} \\
+}
+\newcommand{\ExtFullTableRow}[1]{%
+  \ExtValue{#1}{clustering} & \ExtValue{#1}{outcome} &
+  \ExtValue{#1}{beta} & \ExtValue{#1}{cvoneSE} & \ExtValue{#1}{cvoneP} &
+  \ExtValue{#1}{cvthreeSE} & \ExtValue{#1}{cvthreeP} &
+  \ExtValue{#1}{cvmaxSE} & \ExtValue{#1}{cvmaxP} & \ExtValue{#1}{wcrP} \\
+}
