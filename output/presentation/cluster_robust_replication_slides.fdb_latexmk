@@ -1,7 +1,8 @@
 # Fdb version 4
-["pdflatex"] 1795897007.91646 "cluster_robust_replication_slides.tex" "cluster_robust_replication_slides.pdf" "cluster_robust_replication_slides" 1795897009.28195 0
+["pdflatex"] 1795973360.96524 "cluster_robust_replication_slides.tex" "cluster_robust_replication_slides.pdf" "cluster_robust_replication_slides" 1795973362.58817 0
   "../tables/extension_table_1.tex" 1795728709.47644 1276 e8f06094d8792ce4895c25341c8e3226 ""
   "../tables/extension_table_2.tex" 1795895763.08553 1342 f78ea486dc222fba46200d5e83533d2c ""
+  "../tables/table_1.tex" 1793477029.35474 2021 1039074a54b7c3a7bfc84f1d76f75c08 ""
   "../tables/table_2.tex" 1795447769.54154 1786 0da49fba5b918566ae6053f58903cd8e ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1254269338 2375 baa924870cfb487815765f9094cf3728 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/lm/lm-mathex.enc" 1202520719 3486 c7eadf5dcc57b3b2d11736679f6636ba ""
@@ -274,11 +275,12 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1793483329 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1774209607 3636776 dc5fa9b6b1453b9d196cd42edf876004 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "cluster_robust_replication_slides.aux" 1795897009.16762 5584 f819cb6958cf1783ced0321378232f3f "pdflatex"
-  "cluster_robust_replication_slides.nav" 1795897009.1686 3891 039c8a6f5f662e335f5e9e2b56790a1f "pdflatex"
-  "cluster_robust_replication_slides.out" 1795897009.16843 109 b6ff32602e7fef8766c311502c692e38 "pdflatex"
-  "cluster_robust_replication_slides.tex" 1795897006.4434 46885 6cf1a33b14a2d2ab9d5a084e1611b74f ""
+  "cluster_robust_replication_slides.aux" 1795973362.47084 6487 10716158e7ab9846f9274cdb754eabc7 "pdflatex"
+  "cluster_robust_replication_slides.nav" 1795973362.4717 4542 c01a9a35af2ca203676f72e44d37f072 "pdflatex"
+  "cluster_robust_replication_slides.out" 1795973362.47152 109 b6ff32602e7fef8766c311502c692e38 "pdflatex"
+  "cluster_robust_replication_slides.tex" 1795973360.76951 55595 0783e89443a4c83a1b2d2926eddf924b ""
   "extension1_data.tex" 1795896633.52407 3068 f6a9c440b87d2e7c49dff0cad8ab179f ""
+  "table1_data.tex" 1795973303.29761 2667 ca395c6ca9e4f332e64d3c6ff22408b4 ""
   (generated)
   "cluster_robust_replication_slides.aux"
   "cluster_robust_replication_slides.log"

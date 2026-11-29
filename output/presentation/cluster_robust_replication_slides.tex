@@ -77,6 +77,7 @@
 
 % Read existing Stata results at compile time; this never runs estimation.
 \input{extension1_data.tex}
+\input{table1_data.tex}
 
 \title{Replication and Extension of\\
 \textit{Cluster-Robust Inference: A Guide to Empirical Practice}}
@@ -241,34 +242,94 @@ is the same OLS estimate throughout. Inference requires three further choices.
 \end{frame}
 
 %------------------------------------------------
+\begin{frame}{Why does the coefficient stay the same?}
+\small
+With fixed $\boldsymbol X$ and $\boldsymbol y$,
+$\widehat{\boldsymbol\beta}=(\boldsymbol X^\top\boldsymbol X)^{-1}\boldsymbol X^\top\boldsymbol y$.
+Writing the estimation error by clusters gives
+\begin{equation*}
+  \widehat{\boldsymbol\beta}-\boldsymbol\beta_0
+  =(\boldsymbol X^\top\boldsymbol X)^{-1}\sum_{g=1}^{G}\boldsymbol s_g,
+  \qquad \boldsymbol s_g=\boldsymbol X_g^\top\boldsymbol u_g.
+  \tag{2}
+\end{equation*}
+Every partition satisfies
+$\sum_g\boldsymbol X_g^\top\boldsymbol X_g=\boldsymbol X^\top\boldsymbol X$
+and $\sum_g\boldsymbol X_g^\top\boldsymbol y_g=\boldsymbol X^\top\boldsymbol y$.
+
+For uncorrelated scores across clusters, let
+$\boldsymbol\Sigma_g=E(\boldsymbol s_g\boldsymbol s_g^\top)$. Then
+\begin{equation*}
+  \operatorname{Var}(\widehat{\boldsymbol\beta})
+  =\underbrace{\textcolor{muted}{(\boldsymbol X^\top\boldsymbol X)^{-1}}}_{\text{bread}}
+   \underbrace{\textcolor{wine}{\left(\sum_{g=1}^{G}\boldsymbol\Sigma_g\right)}}_{\text{meat}}
+   \underbrace{\textcolor{muted}{(\boldsymbol X^\top\boldsymbol X)^{-1}}}_{\text{bread}}.
+  \tag{4}
+\end{equation*}
+\keypoint{Regrouping changes the estimated meat; OLS and the bread stay fixed.}
+\source{MNW (2023), Section 2.1, Eqs.~(2)--(4); detailed derivation retained in backup}
+\end{frame}
+
+%------------------------------------------------
 
 
 
 %------------------------------------------------
-\begin{frame}{One-way clustering: HC$_1$ versus CV$_1$}
+\begin{frame}{HC$_1$, CV$_1$ and CV$_3$: what changes?}
 \small
-\begin{columns}[T,onlytextwidth]
-  \begin{column}{0.47\textwidth}
-    {\color{wine}\textbf{HC$_1$: individuals}}
-    \begin{itemize}
-      \item Allows different error variances across individuals.
-      \item Treats different individuals' contributions as uncorrelated.
-      \item Equivalent to one observation per cluster: $G=N$.
-    \end{itemize}
-  \end{column}
-  \begin{column}{0.48\textwidth}
-    {\color{blue}\textbf{CV$_1$: groups}}
-    \begin{itemize}
-      \item Adds contributions within each cluster before calculating their variance.
-      \item Allows arbitrary dependence within a cluster.
-      \item Assumes no score covariance across clusters.
-    \end{itemize}
-  \end{column}
-\end{columns}
+The common bread is $A=(\boldsymbol X^\top\boldsymbol X)^{-1}$.
+With the same full-sample residuals and regressors,
+\[
+\begin{aligned}
+  \widehat V_{\mathrm{HC}_1}
+  &=\textcolor{gold}{\frac{N}{N-k}}\,
+    A\left(\textcolor{wine}{\sum_{i=1}^{N}
+       \widehat{\boldsymbol s}_i\widehat{\boldsymbol s}_i^\top}\right)A,
+    \\[0.65em]
+  \widehat V_{\mathrm{CV}_1}
+  &=\textcolor{gold}{\frac{G(N-1)}{(G-1)(N-k)}}\,
+    A\left(\textcolor{wine}{\sum_{g=1}^{G}
+       \widehat{\boldsymbol s}_g\widehat{\boldsymbol s}_g^\top}\right)A,
+    \\[0.65em]
+  \widehat V_{\mathrm{CV}_3}
+  &=\textcolor{gold}{\frac{G-1}{G}}\,
+    A\left(\textcolor{wine}{\sum_{g=1}^{G}
+       \acute{\boldsymbol s}_g\acute{\boldsymbol s}_g^\top}\right)A.
+\end{aligned}
+\]
+\textcolor{gold}{Finite-sample correction factors} and
+\textcolor{wine}{score products} change across estimators.
 
-\vspace{0.20cm}
-\keypoint{State-year clustering groups teenagers in the same state and year. State clustering also allows dependence across years within a state.}
-\source{MacKinnon, Nielsen, and Webb (2023), Sections 2.2 and 3.3; detailed formulas in backup slides}
+\keypoint{Only the correction factor and meat change; $A$ and $\widehat{\boldsymbol\beta}$ stay fixed.}
+\source{MNW (2023), Section 2.2, Eqs.~(8) and (10); HC$_1$ is the case $G=N$}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{From individual to leverage-adjusted scores}
+\footnotesize
+An individual's empirical score is $\widehat{\boldsymbol s}_i=\boldsymbol x_i\widehat u_i$.
+Within cluster $g$, scores add up before their outer product is formed:
+\[
+  \widehat{\boldsymbol s}_g
+  =\boldsymbol X_g^\top\widehat{\boldsymbol u}_g
+  =\sum_{i=1}^{N_g}\widehat{\boldsymbol s}_{gi}.
+\]
+CV$_3$ instead uses transformed residuals:
+\[
+  \acute{\boldsymbol s}_g
+  =\boldsymbol X_g^\top M_{gg}^{-1}\widehat{\boldsymbol u}_g,
+  \qquad
+  M_{gg}=I_{N_g}-\boldsymbol X_g A\boldsymbol X_g^\top.
+\]
+\begin{itemize}
+  \item \textbf{HC$_1$:} one observation per cluster, $G=N$.
+  \item \textbf{CV$_1$:} aggregate scores within clusters, then form outer products.
+  \item \textbf{CV$_3$:} adjust scores for cluster leverage and change the finite-sample factor.
+\end{itemize}
+{\scriptsize Cluster fixed effects require appropriate partialling out; the jackknife avoids inverting $M_{gg}$.\par}
+\vspace{0.08cm}
+\keypoint{CV$_3$ has an equivalent leave-one-cluster-out representation (next slide).}
+\source{MNW (2023), Sections 2.2 and 3.4, Eqs.~(10) and (18)}
 \end{frame}
 
 %------------------------------------------------
@@ -351,72 +412,82 @@ but WCR $P=0.0357$.
 \end{frame}
 
 %------------------------------------------------
-\begin{frame}{Hours: comparing one-way inference}
+\begin{frame}{Does the clustering level matter?}
 \small
-The OLS coefficient is $\widehat\beta=-0.1539$ in every row.
-
-\vspace{0.12cm}
+CV$_1$ throughout (HC$_1$ without clustering); the OLS coefficients stay unchanged.
+\[
+  \widehat\beta_{\mathrm{Hours}}=\TOneValue{1}{hours},\quad
+  \widehat\beta_{\mathrm{Employed}}=\TOneValue{1}{employed},\quad
+  \widehat\beta_{\mathrm{Student}}=\TOneValue{1}{student}.
+\]
 {\centering
 \footnotesize
-\renewcommand{\arraystretch}{1.24}
-\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{8pt}
 \begin{tabular}{lrrrr}
 \toprule
-Method & SE (approx.) & $t_a$ & Analytical $P$ & WCR $P$ \\
+Clustering & $G$ & Hours $P$ & Employed $P$ & Student $P$ \\
 \midrule
-HC$_1$ & $0.0283$ & $-5.4469$ & $<0.0001$ & --- \\
-State CV$_1$ & $0.0623$ & $-2.4696$ & $0.0170$ & $0.0357$ \\
-State CV$_3$ & $0.0671$ & $-2.2925$ & $0.0261$ & --- \\
+\TOnePRow{None (HC$_1$)}{$N$}{3}
+\TOnePRow{State-year}{765}{5}
+\TOnePRow{State}{51}{10}
+\TOnePRow{Region}{9}{15}
 \bottomrule
 \end{tabular}
 \par}
-{\scriptsize SEs recovered from rounded Table 1 coefficients and $t$ statistics.}
-
-\vspace{0.12cm}
+\vspace{0.10cm}
+\footnotesize
 \begin{itemize}
-  \item Accounting for within-state dependence raises the estimated uncertainty substantially relative to HC$_1$.
-  \item The jackknife raises the standard error further. All reported tests still reject at 5\%.
+  \item Employment loses significance with state clustering.
+  \item Hours loses significance at 5\% with region clustering.
+  \item Student status remains significant at every clustering level shown.
 \end{itemize}
-\keypoint{One coefficient can generate several $P$ values: clustering, variance estimation, and the reference distribution are separate choices.}
-\source{Replication of Table 1; hours regression}
+\keypoint{Clustering changes variance and reference: normal (HC$_1$) or $t(G-1)$ (CV$_1$).}
+\source{Replicated Table 1; analytical, two-sided $P$ values; green bold means $P<0.05$}
 \end{frame}
 
 %------------------------------------------------
-\begin{frame}{Minimum-wage estimates}
-\small
-\renewcommand{\arraystretch}{1.20}
-\setlength{\tabcolsep}{7pt}
-\centering
+\begin{frame}{Does the inference method matter?}
+\footnotesize
+Hold state clustering fixed: $G=51$. The same three OLS coefficients apply.
+
+\vspace{0.10cm}
+{\centering
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{9pt}
 \begin{tabular}{lrrr}
 \toprule
- & Hours & Employed & Student \\
+Method & Hours $P$ & Employed $P$ & Student $P$ \\
 \midrule
-$\widehat{\beta}$ & $-0.1539$ & $-0.0037$ & $0.0022$ \\
-\addlinespace
-State-year WCR $P$ value & $0.0027$ & $0.0149$ & $0.0003$ \\
-State WCR $P$ value & $0.0357$ & $0.2164$ & $0.0240$ \\
-State and year WCR $P$ value & $0.1281$ & $0.2148$ & $0.0034$ \\
+\TOneMethodRow{CV$_1$ --- $t(50)$}{10}
+\TOneMethodRow{CV$_3$ --- $t(50)$}{13}
+\TOneMethodRow{CV$_1$ --- WCR}{11}
 \bottomrule
 \end{tabular}
+\par}
 
-\vspace{0.12cm}
-{\footnotesize \textbf{State-year} means one cluster per cell;
-\textbf{state and year} means two-way clustering. Its mechanics follow in Extension 1.\par}
-\vspace{0.12cm}
-\begin{columns}[T,onlytextwidth]
-  \begin{column}{0.47\textwidth}
-    \textbf{Stable finding}
+\vspace{0.10cm}
+\textbf{Hours:} SEs below are recovered as $|\widehat\beta/t_a|$ from rounded results.\par
+{\centering
+\renewcommand{\arraystretch}{1.10}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{lrr}
+\toprule
+Quantity & CV$_1$ & CV$_3$ \\
+\midrule
+Coefficient & $\TOneValue{1}{hours}$ & $\TOneValue{1}{hours}$ \\
+SE (approx.) & $\TOneSE{9}{hours}$ & $\TOneSE{12}{hours}$ \\
+$t_a$ & $\TOneValue{9}{hours}$ & $\TOneValue{12}{hours}$ \\
+\bottomrule
+\end{tabular}
+\par}
 
-    Higher minimum wages are associated with greater student enrollment.
-  \end{column}
-  \begin{column}{0.48\textwidth}
-    \textbf{Sensitive finding}
-
-    The hours result loses significance under the state-and-year WCR procedure.
-  \end{column}
-\end{columns}
-
-\source{Replication of Table 1}
+\begin{itemize}
+  \setlength{\itemsep}{0.10em}
+  \item \textbf{CV$_1$ vs. CV$_3$:} different variance estimator; same clustering and $t(50)$ reference.
+  \item \textbf{CV$_1$: $t(50)$ vs. WCR:} same observed $t_a$; different reference distribution.
+\end{itemize}
+\source{Replicated Table 1; values loaded directly from the existing Stata export}
 \end{frame}
 
 %------------------------------------------------
@@ -1308,6 +1379,177 @@ Clustering & Outcome & $\widehat\beta$ & SE & $P$ & SE & $P$ & SE & $P$ & WCR $P
   \item WCR requests 99,999 draws; the year bootstrap enumerates 32,768 Rademacher combinations. Region bootstraps use Webb weights.
 \end{itemize}
 \source{Full-sample Extension Table 1; no estimation was rerun for these slides}
+\end{frame}
+
+
+%------------------------------------------------
+\begin{frame}{Backup: complete Table 1 --- individual and state clustering}
+\scriptsize
+\centering
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrrr}
+\toprule
+Clustering / estimator & Statistic & Hours & Employed & Student \\
+\midrule
+\TOneFullRow{}{Coefficient}{1}
+\addlinespace[0.25em]
+\TOneFullRow{None: HC$_1$}{$t_a$}{2}
+\TOneFullRow{}{$P$, normal}{3}
+\addlinespace[0.25em]
+\TOneFullRow{State-year: CV$_1$}{$t_a$}{4}
+\TOneFullRow{}{$P$, $t(764)$}{5}
+\TOneFullRow{}{$P$, WCR}{6}
+\TOneFullRow{State-year: CV$_3$}{$t_a$}{7}
+\TOneFullRow{}{$P$, $t(764)$}{8}
+\addlinespace[0.25em]
+\TOneFullRow{State: CV$_1$}{$t_a$}{9}
+\TOneFullRow{}{$P$, $t(50)$}{10}
+\TOneFullRow{}{$P$, WCR}{11}
+\TOneFullRow{State: CV$_3$}{$t_a$}{12}
+\TOneFullRow{}{$P$, $t(50)$}{13}
+\bottomrule
+\end{tabular}
+\par
+\vspace{0.14cm}
+\footnotesize
+These are the complete individual-, state-year-, and state-clustered blocks
+of the replicated Table 1. Values are reported to four decimal places;
+$P=0.0000$ denotes rounding, not an exact zero.
+\source{Generated Table 1; all numerical entries loaded from the existing replication output}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Backup: complete Table 1 --- region and two-way clustering}
+\scriptsize
+\centering
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{llrrr}
+\toprule
+Clustering / estimator & Statistic & Hours & Employed & Student \\
+\midrule
+\TOneFullRow{}{Coefficient}{1}
+\addlinespace[0.25em]
+\TOneFullRow{Region: CV$_1$}{$t_a$}{14}
+\TOneFullRow{}{$P$, $t(8)$}{15}
+\TOneFullRow{}{$P$, WCR}{16}
+\TOneFullRow{Region: CV$_3$}{$t_a$}{17}
+\TOneFullRow{}{$P$, $t(8)$}{18}
+\addlinespace[0.25em]
+\TOneFullRow{State and year: CV$_1^{(3)}$}{$t_a$}{19}
+\TOneFullRow{}{$P$, $t(14)$}{20}
+\TOneFullRow{}{$P$, WCR (year)}{21}
+\addlinespace[0.25em]
+\TOneFullRow{Region and year: CV$_1^{(3)}$}{$t_a$}{22}
+\TOneFullRow{}{$P$, $t(8)$}{23}
+\TOneFullRow{}{$P$, WCR (region)}{24}
+\bottomrule
+\end{tabular}
+\par
+\vspace{0.14cm}
+\footnotesize
+The WCR bootstrap dimension for two-way clustering is shown in parentheses.
+These are the complete remaining blocks of the replicated Table 1.
+\source{Generated Table 1; all numerical entries loaded from the existing replication output}
+\end{frame}
+
+% Original main slides retained unchanged in content, as requested.
+
+%------------------------------------------------
+\begin{frame}{Backup: intuitive HC$_1$ versus CV$_1$}
+\small
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    {\color{wine}\textbf{HC$_1$: individuals}}
+    \begin{itemize}
+      \item Allows different error variances across individuals.
+      \item Treats different individuals' contributions as uncorrelated.
+      \item Equivalent to one observation per cluster: $G=N$.
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    {\color{blue}\textbf{CV$_1$: groups}}
+    \begin{itemize}
+      \item Adds contributions within each cluster before calculating their variance.
+      \item Allows arbitrary dependence within a cluster.
+      \item Assumes no score covariance across clusters.
+    \end{itemize}
+  \end{column}
+\end{columns}
+
+\vspace{0.20cm}
+\keypoint{State-year clustering groups teenagers in the same state and year. State clustering also allows dependence across years within a state.}
+\source{MacKinnon, Nielsen, and Webb (2023), Sections 2.2 and 3.3; detailed formulas in backup slides}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Backup: original one-way hours comparison}
+\small
+The OLS coefficient is $\widehat\beta=-0.1539$ in every row.
+
+\vspace{0.12cm}
+{\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{lrrrr}
+\toprule
+Method & SE (approx.) & $t_a$ & Analytical $P$ & WCR $P$ \\
+\midrule
+HC$_1$ & $0.0283$ & $-5.4469$ & $<0.0001$ & --- \\
+State CV$_1$ & $0.0623$ & $-2.4696$ & $0.0170$ & $0.0357$ \\
+State CV$_3$ & $0.0671$ & $-2.2925$ & $0.0261$ & --- \\
+\bottomrule
+\end{tabular}
+\par}
+{\scriptsize SEs recovered from rounded Table 1 coefficients and $t$ statistics.}
+
+\vspace{0.12cm}
+\begin{itemize}
+  \item Accounting for within-state dependence raises the estimated uncertainty substantially relative to HC$_1$.
+  \item The jackknife raises the standard error further. All reported tests still reject at 5\%.
+\end{itemize}
+\keypoint{One coefficient can generate several $P$ values: clustering, variance estimation, and the reference distribution are separate choices.}
+\source{Replication of Table 1; hours regression}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Backup: original minimum-wage results}
+\small
+\renewcommand{\arraystretch}{1.20}
+\setlength{\tabcolsep}{7pt}
+\centering
+\begin{tabular}{lrrr}
+\toprule
+ & Hours & Employed & Student \\
+\midrule
+$\widehat{\beta}$ & $-0.1539$ & $-0.0037$ & $0.0022$ \\
+\addlinespace
+State-year WCR $P$ value & $0.0027$ & $0.0149$ & $0.0003$ \\
+State WCR $P$ value & $0.0357$ & $0.2164$ & $0.0240$ \\
+State and year WCR $P$ value & $0.1281$ & $0.2148$ & $0.0034$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.12cm}
+{\footnotesize \textbf{State-year} means one cluster per cell;
+\textbf{state and year} means two-way clustering. Its mechanics follow in Extension 1.\par}
+\vspace{0.12cm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    \textbf{Stable finding}
+
+    Higher minimum wages are associated with greater student enrollment.
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \textbf{Sensitive finding}
+
+    The hours result loses significance under the state-and-year WCR procedure.
+  \end{column}
+\end{columns}
+
+\source{Replication of Table 1}
 \end{frame}
 
 \end{document}

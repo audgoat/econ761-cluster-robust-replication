@@ -1,0 +1,73 @@
+% Presentation-only views of the existing Table 1 Stata export.
+% Row numbers follow the 24-row TABLE1 matrix in code/replication/01_table_1.do.
+% Read numerical triples from the right-hand end of each row so that escaped
+% ampersands in two-way clustering labels do not affect the parser.
+\ExplSyntaxOn
+\ior_new:N \l_tableone_input_ior
+\int_new:N \g_tableone_row_int
+\seq_new:N \l_tableone_match_seq
+\tl_new:N \l_tableone_value_tl
+\prop_new:N \g_tableone_data_prop
+\cs_generate_variant:Nn \prop_gput:Nnn { Nxx }
+
+\ior_open:Nn \l_tableone_input_ior {\tabdir/table_1.tex}
+\ior_str_map_inline:Nn \l_tableone_input_ior
+  {
+    \regex_extract_once:nnNT
+      {
+        \x{26}\s*([-+]?(?:\d+\.\d+|\.))\s*
+        \x{26}\s*([-+]?(?:\d+\.\d+|\.))\s*
+        \x{26}\s*([-+]?(?:\d+\.\d+|\.))\s*
+        \x{5C}\x{5C}\s*\Z
+      }
+      {#1} \l_tableone_match_seq
+      {
+        \int_gincr:N \g_tableone_row_int
+        \prop_gput:Nxx \g_tableone_data_prop
+          {\int_use:N \g_tableone_row_int / hours}
+          {\seq_item:Nn \l_tableone_match_seq {2}}
+        \prop_gput:Nxx \g_tableone_data_prop
+          {\int_use:N \g_tableone_row_int / employed}
+          {\seq_item:Nn \l_tableone_match_seq {3}}
+        \prop_gput:Nxx \g_tableone_data_prop
+          {\int_use:N \g_tableone_row_int / student}
+          {\seq_item:Nn \l_tableone_match_seq {4}}
+      }
+  }
+\ior_close:N \l_tableone_input_ior
+\int_compare:nNnF {\g_tableone_row_int} = {24}
+  {\PackageError{table1-data}{Expected~24~numerical~rows~in~replicated~Table~1}
+    {Check~the~existing~Stata-generated~tabular~fragment.}}
+
+\NewExpandableDocumentCommand{\TOneValue}{mm}
+  {\prop_item:Nn \g_tableone_data_prop {#1/#2}}
+\NewDocumentCommand{\TOneP}{mm}
+  {
+    \group_begin:
+    \tl_set:Nx \l_tableone_value_tl {\TOneValue{#1}{#2}}
+    \str_if_eq:VnTF \l_tableone_value_tl {.}
+      {\textcolor{muted}{---}}
+      {
+        \fp_compare:nNnT {\l_tableone_value_tl} < {0.05}
+          {\color{wine}\bfseries}
+        % A displayed 0.0000 is rounded; do not present it as an exact zero.
+        \fp_compare:nNnTF {\l_tableone_value_tl} = {0}
+          {\ensuremath{<}0.0001}
+          {\tl_use:N \l_tableone_value_tl}
+      }
+    \group_end:
+  }
+\NewExpandableDocumentCommand{\TOneSE}{mm}
+  {\fp_eval:n {round(abs(\TOneValue{1}{#2}/\TOneValue{#1}{#2}),4)}}
+\ExplSyntaxOff
+
+\newcommand{\TOnePRow}[3]{%
+  #1 & #2 & \TOneP{#3}{hours} & \TOneP{#3}{employed} & \TOneP{#3}{student} \\
+}
+\newcommand{\TOneMethodRow}[2]{%
+  #1 & \TOneP{#2}{hours} & \TOneP{#2}{employed} & \TOneP{#2}{student} \\
+}
+\newcommand{\TOneFullRow}[3]{%
+  #1 & #2 & \TOneValue{#3}{hours} &
+  \TOneValue{#3}{employed} & \TOneValue{#3}{student} \\
+}
