@@ -503,6 +503,9 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmssbx10.tfm
 INPUT ../tables/extension_table_2.tex
 INPUT ../tables/extension_table_2.tex
 INPUT ../tables/extension_table_2.tex
+INPUT ../tables/table_3.tex
+INPUT ../tables/table_3.tex
+INPUT ../tables/table_3.tex
 OUTPUT cluster_robust_replication_slides.nav
 OUTPUT cluster_robust_replication_slides.toc
 OUTPUT cluster_robust_replication_slides.snm

@@ -631,34 +631,48 @@ $t_a$ & $\TOneValue{9}{hours}$ & $\TOneValue{12}{hours}$ \\
 \end{frame}
 
 %------------------------------------------------
-\begin{frame}{Effective number of clusters}
+% Table 3. Suggested speaking time: 90--120 seconds.
+% Values verified against output/tables/table_3.tex and output/logs/table_3.log.
+\begin{frame}{Table 3: Do we really have many clusters?}
 \footnotesize
-\renewcommand{\arraystretch}{1.10}
+{\centering
+\renewcommand{\arraystretch}{1.00}
 \setlength{\tabcolsep}{8pt}
-\centering
-\begin{tabular}{llrr}
+\begin{tabular}{lrrr}
 \toprule
-Sample & Clustering & $G$ & $G_\beta^*(0)$ \\
+Clustering & Actual $G$ & Effective $G_\beta^*(0)$: Hours & Effective $G_\beta^*(0)$: Employed/student \\
 \midrule
-Hours & State-year & 765 & 79.4 \\
-Hours & State & 51 & 16.2 \\
-Hours & Region & 9 & 7.5 \\
-Hours & Year & 15 & 6.6 \\
-\addlinespace
-Employment/student & State-year & 765 & 66.0 \\
-Employment/student & State & 51 & 13.1 \\
-Employment/student & Region & 9 & 7.0 \\
-Employment/student & Year & 15 & 6.5 \\
+State-year & 765 & 79.4 & 66.0 \\
+\rowcolor{rose}
+\textcolor{wine}{\textbf{State}} & \textcolor{wine}{\textbf{51}}
+ & \textcolor{wine}{\textbf{16.2}} & \textcolor{wine}{\textbf{13.1}} \\
+Region & 9 & 7.5 & 7.0 \\
+\rowcolor{rose}
+\textcolor{wine}{\textbf{Year}} & \textcolor{wine}{\textbf{15}}
+ & \textcolor{wine}{\textbf{6.6}} & \textcolor{wine}{\textbf{6.5}} \\
 \bottomrule
 \end{tabular}
-\par
+\par}
 
-\vspace{0.12cm}
-Nominal count $G$ versus effective count $G_\beta^*(0)$ for the minimum-wage coefficient.
+\begin{columns}[c,onlytextwidth]
+  \begin{column}{0.29\textwidth}
+    \centering
+    $\displaystyle G_\beta^*(0)=\frac{1}{\sum_{g=1}^{G}L_{g\beta}^{2}}.$\par
+  \end{column}
+  \begin{column}{0.68\textwidth}
+    $L_{g\beta}$ is cluster $g$'s share of identifying variation in minimum wage,
+    after controlling for the other regressors.
+  \end{column}
+\end{columns}
+Equal shares give $G_\beta^*(0)=G$; concentration in a few clusters lowers $G_\beta^*(0)$.
 
-\vspace{0.12cm}
-\keypoint{There are 15 years, but only about 6.5--6.6 effective year clusters. This motivates examining alternative two-way variance estimators.}
-\source{MNW (2023), Table 3; reproduced in the generated Table 3}
+\textbf{States:} $51\to13$--$16$ effective; \textbf{years:} $15\to$ about $6.5$.\par
+\textbf{Regions:} relatively homogeneous by this diagnostic, but only nine actual clusters.
+
+\keypoint{Having many clusters does not guarantee reliable inference when identifying variation is concentrated in a few clusters.}
+\textbf{Diagnostic only:} retain actual $G$ in degrees-of-freedom corrections and reference distributions.\par
+\textbf{Extension 1:} investigate two-way jackknife (CV$_3$) inference for states and years.
+\source{Replicated Table 3; MNW (2023), Sections 7 and 8.1; technical details in backup}
 \end{frame}
 
 %------------------------------------------------
@@ -1550,6 +1564,62 @@ State and year WCR $P$ value & $0.1281$ & $0.2148$ & $0.0034$ \\
 \end{columns}
 
 \source{Replication of Table 1}
+\end{frame}
+
+
+%------------------------------------------------
+\begin{frame}{Backup: original effective number of clusters}
+\footnotesize
+\renewcommand{\arraystretch}{1.10}
+\setlength{\tabcolsep}{8pt}
+\centering
+\begin{tabular}{llrr}
+\toprule
+Sample & Clustering & $G$ & $G_\beta^*(0)$ \\
+\midrule
+Hours & State-year & 765 & 79.4 \\
+Hours & State & 51 & 16.2 \\
+Hours & Region & 9 & 7.5 \\
+Hours & Year & 15 & 6.6 \\
+\addlinespace
+Employment/student & State-year & 765 & 66.0 \\
+Employment/student & State & 51 & 13.1 \\
+Employment/student & Region & 9 & 7.0 \\
+Employment/student & Year & 15 & 6.5 \\
+\bottomrule
+\end{tabular}
+\par
+
+\vspace{0.12cm}
+Nominal count $G$ versus effective count $G_\beta^*(0)$ for the minimum-wage coefficient.
+
+\vspace{0.12cm}
+\keypoint{There are 15 years, but only about 6.5--6.6 effective year clusters. This motivates examining alternative two-way variance estimators.}
+\source{MNW (2023), Table 3; reproduced in the generated Table 3}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Backup: Table 3 --- cluster sizes and partial leverage}
+\scriptsize
+{\centering
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.10}
+\resizebox{0.78\textwidth}{!}{\input{\tabdir/table_3.tex}}
+\par}
+
+\footnotesize
+\begin{equation*}
+  L_{g\beta}
+  =\frac{\widehat{\boldsymbol x}_{g\beta}^{\top}
+         \widehat{\boldsymbol x}_{g\beta}}
+        {\widehat{\boldsymbol x}_{\beta}^{\top}
+         \widehat{\boldsymbol x}_{\beta}}.
+  \tag{39}
+\end{equation*}
+Residualized minimum wage $\widehat{\boldsymbol x}_\beta$ is the variation remaining
+after controlling for the other regressors, including fixed effects;
+$\widehat{\boldsymbol x}_{g\beta}$ is its subvector for cluster $g$.
+\source{MNW (2023), Eq.~(39), Section 7 and Table 3; full table read from the existing Stata export}
 \end{frame}
 
 \end{document}
