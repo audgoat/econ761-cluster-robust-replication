@@ -154,14 +154,13 @@
 %------------------------------------------------
 \begin{frame}{Minimum-wage application}
 \small
-We study how minimum wage relates to teenagers' weekly hours (among those
-employed), employment status, and student status:
+How minimum wage relates to teenagers' weekly hours, employment status, and student status:
 \[
   y_{ist}=\alpha+\beta\,\mathrm{MW}_{st}
   +Z_{ist}\gamma+\delta_t+\eta_s+u_{ist}.
 \]
-For each outcome, the full-sample OLS coefficient estimate stays unchanged
-across inference methods, holding the sample and regressors fixed.
+For each outcome, the OLS coefficient estimate stays unchanged
+across inference methods.
 
 \vspace{0.20cm}
 \begin{columns}[T,onlytextwidth]
@@ -203,66 +202,58 @@ across inference methods, holding the sample and regressors fixed.
 
 
 %------------------------------------------------
-\begin{frame}{HC$_1$, CV$_1$ and CV$_3$: what changes?}
-\small
-The common bread is $A=(\boldsymbol X^\top\boldsymbol X)^{-1}$.
-With the same full-sample residuals and regressors,
-\[
-\begin{aligned}
-  \widehat V_{\mathrm{HC}_1}
-  &=\textcolor{gold}{\frac{N}{N-k}}\,
-    A\left(\textcolor{wine}{\sum_{i=1}^{N}
-       \widehat{\boldsymbol s}_i\widehat{\boldsymbol s}_i^\top}\right)A,
-    \\[0.65em]
-  \widehat V_{\mathrm{CV}_1}
-  &=\textcolor{gold}{\frac{G(N-1)}{(G-1)(N-k)}}\,
-    A\left(\textcolor{wine}{\sum_{g=1}^{G}
-       \widehat{\boldsymbol s}_g\widehat{\boldsymbol s}_g^\top}\right)A,
-    \\[0.65em]
-  \widehat V_{\mathrm{CV}_3}
-  &=\textcolor{gold}{\frac{G-1}{G}}\,
-    A\left(\textcolor{wine}{\sum_{g=1}^{G}
-       \acute{\boldsymbol s}_g\acute{\boldsymbol s}_g^\top}\right)A.
-\end{aligned}
-\]
-\textcolor{gold}{Finite-sample correction factors} and
-\textcolor{wine}{score products} change across estimators.
+% Section 2.2 toolkit. Suggested speaking time: 90--120 seconds.
+% The original formula and score slides are retained beside the jackknife backup.
+\begin{frame}{Three variance estimators: what changes?}
+\normalsize
+{\centering
+ $\displaystyle
+  \widehat V
+  =\underbrace{\textcolor{muted}{c}}_{\text{correction factor}}
+   \underbrace{A}_{\text{bread}}
+   \underbrace{\textcolor{wine}{\widehat\Sigma}}_{\text{meat}}
+   \underbrace{A}_{\text{bread}},
+  \qquad A=(\boldsymbol X^\top\boldsymbol X)^{-1}.
+ $\par}
 
-\keypoint{Only the correction factor and meat change; $A$ and $\widehat{\boldsymbol\beta}$ stay fixed.}
-% \source{MNW (2023), Section 2.2, Eqs.~(8) and (10); HC$_1$ is the case $G=N$}
-\slidenote{CV$_1$: Eq.~(8); CV$_3$: Eq.~(10). HC$_1$ uses $G=N$.}
+\vspace{0.10cm}
+{\centering
+\setlength{\tabcolsep}{8pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lccc@{}}
+\textbf{Estimator} & \textbf{Correction factor} & \textbf{Meat} & \textbf{Score} \\
+\midrule
+{\color{wine}\textbf{HC$_1$}}
+ & $\displaystyle\textcolor{muted}{\frac{N}{N-k}}$
+ & $\displaystyle\textcolor{wine}{\sum_{i=1}^{N}
+     \widehat{\boldsymbol s}_i\widehat{\boldsymbol s}_i^\top}$
+ & $\widehat{\boldsymbol s}_i=\boldsymbol x_i\widehat u_i$ \\
+\addlinespace[0.40em]
+{\color{wine}\textbf{CV$_1$}}
+ & $\displaystyle\textcolor{muted}{\frac{G(N-1)}{(G-1)(N-k)}}$
+ & $\displaystyle\textcolor{wine}{\sum_{g=1}^{G}
+     \widehat{\boldsymbol s}_g\widehat{\boldsymbol s}_g^\top}$
+ & $\widehat{\boldsymbol s}_g=\boldsymbol X_g^\top\widehat{\boldsymbol u}_g$ \\
+\addlinespace[0.40em]
+{\color{wine}\textbf{CV$_3$}}
+ & $\displaystyle\textcolor{muted}{\frac{G-1}{G}}$
+ & $\displaystyle\textcolor{wine}{\sum_{g=1}^{G}
+     \acute{\boldsymbol s}_g\acute{\boldsymbol s}_g^\top}$
+ & $\acute{\boldsymbol s}_g=\boldsymbol X_g^\top M_{gg}^{-1}\widehat{\boldsymbol u}_g$ \\
+\end{tabular}
+\par}
 
+\vspace{0.10cm}
+{\centering
+\begin{tabular}{@{}ll@{}}
+\textcolor{wine}{HC$_1$ $\to$ CV$_1$:} & Aggregate individual scores within clusters. \\[0.30em]
+\textcolor{wine}{CV$_1$ $\to$ CV$_3$:} & Adjust residuals for cluster leverage.
+\end{tabular}
+\par}
 \end{frame}
 
 %------------------------------------------------
-\begin{frame}{From individual to leverage-adjusted scores}
-\footnotesize
-An individual's empirical score is $\widehat{\boldsymbol s}_i=\boldsymbol x_i\widehat u_i$.
-Within cluster $g$, scores add up before their outer product is formed:
-\[
-  \widehat{\boldsymbol s}_g
-  =\boldsymbol X_g^\top\widehat{\boldsymbol u}_g
-  =\sum_{i=1}^{N_g}\widehat{\boldsymbol s}_{gi}.
-\]
-CV$_3$ instead uses transformed residuals:
-\[
-  \acute{\boldsymbol s}_g
-  =\boldsymbol X_g^\top M_{gg}^{-1}\widehat{\boldsymbol u}_g,
-  \qquad
-  M_{gg}=I_{N_g}-\boldsymbol X_g A\boldsymbol X_g^\top.
-\]
-\begin{itemize}
-  \item \textbf{HC$_1$:} one observation per cluster, $G=N$.
-  \item \textbf{CV$_1$:} aggregate scores within clusters, then form outer products.
-  \item \textbf{CV$_3$:} adjust scores for cluster leverage and change the finite-sample factor.
-\end{itemize}
-{\scriptsize Cluster fixed effects require appropriate partialling out; the jackknife avoids inverting $M_{gg}$.\par}
-\vspace{0.08cm}
-\keypoint{CV$_3$ has an equivalent leave-one-cluster-out representation (next slide).}
-% \source{MNW (2023), Sections 2.2 and 3.4, Eqs.~(10) and (18)}
-\slidenote{Eqs.~(10) and (18).}
 
-\end{frame}
 
 
 
@@ -1140,6 +1131,69 @@ The residuals and empirical cluster scores are
 \end{frame}
 
 %------------------------------------------------
+% Original toolkit slides retained before the equivalent jackknife representation.
+\begin{frame}{Backup: HC$_1$, CV$_1$ and CV$_3$ formulas}
+\small
+The common bread is $A=(\boldsymbol X^\top\boldsymbol X)^{-1}$.
+With the same full-sample residuals and regressors,
+\[
+\begin{aligned}
+  \widehat V_{\mathrm{HC}_1}
+  &=\textcolor{gold}{\frac{N}{N-k}}\,
+    A\left(\textcolor{wine}{\sum_{i=1}^{N}
+       \widehat{\boldsymbol s}_i\widehat{\boldsymbol s}_i^\top}\right)A,
+    \\[0.65em]
+  \widehat V_{\mathrm{CV}_1}
+  &=\textcolor{gold}{\frac{G(N-1)}{(G-1)(N-k)}}\,
+    A\left(\textcolor{wine}{\sum_{g=1}^{G}
+       \widehat{\boldsymbol s}_g\widehat{\boldsymbol s}_g^\top}\right)A,
+    \\[0.65em]
+  \widehat V_{\mathrm{CV}_3}
+  &=\textcolor{gold}{\frac{G-1}{G}}\,
+    A\left(\textcolor{wine}{\sum_{g=1}^{G}
+       \acute{\boldsymbol s}_g\acute{\boldsymbol s}_g^\top}\right)A.
+\end{aligned}
+\]
+\textcolor{gold}{Finite-sample correction factors} and
+\textcolor{wine}{score products} change across estimators.
+
+\keypoint{Only the correction factor and meat change; $A$ and $\widehat{\boldsymbol\beta}$ stay fixed.}
+% \source{MNW (2023), Section 2.2, Eqs.~(8) and (10); HC$_1$ is the case $G=N$}
+\slidenote{CV$_1$: Eq.~(8); CV$_3$: Eq.~(10). HC$_1$ uses $G=N$.}
+
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Backup: individual and leverage-adjusted scores}
+\footnotesize
+An individual's empirical score is $\widehat{\boldsymbol s}_i=\boldsymbol x_i\widehat u_i$.
+Within cluster $g$, scores add up before their outer product is formed:
+\[
+  \widehat{\boldsymbol s}_g
+  =\boldsymbol X_g^\top\widehat{\boldsymbol u}_g
+  =\sum_{i=1}^{N_g}\widehat{\boldsymbol s}_{gi}.
+\]
+CV$_3$ instead uses transformed residuals:
+\[
+  \acute{\boldsymbol s}_g
+  =\boldsymbol X_g^\top M_{gg}^{-1}\widehat{\boldsymbol u}_g,
+  \qquad
+  M_{gg}=I_{N_g}-\boldsymbol X_g A\boldsymbol X_g^\top.
+\]
+\begin{itemize}
+  \item \textbf{HC$_1$:} one observation per cluster, $G=N$.
+  \item \textbf{CV$_1$:} aggregate scores within clusters, then form outer products.
+  \item \textbf{CV$_3$:} adjust scores for cluster leverage and change the finite-sample factor.
+\end{itemize}
+{\scriptsize Cluster fixed effects require appropriate partialling out; the jackknife avoids inverting $M_{gg}$.\par}
+\vspace{0.08cm}
+\keypoint{CV$_3$ has an equivalent leave-one-cluster-out representation (next slide).}
+% \source{MNW (2023), Sections 2.2 and 3.4, Eqs.~(10) and (18)}
+\slidenote{Eqs.~(10) and (18).}
+
+\end{frame}
+
+%------------------------------------------------
 \begin{frame}{Backup: jackknife and the general $t$ statistic}
 \footnotesize
 
@@ -1806,6 +1860,69 @@ is the same OLS estimate throughout. Inference requires three further choices.
 \keypoint{The coefficient stays fixed. The estimated standard error and the reference distribution determine the $P$ value.}
 % \source{MacKinnon, Nielsen, and Webb (2023), Sections 2, 4, and 5}
 
+\end{frame}
+
+%------------------------------------------------
+% Previous detailed version retained in backup.
+\begin{frame}{Backup: detailed variance estimator comparison}
+\small
+{\centering
+ $\displaystyle
+  \widehat V
+  =\underbrace{\textcolor{muted}{c}}_{\text{correction factor}}
+   \underbrace{A}_{\text{bread}}
+   \underbrace{\textcolor{wine}{\widehat\Sigma}}_{\text{meat}}
+   \underbrace{A}_{\text{bread}},
+  \qquad A=(\boldsymbol X^\top\boldsymbol X)^{-1}.
+ $\par}
+
+\footnotesize
+\setlength{\aboverulesep}{0.30ex}
+\setlength{\belowrulesep}{0.35ex}
+\begin{tabular}{@{}m{0.46\textwidth}@{\hspace{0.03\textwidth}}m{0.51\textwidth}@{}}
+  {\color{wine}\textbf{HC$_1$: Individual scores}}\par
+  {\small $\widehat{\boldsymbol s}_i=\boldsymbol x_i\widehat u_i$.}\par
+  Heteroskedasticity with independent errors.
+  &
+  {\small $\displaystyle
+    \widehat V_{\mathrm{HC}_1}
+    =\textcolor{muted}{\frac{N}{N-k}}\,
+     A\left(\textcolor{wine}{\sum_{i=1}^{N}
+       \widehat{\boldsymbol s}_i\widehat{\boldsymbol s}_i^\top}\right)A.
+  $}
+  \\
+  \midrule
+  {\color{wine}\textbf{CV$_1$: Cluster scores}}\par
+  {\small $\widehat{\boldsymbol s}_g
+    =\boldsymbol X_g^\top\widehat{\boldsymbol u}_g
+    =\sum_{i=1}^{N_g}\widehat{\boldsymbol s}_{gi}$.}\par
+  Aggregate scores before forming outer products to account for within-cluster dependence.
+  &
+  {\small $\displaystyle
+    \widehat V_{\mathrm{CV}_1}
+    =\textcolor{muted}{\frac{G(N-1)}{(G-1)(N-k)}}\,
+     A\left(\textcolor{wine}{\sum_{g=1}^{G}
+       \widehat{\boldsymbol s}_g\widehat{\boldsymbol s}_g^\top}\right)A.
+     \quad\text{(8)}
+  $}
+  \\
+  \midrule
+  {\color{wine}\textbf{CV$_3$: Leverage-adjusted cluster scores}}\par
+  {\small $\acute{\boldsymbol s}_g
+    =\boldsymbol X_g^\top M_{gg}^{-1}\widehat{\boldsymbol u}_g$.}\par
+  Adjust residuals to account for cluster leverage.
+  &
+  {\small $\displaystyle
+    \widehat V_{\mathrm{CV}_3}
+    =\textcolor{muted}{\frac{G-1}{G}}\,
+     A\left(\textcolor{wine}{\sum_{g=1}^{G}
+       \acute{\boldsymbol s}_g\acute{\boldsymbol s}_g^\top}\right)A.
+     \quad\text{(10)}
+  $}
+  \\
+\end{tabular}
+
+\keypoint{Same OLS coefficient and bread.\\Different score construction and finite-sample corrections.}
 \end{frame}
 
 \end{document}

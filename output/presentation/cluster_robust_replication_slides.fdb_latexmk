@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796239430.49907 "cluster_robust_replication_slides.tex" "cluster_robust_replication_slides.pdf" "cluster_robust_replication_slides" 1796239432.36202 0
+["pdflatex"] 1796241062.74619 "cluster_robust_replication_slides.tex" "cluster_robust_replication_slides.pdf" "cluster_robust_replication_slides" 1796241064.61547 0
   "../tables/extension_table_1.tex" 1795728709.47644 1276 e8f06094d8792ce4895c25341c8e3226 ""
   "../tables/extension_table_2.tex" 1795895763.08553 1342 f78ea486dc222fba46200d5e83533d2c ""
   "../tables/table_1.tex" 1793477029.35474 2021 1039074a54b7c3a7bfc84f1d76f75c08 ""
@@ -90,6 +90,7 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy10.pfb" 1254269338 27863 09ce3735688ffde955e72da27c95b61a ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy6.pfb" 1254269338 28109 6d61305ed3d0eb794ebe36f15cf44aa0 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy7.pfb" 1254269338 27941 d1f5d03f61a46c3fcc3a2ba904ddda52 ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy8.pfb" 1254269338 27802 5c876bb2c4040caaf035d60bd74a86bd ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmsy9.pfb" 1254269338 27835 16c2fa83351d4ef8cf5aebfab8a44bc1 ""
   "/usr/local/texlive/2026/texmf-dist/tex/context/base/mkii/supp-pdf.mkii" 1461363279 71627 94eb9990bed73c364d7f53f960cc8c5b ""
   "/usr/local/texlive/2026/texmf-dist/tex/generic/atbegshi/atbegshi.sty" 1575674566 24708 5584a51a7101caf7e6bbf1fc27d8f7b1 ""
@@ -276,10 +277,10 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1793483329 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1774209607 3636776 dc5fa9b6b1453b9d196cd42edf876004 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "cluster_robust_replication_slides.aux" 1796239432.23648 7132 c18921d40f72260a3ca304654bd33948 "pdflatex"
-  "cluster_robust_replication_slides.nav" 1796239432.23754 5007 8af1e809e86ca4a2e750506b153df956 "pdflatex"
-  "cluster_robust_replication_slides.out" 1796239432.23734 109 b6ff32602e7fef8766c311502c692e38 "pdflatex"
-  "cluster_robust_replication_slides.tex" 1796239428.37818 63571 29c345d0355d39d729d7d5b588d7d782 ""
+  "cluster_robust_replication_slides.aux" 1796241064.49277 7390 a0e9643ac9c0bbf13fcd57236c65fa5a "pdflatex"
+  "cluster_robust_replication_slides.nav" 1796241064.49401 5193 d9e3057ffc0ce3a03fc229549943169c "pdflatex"
+  "cluster_robust_replication_slides.out" 1796241064.49382 109 b6ff32602e7fef8766c311502c692e38 "pdflatex"
+  "cluster_robust_replication_slides.tex" 1796241005.4387 67749 2a0be5b763df5c10dfa76544fe1aa2cf ""
   "extension1_data.tex" 1795896633.52407 3068 f6a9c440b87d2e7c49dff0cad8ab179f ""
   "table1_data.tex" 1795973303.29761 2667 ca395c6ca9e4f332e64d3c6ff22408b4 ""
   (generated)
