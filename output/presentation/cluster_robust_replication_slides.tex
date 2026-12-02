@@ -740,36 +740,37 @@ Equal shares give $G_\beta^*(0)=G$; concentration in a few clusters lowers $G_\b
    -\underbrace{\widehat V_{1,I}}_{\text{state-year}}.
 \]
 \keypoint{The intersection is subtracted because the state and year terms count it twice.}
-\source{MNW (2023), Section 3.6; illustrative state-by-year grid}
+\source{ECON 761, Bootstrap Part 2, pp.~3--4; MNW (2023), Section 3.6}
 \end{frame}
 
 %------------------------------------------------
 % Extension 1, Slide B. Suggested speaking time: 90 seconds.
 \begin{frame}{Extending two-way CV$_1$ to CV$_3$}
 \footnotesize
-\begin{enumerate}
-  \setlength{\itemsep}{0.24em}
-  \item \textbf{Conventional CV$_1^{(3)}$:} the original-paper benchmark.
-  \item \textbf{Conventional jackknife CV$_3^{(3)}$:}
-  apply the jackknife separately to states/regions, years, and intersections.
-  \[
-    \widehat V_3^{(3)}
-    =\widehat V_{3,G}+\widehat V_{3,H}-\widehat V_{3,I}.
-  \]
-  \item \textbf{Maximum-variance safeguard:} for the minimum-wage coefficient,
-  \[
-    \hat v_3^{(\max)}
-    =\max\{\hat v_3^{(3)},\hat v_{3,G},\hat v_{3,H}\}.
-  \]
-\end{enumerate}
 
-Same OLS coefficients, sample, controls, and fixed effects.
-All analytical tests use $t(\min\{G,H\}-1)$.
+Compute a one-way CV$_3$ variance for each partition by deleting one
+cluster at a time and measuring how much the OLS estimate moves.
+Combine the state (or region), year, and intersection estimates:
+\[
+  \widehat V_3^{(3)}
+  =\widehat V_{3,G}+\widehat V_{3,H}-\widehat V_{3,I}.
+\]
+For the minimum-wage coefficient, the max rule keeps the reported
+standard error at least as large as either one-way jackknife SE:
+\[
+  \widehat{\mathrm{SE}}_{3,\max}
+  =\sqrt{\max\{\hat v_3^{(3)},\hat v_{3,G},\hat v_{3,H}\}}.
+\]
 
-\vspace{0.12cm}
-\keypoint{CV$_1^{(3)}$ $\to$ CV$_3^{(3)}$: jackknife adjustment.\\
-CV$_3^{(3)}$ $\to$ CV$_3^{(\max)}$: maximum-variance safeguard.}
-\source{\href{https://arxiv.org/abs/2406.08880}{MacKinnon, Nielsen, and Webb, \textit{Jackknife Inference with Two-Way Clustering}}}
+The course's split-panel jackknife uses shorter panels to correct
+coefficient bias. Here, cluster deletions estimate the variance of the
+full-sample OLS coefficient.
+
+\vspace{0.10cm}
+\keypoint{The jackknife changes the SE in the studentized statistic
+$t=\widehat\beta_{\mathrm{MW}}/\widehat{\mathrm{SE}}(\widehat\beta_{\mathrm{MW}})$.}
+\source{ECON 761, Bootstrap Part 2, p.~56;
+  \href{https://arxiv.org/abs/2406.08880}{MNW, \textit{Jackknife Inference with Two-Way Clustering}}}
 \end{frame}
 
 %------------------------------------------------
@@ -798,12 +799,13 @@ Clustering structure & Outcome & CV$_1^{(3)}$ & CV$_3^{(3)}$ & CV$_3^{(\max)}$ &
 {\scriptsize Green bold: $P<0.05$. Shaded columns: new jackknife procedures.\par}
 \vspace{0.06cm}
 \footnotesize
-Analytical references: $t(14)$ for state and year; $t(8)$ for region and year.
-WCR is the original CV$_1^{(3)}$-based bootstrap benchmark.
+Analytical references are $t(14)$ and $t(8)$, respectively.
+WCR simulates the null distribution of the CV$_1^{(3)}$ $t$ statistic
+with one weight per year or region and two-way SEs.
 
 \vspace{0.10cm}
-\keypoint{Jackknife standard errors rise; every analytical 5\% decision is unchanged.}
-\source{Full-sample Extension Table 1; values loaded directly from the Stata export}
+\keypoint{Jackknife standard errors rise. The analytical tests reach the same decisions at 5\%.}
+\source{Extension Table 1; ECON 761, Bootstrap Part 1, pp.~18 and 39, and Part 2, pp.~12--13}
 \end{frame}
 
 %------------------------------------------------
@@ -910,45 +912,76 @@ percentage points per dollar of minimum wage.}
 \begin{frame}{Extension 2: cluster-robust inference for logit}
 \footnotesize
 
-Section~4.4 extends the sandwich formula to nonlinear models. In logit,
-the score for cluster $g$ sums the observation-level contributions
-$\boldsymbol{x}_{gi}(y_{gi}-\widehat p_{gi})$.
-The inverse likelihood curvature $\widehat{\boldsymbol{J}}^{-1}$
-replaces $(\boldsymbol{X}^{\top}\boldsymbol{X})^{-1}$:
+In the course's sandwich notation, the logit bread is the inverse
+curvature $\widehat{\boldsymbol J}^{-1}$, and the meat sums outer
+products of the cluster scores
+$\widehat{\boldsymbol s}_g=\sum_{i\in g}\boldsymbol x_i(y_i-\widehat p_i)$:
 \[
-  \widehat{\boldsymbol{V}}_{\mathrm{CV}_1}
+  \widehat{\boldsymbol V}_{\mathrm{CV}_1}
   \ \propto\
-  \widehat{\boldsymbol{J}}^{-1}
-  \left(\sum_{g=1}^{G}
-     \widehat{\boldsymbol{s}}_g\widehat{\boldsymbol{s}}_g^\top\right)
-  \widehat{\boldsymbol{J}}^{-1}.
+  \widehat{\boldsymbol J}^{-1}
+  \left(\sum_g\widehat{\boldsymbol s}_g\widehat{\boldsymbol s}_g^\top\right)
+  \widehat{\boldsymbol J}^{-1}.
 \]
 
 \begin{columns}[T,onlytextwidth]
   \begin{column}{0.47\textwidth}
-    {\color{wine}\textbf{Jackknife tests}}
+    {\color{wine}\textbf{Exact CV$_3$}}
     \begin{itemize}
-      \item CV$_3$ refits logit after dropping each cluster.
-      \item CV$_{3L}$ approximates those refits using the scores
-            and curvature at the full-sample fit.
+      \item Drop cluster $g$ and refit logit.
+      \item Use the actual coefficient movement
+            $\widehat{\boldsymbol\beta}^{(-g)}-\widehat{\boldsymbol\beta}$.
     \end{itemize}
   \end{column}
   \begin{column}{0.48\textwidth}
-    {\color{blue}\textbf{Bootstrap tests}}
+    {\color{blue}\textbf{Linearized CV$_{3L}$}}
     \begin{itemize}
-      \item WCLR-C and WCLR-S use random cluster weights under the null.
-      \item WCLR-S adjusts the cluster scores before weighting them.
+      \item Approximate that movement in one step:
+            $-(\widehat{\boldsymbol J}-\widehat{\boldsymbol J}_g)^{-1}
+              \widehat{\boldsymbol s}_g$.
+      \item Evaluate the scores and curvature at the full-sample fit.
     \end{itemize}
   \end{column}
 \end{columns}
 
+\vspace{0.10cm}
+\keypoint{Both jackknives estimate variance from squared coefficient movements.
+Panel B tests the minimum-wage logit coefficient.}
+\source{ECON 761, Bootstrap Part 2, pp.~7--8;
+  \href{https://arxiv.org/html/2406.00650}{MNW (2025), Eqs.~(8), (10), (17)--(18)}}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Extension 2: wild cluster bootstrap for logit}
+\footnotesize
+
+\begin{enumerate}
+  \setlength{\itemsep}{0.35em}
+  \item \textbf{Impose the null.}
+        Fit logit with $\beta_{\mathrm{MW}}=0$ and form restricted
+        cluster scores $\widetilde{\boldsymbol s}_g$.
+  \item \textbf{Draw one weight per cluster.}
+        The course's linear bootstrap multiplies residuals by $\eta_g^*$.
+        In logit, WCLR-C multiplies the restricted scores by that weight.
+        WCLR-S applies a jackknife-based score adjustment before weighting.
+  \item \textbf{Studentize each draw.}
+        Use the weighted scores and restricted curvature to approximate a
+        coefficient movement, then divide by its draw-specific CV$_1$ SE.
+\end{enumerate}
+\[
+  \boldsymbol b^{*}
+  =\widetilde{\boldsymbol J}^{-1}\sum_g \eta_g^*\,\boldsymbol q_g,
+  \qquad
+  t^*=\frac{b_{\mathrm{MW}}^*}{\widehat{\mathrm{SE}}_{\mathrm{CV}_1}^{*}},
+\]
+where $\boldsymbol q_g$ is the restricted score for WCLR-C and its
+adjusted version for WCLR-S.
+
 \vspace{0.08cm}
-\keypoint{Panel B compares tests of the logit coefficient using one-way
-clustering by state or by region.}
-\source{\href{https://doi.org/10.1016/j.jeconom.2022.04.001}
-  {MNW (2023), Section 4.4, Eq.~(29)}
-  and \href{https://doi.org/10.1080/07474938.2025.2515161}
-  {MNW (2025), Sections 2--3}}
+\keypoint{Compare the observed $t$ statistic with the simulated null distribution
+of $t^*$. We use 99{,}999 draws with Rademacher weights by state or Webb weights by region.}
+\source{ECON 761, Bootstrap Part 1, pp.~18 and 39, and Part 2, pp.~12--13;
+  \href{https://arxiv.org/html/2406.00650\#S3.SS2}{MNW (2025), Section 3.2}}
 \end{frame}
 
 %------------------------------------------------
@@ -977,31 +1010,31 @@ use 99{,}999 replications.
 \end{frame}
 
 %------------------------------------------------
-% Teammate review: the narrative below still uses preliminary-sample numbers;
-% extension_table_2.tex now contains full-sample results. Reconcile before presenting.
 \begin{frame}{Extension 2: what changes in the conclusions?}
 \small
 \begin{itemize}
   \setlength{\itemsep}{0.45em}
   \item \textbf{Employment.}
-  Both probability effects are close to zero. With state clustering,
-  the LPM and logit AME standard errors are $0.664$ and $0.667$.
+        The LPM effect is $-0.367$ and the logit AME is $-0.307$
+        percentage points per dollar. State-clustered SEs are $0.268$
+        and $0.267$, respectively. All logit tests give $P>0.05$.
 
   \item \textbf{School enrollment.}
-  With state clustering, the LPM effect is $1.164$ (SE $0.361$)
-  and the logit AME is $1.302$ (SE $0.370$).
-  The estimated effect is slightly larger under logit and the
-  standard errors are similar.
+        The LPM effect is $0.221$ and the logit AME is $0.217$
+        percentage points per dollar. State-clustered SEs are $0.074$
+        and $0.069$, respectively.
 
   \item \textbf{Inference for school enrollment.}
-  State-clustered CV$_3$ and CV$_{3L}$ give $P=0.0027$ and $P=0.0028$.
-  Both bootstrap variants give $P=0.0101$ by state and $P=0.0808$ by region.
+        State-clustered CV$_3$ and CV$_{3L}$ both give $P=0.0059$
+        to four decimal places. WCLR-C and WCLR-S give $P=0.0247$
+        and $0.0262$ by state, and $P=0.0391$ and $0.0367$ by region.
 \end{itemize}
 
-\vspace{0.14cm}
-\keypoint{In the preliminary sample, the LPM and logit give similar precision.
-For enrollment, the bootstrap rejection at 5\% depends on the clustering level.}
-\source{Extension Table 2}
+\vspace{0.10cm}
+\keypoint{The LPM and logit give similar probability effects and standard
+errors. Both logit bootstrap tests reject at 5\% for enrollment under
+state and region clustering.}
+\source{Full-sample Extension Table 2}
 \end{frame}
 
 % % ---------- Extension 2: Link to Section 4.4 ----------
@@ -1033,16 +1066,16 @@ For enrollment, the bootstrap rejection at 5\% depends on the clustering level.}
 
 %------------------------------------------------
 \begin{frame}{Next steps}
+\small
 \begin{enumerate}
   \setlength{\itemsep}{0.55em}
-  \item Incorporate the validated CV$_3^{(3)}$ and CV$_3^{(\max)}$ comparison into the final paper.
-  \item Document the variance components and the max-SE selection.
-  \item Discuss significance decisions across CV$_1^{(3)}$, WCR, CV$_3^{(3)}$, and CV$_3^{(\max)}$.
-  \item Add computational details and limitations to the final paper.
+  \item Document the three-term and max-SE jackknife estimates and the
+        bootstrap settings in the paper.
+  \item Discuss why the hours result is sensitive to the reference
+        distribution under state-and-year clustering.
+  \item Report the matched-sample LPM and logit comparison and the
+        sensitivity of logit inference to state versus region clustering.
 \end{enumerate}
-
-\vspace{0.35cm}
-\keypoint{The two-way jackknife comparison is complete; the logit results remain preliminary.}
 \end{frame}
 
 
