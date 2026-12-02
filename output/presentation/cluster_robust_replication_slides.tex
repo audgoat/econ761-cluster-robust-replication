@@ -495,48 +495,36 @@ SEs recovered from rounded $\widehat\beta$ and $t$ statistics.\par
 %------------------------------------------------
 % Table 3. Suggested speaking time: 90--120 seconds.
 % Values verified against output/tables/table_3.tex and output/logs/table_3.log.
-\begin{frame}{Table 3: Do we really have many clusters?}
-\footnotesize
+% Selected hours diagnostics; suggested speaking time: 45 seconds.
+\begin{frame}{Table 3 --- Do we really have many clusters?}
+\normalsize\color{black}
+{\small\color{muted}Selected results for the hours regression\par}
+
+\vspace{0.15cm}
 {\centering
-\renewcommand{\arraystretch}{1.00}
-\setlength{\tabcolsep}{8pt}
-\begin{tabular}{lrrr}
+\large
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{16pt}
+\begin{tabular}{@{}lrr@{}}
 \toprule
-Clustering & Actual $G$ & Effective $G_\beta^*(0)$: Hours & Effective $G_\beta^*(0)$: Employed/student \\
+Clustering level & Actual $G$ & Effective $G_\beta^*(0)$ \\
 \midrule
-State-year & 765 & 79.4 & 66.0 \\
-\rowcolor{rose}
-\textcolor{wine}{\textbf{State}} & \textcolor{wine}{\textbf{51}}
- & \textcolor{wine}{\textbf{16.2}} & \textcolor{wine}{\textbf{13.1}} \\
-Region & 9 & 7.5 & 7.0 \\
-\rowcolor{rose}
-\textcolor{wine}{\textbf{Year}} & \textcolor{wine}{\textbf{15}}
- & \textcolor{wine}{\textbf{6.6}} & \textcolor{wine}{\textbf{6.5}} \\
+State-year & 765 & 79.4 \\
+State & 51 & 16.2 \\
+Region & 9 & 7.5 \\
+Year & 15 & 6.6 \\
 \bottomrule
 \end{tabular}
 \par}
 
-\begin{columns}[c,onlytextwidth]
-  \begin{column}{0.29\textwidth}
-    \centering
-    $\displaystyle G_\beta^*(0)=\frac{1}{\sum_{g=1}^{G}L_{g\beta}^{2}}.$\par
-  \end{column}
-  \begin{column}{0.68\textwidth}
-    $L_{g\beta}$ is cluster $g$'s share of identifying variation in minimum wage,
-    after controlling for the other regressors.
-  \end{column}
-\end{columns}
-Equal shares give $G_\beta^*(0)=G$; concentration in a few clusters lowers $G_\beta^*(0)$.
-
-\textbf{States:} $51\to13$--$16$ effective; \textbf{years:} $15\to$ about $6.5$.\par
-\textbf{Regions:} relatively homogeneous by this diagnostic, but only nine actual clusters.
-
-\keypoint{Having many clusters does not guarantee reliable inference when identifying variation is concentrated in a few clusters.}
-\textbf{Diagnostic only:} retain actual $G$ in degrees-of-freedom corrections and reference distributions.\par
-\textbf{Extension 1:} investigate two-way jackknife (CV$_3$) inference for states and years.
-% \source{Replicated Table 3; MNW (2023), Sections 7 and 8.1; technical details in backup}
-\slidenote{Replicated Table 3. Technical details in backup.}
-
+\vspace{0.18cm}
+{\color{wine}\textbf{Why does this matter?}}
+\begin{itemize}
+  \setlength{\itemsep}{0.15em}
+  \item Identifying variation is unevenly distributed across clusters.
+  \item A large number of clusters does not guarantee reliable inference.
+  \item This motivates the use of jackknife and bootstrap methods, particularly for two-way clustering.
+\end{itemize}
 \end{frame}
 
 
@@ -2000,6 +1988,52 @@ $t_a$ & $\TOneValue{9}{hours}$ & $\TOneValue{12}{hours}$ \\
 \end{itemize}
 % \source{Replicated Table 1; values loaded directly from the existing Stata export}
 \slidenote{Replicated Table 1.}
+
+\end{frame}
+
+%------------------------------------------------
+% Previous detailed Table 3 slide retained for questions.
+\begin{frame}{Backup: detailed Table 3 diagnostics}
+\footnotesize
+{\centering
+\renewcommand{\arraystretch}{1.00}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{lrrr}
+\toprule
+Clustering & Actual $G$ & Effective $G_\beta^*(0)$: Hours & Effective $G_\beta^*(0)$: Employed/student \\
+\midrule
+State-year & 765 & 79.4 & 66.0 \\
+\rowcolor{rose}
+\textcolor{wine}{\textbf{State}} & \textcolor{wine}{\textbf{51}}
+ & \textcolor{wine}{\textbf{16.2}} & \textcolor{wine}{\textbf{13.1}} \\
+Region & 9 & 7.5 & 7.0 \\
+\rowcolor{rose}
+\textcolor{wine}{\textbf{Year}} & \textcolor{wine}{\textbf{15}}
+ & \textcolor{wine}{\textbf{6.6}} & \textcolor{wine}{\textbf{6.5}} \\
+\bottomrule
+\end{tabular}
+\par}
+
+\begin{columns}[c,onlytextwidth]
+  \begin{column}{0.29\textwidth}
+    \centering
+    $\displaystyle G_\beta^*(0)=\frac{1}{\sum_{g=1}^{G}L_{g\beta}^{2}}.$\par
+  \end{column}
+  \begin{column}{0.68\textwidth}
+    $L_{g\beta}$ is cluster $g$'s share of identifying variation in minimum wage,
+    after controlling for the other regressors.
+  \end{column}
+\end{columns}
+Equal shares give $G_\beta^*(0)=G$; concentration in a few clusters lowers $G_\beta^*(0)$.
+
+\textbf{States:} $51\to13$--$16$ effective; \textbf{years:} $15\to$ about $6.5$.\par
+\textbf{Regions:} relatively homogeneous by this diagnostic, but only nine actual clusters.
+
+\keypoint{Having many clusters does not guarantee reliable inference when identifying variation is concentrated in a few clusters.}
+\textbf{Diagnostic only:} retain actual $G$ in degrees-of-freedom corrections and reference distributions.\par
+\textbf{Extension 1:} investigate two-way jackknife (CV$_3$) inference for states and years.
+% \source{Replicated Table 3; MNW (2023), Sections 7 and 8.1; technical details in backup}
+\slidenote{Replicated Table 3. Technical details in backup.}
 
 \end{frame}
 

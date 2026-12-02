@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796242391.157 "cluster_robust_replication_slides.tex" "cluster_robust_replication_slides.pdf" "cluster_robust_replication_slides" 1796242393.15444 0
+["pdflatex"] 1796242850.67916 "cluster_robust_replication_slides.tex" "cluster_robust_replication_slides.pdf" "cluster_robust_replication_slides" 1796242852.65762 0
   "../tables/extension_table_1.tex" 1795728709.47644 1276 e8f06094d8792ce4895c25341c8e3226 ""
   "../tables/extension_table_1.xlsx" 1795728709.47556 8876 e2875be9cfa833d766572cded6911113 ""
   "../tables/extension_table_2.tex" 1795895763.08553 1342 f78ea486dc222fba46200d5e83533d2c ""
@@ -280,10 +280,10 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1793483329 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1774209607 3636776 dc5fa9b6b1453b9d196cd42edf876004 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "cluster_robust_replication_slides.aux" 1796242393.02518 7648 1d8461f0aaa45f999ce9ef3ee11c7ef3 "pdflatex"
-  "cluster_robust_replication_slides.nav" 1796242393.02628 5379 e2a211695b1166a48426baacde8cece2 "pdflatex"
-  "cluster_robust_replication_slides.out" 1796242393.0261 109 b6ff32602e7fef8766c311502c692e38 "pdflatex"
-  "cluster_robust_replication_slides.tex" 1796242257.67033 70160 92e3df97d83377cef602e720644e1b1b ""
+  "cluster_robust_replication_slides.aux" 1796242852.52883 7777 e5212de23ccf6f193c470d043f2b6a92 "pdflatex"
+  "cluster_robust_replication_slides.nav" 1796242852.52997 5472 ee5871470da3419f01b716523a1a9778 "pdflatex"
+  "cluster_robust_replication_slides.out" 1796242852.52979 109 b6ff32602e7fef8766c311502c692e38 "pdflatex"
+  "cluster_robust_replication_slides.tex" 1796242747.60807 71191 4312be643309ec982f5bbc0b3421d108 ""
   "extension1_data.tex" 1795896633.52407 3068 f6a9c440b87d2e7c49dff0cad8ab179f ""
   "results_stars.tex" 1796241960.76737 12771 6542a211b3759f88f8ac761ee6fe538d ""
   "table1_data.tex" 1795973303.29761 2667 ca395c6ca9e4f332e64d3c6ff22408b4 ""
