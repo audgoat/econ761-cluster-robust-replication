@@ -526,7 +526,7 @@ Year & 15 & 6.6 \\
   \setlength{\itemsep}{0.15em}
   \item Identifying variation is unevenly distributed across clusters.
   \item A large number of clusters does not guarantee reliable inference.
-  \item This motivates the use of jackknife and bootstrap methods, particularly for two-way clustering.
+  \item Few effective clusters raise concerns about conventional variance estimators and reference distributions, motivating jackknife and bootstrap methods.
 \end{itemize}
 \end{frame}
 
@@ -559,7 +559,7 @@ Year & 15 & 6.6 \\
     \end{tikzpicture}
   \end{column}
   \begin{column}{0.48\textwidth}
-    {\color{wine}\textbf{Two sources of dependence}}
+    {\color{wine}\textbf{Why two-way clustering}}
     \begin{itemize}
       \setlength{\itemsep}{0.10em}
       \item Within states, across years.
@@ -567,19 +567,21 @@ Year & 15 & 6.6 \\
     \end{itemize}
 
     \vspace{0.15cm}
-    {\color{wine}\textbf{Few effective clusters}}\par
-    {\footnotesize Hours regression, Table 3.\par}
+    {\color{wine}\textbf{Why CV3}}\par
+    {\footnotesize Hours regression\par}
     \begin{itemize}
       \setlength{\itemsep}{0.10em}
       \item States: $51$ actual $\to$ $16.2$ effective.
       \item Years: $15$ actual $\to$ $6.6$ effective.
     \end{itemize}
+        \vspace{0.15cm}
+Potential finite-sample problems with CV1
   \end{column}
 \end{columns}
 
 \vspace{0.25cm}
 {\centering\normalsize\color{wine}\bfseries
-Can jackknife-based variance estimation improve two-way inference?\par}
+Does jackknife-based variance estimation change two-way inference?\par}
 \end{frame}
 
 %------------------------------------------------
