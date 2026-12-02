@@ -75,6 +75,10 @@
   \vfill\hfill{\scriptsize\color{muted}Source: #1}
 }
 
+\newcommand{\slidenote}[1]{%
+  \par{\scriptsize\color{muted}#1\par}
+}
+
 % Read existing Stata results at compile time; this never runs estimation.
 \input{extension1_data.tex}
 \input{table1_data.tex}
@@ -97,7 +101,7 @@
 \begin{columns}[T,onlytextwidth]
   \begin{column}{0.47\textwidth}
     {\Large\color{wine}\textbf{Replication question}}\\[0.15cm]
-    Can we reproduce the minimum-wage application in MacKinnon, Nielsen, and Webb (2023)?
+    Can we reproduce the minimum-wage application in \href{https://doi.org/10.1016/j.jeconom.2022.04.001}{MacKinnon, Nielsen, and Webb (2023)}?
 
     \vspace{0.45cm}
     \textbf{Replication targets}
@@ -150,54 +154,21 @@
 %------------------------------------------------
 \begin{frame}{Minimum-wage application}
 \small
-The original application estimates
+We study how minimum wage relates to teenagers' weekly hours (among those
+employed), employment status, and student status:
 \[
   y_{ist}=\alpha+\beta\,\mathrm{MW}_{st}
-  +Z_{ist}\gamma+\delta_t+\eta_s+u_{ist},
+  +Z_{ist}\gamma+\delta_t+\eta_s+u_{ist}.
 \]
-where $i$ indexes teenagers, $s$ states, and $t$ years.
-
-\vspace{0.15cm}
-\begin{columns}[T,onlytextwidth]
-  \begin{column}{0.47\textwidth}
-    \textbf{Outcomes}
-    \begin{itemize}
-      \item Weekly hours among employed teenagers.
-      \item Employment status.
-      \item Student status.
-    \end{itemize}
-  \end{column}
-  \begin{column}{0.48\textwidth}
-    \textbf{Candidate clustering structures}
-    \begin{itemize}
-      \item State-year, state, or region.
-      \item State and year as two separate dimensions.
-      \item Region and year as two separate dimensions.
-    \end{itemize}
-  \end{column}
-\end{columns}
-
-\source{MacKinnon, Nielsen, and Webb (2023), Section 8}
-\end{frame}
-
-%------------------------------------------------
-% Tentative background slides for the replication of Table 1.
-\begin{frame}{Reading Table 1: three separate choices}
-\small
-With the same observations and regressors,
-\[
-  \widehat{\boldsymbol{\beta}}
-  =(\boldsymbol{X}^{\top}\boldsymbol{X})^{-1}
-    \boldsymbol{X}^{\top}\boldsymbol{y}
-\]
-is the same OLS estimate throughout. Inference requires three further choices.
+For each outcome, the full-sample OLS coefficient estimate stays unchanged
+across inference methods, holding the sample and regressors fixed.
 
 \vspace{0.20cm}
 \begin{columns}[T,onlytextwidth]
   \begin{column}{0.31\textwidth}
     {\color{wine}\textbf{1. Clustering level}}
 
-    Which observations may share shocks?
+    Which observations may have correlated errors?
 
     \vspace{0.12cm}
     State-year, state, or region.
@@ -213,17 +184,20 @@ is the same OLS estimate throughout. Inference requires three further choices.
   \begin{column}{0.31\textwidth}
     {\color{wine}\textbf{3. Reference distribution}}
 
-    How do we convert $t$ into $P$?
+    How do we obtain a $P$ value?
 
     \vspace{0.12cm}
-    Normal, Student's $t$, or WCR.
+    Normal, Student's $t$, or WCR bootstrap.
   \end{column}
 \end{columns}
 
-\vspace{0.25cm}
-\keypoint{The coefficient stays fixed. The estimated standard error and the reference distribution determine the $P$ value.}
-\source{MacKinnon, Nielsen, and Webb (2023), Sections 2, 4, and 5}
+\vspace{0.22cm}
+\keypoint{Same coefficient, potentially different statistical conclusions.}
 \end{frame}
+
+%------------------------------------------------
+% Tentative background slides for the replication of Table 1.
+
 
 
 
@@ -255,7 +229,9 @@ With the same full-sample residuals and regressors,
 \textcolor{wine}{score products} change across estimators.
 
 \keypoint{Only the correction factor and meat change; $A$ and $\widehat{\boldsymbol\beta}$ stay fixed.}
-\source{MNW (2023), Section 2.2, Eqs.~(8) and (10); HC$_1$ is the case $G=N$}
+% \source{MNW (2023), Section 2.2, Eqs.~(8) and (10); HC$_1$ is the case $G=N$}
+\slidenote{CV$_1$: Eq.~(8); CV$_3$: Eq.~(10). HC$_1$ uses $G=N$.}
+
 \end{frame}
 
 %------------------------------------------------
@@ -283,7 +259,9 @@ CV$_3$ instead uses transformed residuals:
 {\scriptsize Cluster fixed effects require appropriate partialling out; the jackknife avoids inverting $M_{gg}$.\par}
 \vspace{0.08cm}
 \keypoint{CV$_3$ has an equivalent leave-one-cluster-out representation (next slide).}
-\source{MNW (2023), Sections 2.2 and 3.4, Eqs.~(10) and (18)}
+% \source{MNW (2023), Sections 2.2 and 3.4, Eqs.~(10) and (18)}
+\slidenote{Eqs.~(10) and (18).}
+
 \end{frame}
 
 
@@ -317,7 +295,9 @@ CV$_1$ and CV$_3$ & Student's $t(G-1)$ & State-year: $t(764)$ \\
   \item Their different standard errors change $t_a$ and hence the $P$ value.
 \end{itemize}
 \keypoint{Hold $\alpha=0.05$ fixed: reject when $P<0.05$. A small $P$ value depends on both the statistic and its reference distribution.}
-\source{MacKinnon, Nielsen, and Webb (2023), Section 4 and Table 1}
+% \source{MacKinnon, Nielsen, and Webb (2023), Section 4 and Table 1}
+\slidenote{Analytical reference distributions used in Table 1.}
+
 \end{frame}
 
 %------------------------------------------------
@@ -341,7 +321,9 @@ but WCR $P=0.0357$.
 
 \vspace{0.15cm}
 \keypoint{The observed statistic is the same. WCR changes the reference distribution; both state-clustered tests reject at 5\% here.}
-\source{Replication of Table 1; MNW (2023), Sections 5.1 and 5.3; settings in backup slides}
+% \source{Replication of Table 1; MNW (2023), Sections 5.1 and 5.3; settings in backup slides}
+\slidenote{Replicated Table 1. Bootstrap settings in backup.}
+
 \end{frame}
 
 %------------------------------------------------
@@ -376,7 +358,9 @@ Clustering & $G$ & Hours $P$ & Employed $P$ & Student $P$ \\
   \item Student status remains significant at every clustering level shown.
 \end{itemize}
 \keypoint{Clustering changes variance and reference: normal (HC$_1$) or $t(G-1)$ (CV$_1$).}
-\source{Replicated Table 1; analytical, two-sided $P$ values; green bold means $P<0.05$}
+% \source{Replicated Table 1; analytical, two-sided $P$ values; green bold means $P<0.05$}
+\slidenote{Replicated Table 1. Analytical, two-sided $P$ values; green bold: $P<0.05$.}
+
 \end{frame}
 
 %------------------------------------------------
@@ -420,7 +404,9 @@ $t_a$ & $\TOneValue{9}{hours}$ & $\TOneValue{12}{hours}$ \\
   \item \textbf{CV$_1$ vs. CV$_3$:} different variance estimator; same clustering and $t(50)$ reference.
   \item \textbf{CV$_1$: $t(50)$ vs. WCR:} same observed $t_a$; different reference distribution.
 \end{itemize}
-\source{Replicated Table 1; values loaded directly from the existing Stata export}
+% \source{Replicated Table 1; values loaded directly from the existing Stata export}
+\slidenote{Replicated Table 1.}
+
 \end{frame}
 
 %------------------------------------------------
@@ -491,7 +477,9 @@ $t_a$ & $\TOneValue{9}{hours}$ & $\TOneValue{12}{hours}$ \\
           only for employment.
   \end{itemize}
 
-  \source{Replication of Table 2}
+%   \source{Replication of Table 2}
+\slidenote{Replicated Table 2.}
+
 \end{frame}
 
 
@@ -514,7 +502,9 @@ $t_a$ & $\TOneValue{9}{hours}$ & $\TOneValue{12}{hours}$ \\
           \(\mathrm{CV}_3\) and wild cluster bootstrap inference.
   \end{itemize}
 
-  \source{MacKinnon, Nielsen, and Webb (2023), Section 8 and Table 4}
+%   \source{MacKinnon, Nielsen, and Webb (2023), Section 8 and Table 4}
+\slidenote{Published Table 4: placebo-regression evidence.}
+
 \end{frame}
 
 %------------------------------------------------
@@ -559,7 +549,9 @@ Equal shares give $G_\beta^*(0)=G$; concentration in a few clusters lowers $G_\b
 \keypoint{Having many clusters does not guarantee reliable inference when identifying variation is concentrated in a few clusters.}
 \textbf{Diagnostic only:} retain actual $G$ in degrees-of-freedom corrections and reference distributions.\par
 \textbf{Extension 1:} investigate two-way jackknife (CV$_3$) inference for states and years.
-\source{Replicated Table 3; MNW (2023), Sections 7 and 8.1; technical details in backup}
+% \source{Replicated Table 3; MNW (2023), Sections 7 and 8.1; technical details in backup}
+\slidenote{Replicated Table 3. Technical details in backup.}
+
 \end{frame}
 
 
@@ -606,7 +598,8 @@ Equal shares give $G_\beta^*(0)=G$; concentration in a few clusters lowers $G_\b
    -\underbrace{\widehat V_{1,I}}_{\text{state-year}}.
 \]
 \keypoint{The intersection is subtracted because the state and year terms count it twice.}
-\source{ECON 761, Bootstrap Part 2, pp.~3--4; MNW (2023), Section 3.6}
+% \source{ECON 761, Bootstrap Part 2, pp.~3--4; MNW (2023), Section 3.6}
+
 \end{frame}
 
 %------------------------------------------------
@@ -635,8 +628,10 @@ full-sample OLS coefficient.
 \vspace{0.10cm}
 \keypoint{The jackknife changes the SE in the studentized statistic
 $t=\widehat\beta_{\mathrm{MW}}/\widehat{\mathrm{SE}}(\widehat\beta_{\mathrm{MW}})$.}
-\source{ECON 761, Bootstrap Part 2, p.~56;
-  \href{https://arxiv.org/abs/2406.08880}{MNW, \textit{Jackknife Inference with Two-Way Clustering}}}
+% \source{ECON 761, Bootstrap Part 2, p.~56;
+%   \href{https://arxiv.org/abs/2406.08880}{MNW, \textit{Jackknife Inference with Two-Way Clustering}}}
+\source{\href{https://arxiv.org/abs/2406.08880}{MacKinnon, Nielsen, and Webb, \textit{Jackknife Inference with Two-Way Clustering}}}
+
 \end{frame}
 
 %------------------------------------------------
@@ -671,7 +666,9 @@ with one weight per year or region and two-way SEs.
 
 \vspace{0.10cm}
 \keypoint{Jackknife standard errors rise. The analytical tests reach the same decisions at 5\%.}
-\source{Extension Table 1; ECON 761, Bootstrap Part 1, pp.~18 and 39, and Part 2, pp.~12--13}
+% \source{Extension Table 1; ECON 761, Bootstrap Part 1, pp.~18 and 39, and Part 2, pp.~12--13}
+\slidenote{Extension Table 1.}
+
 \end{frame}
 
 %------------------------------------------------
@@ -719,7 +716,9 @@ Most of the increase in $P$ comes from the maximum-variance safeguard.
 
 \vspace{0.12cm}
 \keypoint{Both adjustments can matter; the analytical 5\% decisions match CV$_1^{(3)}$.}
-\source{Full-sample Extension Table 1; state-and-year clustering}
+% \source{Full-sample Extension Table 1; state-and-year clustering}
+\slidenote{Full-sample Extension Table 1; state-and-year clustering.}
+
 \end{frame}
 
 %------------------------------------------------
@@ -771,7 +770,9 @@ sample with the original controls and fixed effects.
 \vspace{0.08cm}
 \keypoint{Panel A compares effects and clustered standard errors in
 percentage points per dollar of minimum wage.}
-\source{MacKinnon, Nielsen, and Webb (2023), Section 8, and Extension Table 2}
+% \source{MacKinnon, Nielsen, and Webb (2023), Section 8, and Extension Table 2}
+\slidenote{Extension Table 2, Panel A.}
+
 \end{frame}
 
 %------------------------------------------------
@@ -813,8 +814,10 @@ $\widehat{\boldsymbol s}_g=\sum_{i\in g}\boldsymbol x_i(y_i-\widehat p_i)$:
 \vspace{0.10cm}
 \keypoint{Both jackknives estimate variance from squared coefficient movements.
 Panel B tests the minimum-wage logit coefficient.}
-\source{ECON 761, Bootstrap Part 2, pp.~7--8;
-  \href{https://arxiv.org/html/2406.00650}{MNW (2025), Eqs.~(8), (10), (17)--(18)}}
+% \source{ECON 761, Bootstrap Part 2, pp.~7--8;
+%   \href{https://arxiv.org/html/2406.00650}{MNW (2025), Eqs.~(8), (10), (17)--(18)}}
+\source{\href{https://doi.org/10.1080/07474938.2025.2515161}{MacKinnon, Nielsen, and Webb (2025)}, Eqs.~(8), (10), (17)--(18)}
+
 \end{frame}
 
 %------------------------------------------------
@@ -846,8 +849,10 @@ adjusted version for WCLR-S.
 \vspace{0.08cm}
 \keypoint{Compare the observed $t$ statistic with the simulated null distribution
 of $t^*$. We use 99{,}999 draws with Rademacher weights by state or Webb weights by region.}
-\source{ECON 761, Bootstrap Part 1, pp.~18 and 39, and Part 2, pp.~12--13;
-  \href{https://arxiv.org/html/2406.00650\#S3.SS2}{MNW (2025), Section 3.2}}
+% \source{ECON 761, Bootstrap Part 1, pp.~18 and 39, and Part 2, pp.~12--13;
+%   \href{https://arxiv.org/html/2406.00650\#S3.SS2}{MNW (2025), Section 3.2}}
+\slidenote{Logit paper, Section 3.2.}
+
 \end{frame}
 
 %------------------------------------------------
@@ -872,7 +877,9 @@ standard errors, with the delta method used for the logit marginal effects.
 Panel B reports tests of the logit coefficient. Bootstrap $P$ values
 use 99{,}999 replications.
 
-\source{Extension Table 2}
+% \source{Extension Table 2}
+\slidenote{Extension Table 2.}
+
 \end{frame}
 
 %------------------------------------------------
@@ -900,7 +907,9 @@ use 99{,}999 replications.
 \keypoint{The LPM and logit give similar probability effects and standard
 errors. Both logit bootstrap tests reject at 5\% for enrollment under
 state and region clustering.}
-\source{Full-sample Extension Table 2}
+% \source{Full-sample Extension Table 2}
+\slidenote{Full-sample Extension Table 2.}
+
 \end{frame}
 
 % % ---------- Extension 2: Link to Section 4.4 ----------
@@ -950,7 +959,32 @@ state and region clustering.}
 
 \vspace{0.22cm}
 \keypoint{For hours, report sensitivity to clustering and inference method.}
-\source{\href{https://doi.org/10.1016/j.jeconom.2022.04.001}{MacKinnon, Nielsen, and Webb (2023), Sections 3, 5, 7, and 9}; replicated Tables 1--3}
+% \source{\href{https://doi.org/10.1016/j.jeconom.2022.04.001}{MacKinnon, Nielsen, and Webb (2023), Sections 3, 5, 7, and 9}; replicated Tables 1--3}
+\slidenote{Replicated Tables 1--3.}
+
+\end{frame}
+
+%------------------------------------------------
+%------------------------------------------------
+\begin{frame}{References}
+\footnotesize
+\begin{enumerate}
+  \setlength{\itemsep}{0.70em}
+  \item MacKinnon, J.~G., M.~\O.~Nielsen, and M.~D.~Webb (2023).
+    \href{https://doi.org/10.1016/j.jeconom.2022.04.001}
+    {\textit{Cluster-Robust Inference: A Guide to Empirical Practice}}.
+    \textit{Journal of Econometrics}, 232(2), 272--299.
+  \item MacKinnon, J.~G., M.~\O.~Nielsen, and M.~D.~Webb (2024).
+    \href{https://arxiv.org/abs/2406.08880}
+    {\textit{Jackknife Inference with Two-Way Clustering}}.
+    arXiv:2406.08880.
+  \item MacKinnon, J.~G., M.~\O.~Nielsen, and M.~D.~Webb (2025).
+    \href{https://doi.org/10.1080/07474938.2025.2515161}
+    {\textit{Cluster-Robust Jackknife and Bootstrap Inference for Logistic Regression Models}}.
+    \textit{Econometric Reviews}.
+  \item ECON 761 course notes.
+    \textit{Bootstrap Part 1 and Part 2}. McGill University.
+\end{enumerate}
 \end{frame}
 
 %------------------------------------------------
@@ -1002,7 +1036,9 @@ and uncorrelated scores across clusters, the covariance uses
 \end{equation*}
 
 \keypoint{HC$_1$, CV$_1$, and CV$_3$ keep the same full-sample OLS estimate. They estimate score covariances differently, changing standard errors, $t$ statistics, and $P$ values.}
-\source{MacKinnon, Nielsen, and Webb (2023), Section 2.1, Eqs.~(2)--(4)}
+% \source{MacKinnon, Nielsen, and Webb (2023), Section 2.1, Eqs.~(2)--(4)}
+\slidenote{Eqs.~(2)--(4).}
+
 \end{frame}
 
 %------------------------------------------------
@@ -1050,7 +1086,8 @@ Expanding the product gives
 for them by summing fitted scores within each cluster before forming
 the outer product.}
 
-\source{MacKinnon, Nielsen, and Webb (2023), Section 2.1, Eqs.~(4), (6), and (7)}
+% \source{MacKinnon, Nielsen, and Webb (2023), Section 2.1, Eqs.~(4), (6), and (7)}
+
 \end{frame}
 
 %------------------------------------------------
@@ -1097,7 +1134,9 @@ The residuals and empirical cluster scores are
 
 \vspace{0.08cm}
 \keypoint{The OLS coefficient stays fixed. HC$_1$ and CV$_1$ differ in the covariance terms used to estimate its uncertainty.}
-\source{MacKinnon, Nielsen, and Webb (2023), Eqs.~(1), (3), and (8); equation numbers follow the paper}
+% \source{MacKinnon, Nielsen, and Webb (2023), Eqs.~(1), (3), and (8); equation numbers follow the paper}
+\slidenote{Eqs.~(1), (3) and (8).}
+
 \end{frame}
 
 %------------------------------------------------
@@ -1132,7 +1171,8 @@ is zero. $\widehat{\boldsymbol{V}}$ is the chosen covariance estimator.
 
 \vspace{0.12cm}
 \keypoint{In Table 1, $t_a=\widehat{\beta}/\operatorname{se}(\widehat{\beta})$. A larger CV$_3$ standard error gives a smaller $|t_a|$, with the same OLS coefficient.}
-\source{MacKinnon, Nielsen, and Webb (2023), Sections 3.4 and 4, Eqs.~(18) and (24)}
+% \source{MacKinnon, Nielsen, and Webb (2023), Sections 3.4 and 4, Eqs.~(18) and (24)}
+
 \end{frame}
 
 %------------------------------------------------
@@ -1177,7 +1217,9 @@ receives its own CV$_1$ degrees-of-freedom factor.
 
 \vspace{0.08cm}
 \keypoint{Table 1: state and year use $G=51$, $H=15$; region and year use $G=9$, $H=15$. Clustering structure changes the standard error in $t_a$.}
-\source{MacKinnon, Nielsen, and Webb (2023), Section 3.6, Eqs.~(20)--(23), and Table 1}
+% \source{MacKinnon, Nielsen, and Webb (2023), Section 3.6, Eqs.~(20)--(23), and Table 1}
+\slidenote{Eqs.~(20)--(23); Table 1.}
+
 \end{frame}
 
 %------------------------------------------------
@@ -1211,7 +1253,9 @@ standard errors for each draw. The paper's symmetric bootstrap $P$ value is
 \end{itemize}
 
 \keypoint{Hours, state and year: the same $t_a=-2.5197$ gives analytical $P=0.0245$ and WCR $P=0.1281$. Only the analytical test rejects at 5\%.}
-\source{MacKinnon, Nielsen, and Webb (2023), Eqs.~(30) and (35), and published Table 1}
+% \source{MacKinnon, Nielsen, and Webb (2023), Eqs.~(30) and (35), and published Table 1}
+\slidenote{Published Table 1.}
+
 \end{frame}
 
 %------------------------------------------------
@@ -1244,7 +1288,9 @@ diagonal element. The max-SE procedure selects
 \]
 
 \keypoint{Both use $t(\min\{G,H\}-1)$. A negative conventional variance gives missing CV$_3^{(3)}$ SE and $P$; CV$_3^{(\max)}$ is reported separately.}
-\source{\href{https://arxiv.org/abs/2406.08880}{MacKinnon, Nielsen, and Webb, Sections 2--3, Eqs.~(22)--(23)}}
+% \source{\href{https://arxiv.org/abs/2406.08880}{MacKinnon, Nielsen, and Webb, Sections 2--3, Eqs.~(22)--(23)}}
+\slidenote{Two-way jackknife paper, Eqs.~(22)--(23).}
+
 \end{frame}
 
 %------------------------------------------------
@@ -1276,7 +1322,9 @@ Clustering & Outcome & $\widehat\beta$ & SE & $P$ & SE & $P$ & SE & $P$ & WCR $P
   \item Analytical tests use $t(\min\{G,H\}-1)$; negative conventional variances leave the corresponding SE and $P$ value missing.
   \item WCR requests 99,999 draws; the year bootstrap enumerates 32,768 Rademacher combinations. Region bootstraps use Webb weights.
 \end{itemize}
-\source{Full-sample Extension Table 1; no estimation was rerun for these slides}
+% \source{Full-sample Extension Table 1; no estimation was rerun for these slides}
+\slidenote{Full-sample Extension Table 1.}
+
 \end{frame}
 
 
@@ -1314,7 +1362,8 @@ Clustering / estimator & Statistic & Hours & Employed & Student \\
 These are the complete individual-, state-year-, and state-clustered blocks
 of the replicated Table 1. Values are reported to four decimal places;
 $P=0.0000$ denotes rounding, not an exact zero.
-\source{Generated Table 1; all numerical entries loaded from the existing replication output}
+% \source{Generated Table 1; all numerical entries loaded from the existing replication output}
+
 \end{frame}
 
 %------------------------------------------------
@@ -1349,7 +1398,8 @@ Clustering / estimator & Statistic & Hours & Employed & Student \\
 \footnotesize
 The WCR bootstrap dimension for two-way clustering is shown in parentheses.
 These are the complete remaining blocks of the replicated Table 1.
-\source{Generated Table 1; all numerical entries loaded from the existing replication output}
+% \source{Generated Table 1; all numerical entries loaded from the existing replication output}
+
 \end{frame}
 
 % Original main slides retained unchanged in content, as requested.
@@ -1378,7 +1428,8 @@ These are the complete remaining blocks of the replicated Table 1.
 
 \vspace{0.20cm}
 \keypoint{State-year clustering groups teenagers in the same state and year. State clustering also allows dependence across years within a state.}
-\source{MacKinnon, Nielsen, and Webb (2023), Sections 2.2 and 3.3; detailed formulas in backup slides}
+% \source{MacKinnon, Nielsen, and Webb (2023), Sections 2.2 and 3.3; detailed formulas in backup slides}
+
 \end{frame}
 
 %------------------------------------------------
@@ -1409,7 +1460,9 @@ State CV$_3$ & $0.0671$ & $-2.2925$ & $0.0261$ & --- \\
   \item The jackknife raises the standard error further. All reported tests still reject at 5\%.
 \end{itemize}
 \keypoint{One coefficient can generate several $P$ values: clustering, variance estimation, and the reference distribution are separate choices.}
-\source{Replication of Table 1; hours regression}
+% \source{Replication of Table 1; hours regression}
+\slidenote{Replicated Table 1; hours regression.}
+
 \end{frame}
 
 %------------------------------------------------
@@ -1447,7 +1500,9 @@ State and year WCR $P$ value & $0.1281$ & $0.2148$ & $0.0034$ \\
   \end{column}
 \end{columns}
 
-\source{Replication of Table 1}
+% \source{Replication of Table 1}
+\slidenote{Replicated Table 1.}
+
 \end{frame}
 
 
@@ -1479,7 +1534,9 @@ Nominal count $G$ versus effective count $G_\beta^*(0)$ for the minimum-wage coe
 
 \vspace{0.12cm}
 \keypoint{There are 15 years, but only about 6.5--6.6 effective year clusters. This motivates examining alternative two-way variance estimators.}
-\source{MNW (2023), Table 3; reproduced in the generated Table 3}
+% \source{MNW (2023), Table 3; reproduced in the generated Table 3}
+\slidenote{Replicated Table 3.}
+
 \end{frame}
 
 %------------------------------------------------
@@ -1503,7 +1560,9 @@ Nominal count $G$ versus effective count $G_\beta^*(0)$ for the minimum-wage coe
 Residualized minimum wage $\widehat{\boldsymbol x}_\beta$ is the variation remaining
 after controlling for the other regressors, including fixed effects;
 $\widehat{\boldsymbol x}_{g\beta}$ is its subvector for cluster $g$.
-\source{MNW (2023), Eq.~(39), Section 7 and Table 3; full table read from the existing Stata export}
+% \source{MNW (2023), Eq.~(39), Section 7 and Table 3; full table read from the existing Stata export}
+\slidenote{Replicated Table 3.}
+
 \end{frame}
 
 
@@ -1558,7 +1617,9 @@ $\boldsymbol\Sigma_g=E(\boldsymbol s_g\boldsymbol s_g^\top)$. Then
   \tag{4}
 \end{equation*}
 \keypoint{Regrouping changes the estimated meat; OLS and the bread stay fixed.}
-\source{MNW (2023), Section 2.1, Eqs.~(2)--(4); detailed derivation retained in backup}
+% \source{MNW (2023), Section 2.1, Eqs.~(2)--(4); detailed derivation retained in backup}
+\slidenote{Eqs.~(2)--(4).}
+
 \end{frame}
 
 %------------------------------------------------
@@ -1583,7 +1644,9 @@ For $H_0:\beta=0$, every method uses the same numerator:
   t_a=\frac{\widehat\beta}{\operatorname{se}(\widehat\beta)}.
 \]
 \keypoint{A larger standard error gives a smaller $|t_a|$. We still need a reference distribution to obtain a $P$ value.}
-\source{MacKinnon, Nielsen, and Webb (2023), Eqs.~(18) and (24), coefficient form}
+% \source{MacKinnon, Nielsen, and Webb (2023), Eqs.~(18) and (24), coefficient form}
+\slidenote{Eqs.~(18) and (24), coefficient form.}
+
 \end{frame}
 
 %------------------------------------------------
@@ -1606,7 +1669,8 @@ For $H_0:\beta=0$, every method uses the same numerator:
           broader level.
   \end{itemize}
 
-  \source{MacKinnon, Nielsen, and Webb (2023), Section 3.3}
+%   \source{MacKinnon, Nielsen, and Webb (2023), Section 3.3}
+
 \end{frame}
 
 
@@ -1631,7 +1695,9 @@ For $H_0:\beta=0$, every method uses the same numerator:
           estimate. The estimated coefficient stays the same.
   \end{itemize}
 
-  \source{MacKinnon, Nielsen, and Webb (2023), published Table 2}
+%   \source{MacKinnon, Nielsen, and Webb (2023), published Table 2}
+\slidenote{Published Table 2.}
+
 \end{frame}
 
 
@@ -1660,5 +1726,86 @@ For $H_0:\beta=0$, every method uses the same numerator:
 
 
 
+
+
+% Original slides 4 and 5, retained in backup.
+%------------------------------------------------
+\begin{frame}{Backup: original minimum-wage application}
+\small
+The original application estimates
+\[
+  y_{ist}=\alpha+\beta\,\mathrm{MW}_{st}
+  +Z_{ist}\gamma+\delta_t+\eta_s+u_{ist},
+\]
+where $i$ indexes teenagers, $s$ states, and $t$ years.
+
+\vspace{0.15cm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    \textbf{Outcomes}
+    \begin{itemize}
+      \item Weekly hours among employed teenagers.
+      \item Employment status.
+      \item Student status.
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    \textbf{Candidate clustering structures}
+    \begin{itemize}
+      \item State-year, state, or region.
+      \item State and year as two separate dimensions.
+      \item Region and year as two separate dimensions.
+    \end{itemize}
+  \end{column}
+\end{columns}
+
+% \source{MacKinnon, Nielsen, and Webb (2023), Section 8}
+
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Backup: original Table 1 roadmap}
+\small
+With the same observations and regressors,
+\[
+  \widehat{\boldsymbol{\beta}}
+  =(\boldsymbol{X}^{\top}\boldsymbol{X})^{-1}
+    \boldsymbol{X}^{\top}\boldsymbol{y}
+\]
+is the same OLS estimate throughout. Inference requires three further choices.
+
+\vspace{0.20cm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.31\textwidth}
+    {\color{wine}\textbf{1. Clustering level}}
+
+    Which observations may share shocks?
+
+    \vspace{0.12cm}
+    State-year, state, or region.
+  \end{column}
+  \begin{column}{0.31\textwidth}
+    {\color{wine}\textbf{2. Variance estimator}}
+
+    How do we estimate uncertainty?
+
+    \vspace{0.12cm}
+    HC$_1$, CV$_1$, or CV$_3$.
+  \end{column}
+  \begin{column}{0.31\textwidth}
+    {\color{wine}\textbf{3. Reference distribution}}
+
+    How do we convert $t$ into $P$?
+
+    \vspace{0.12cm}
+    Normal, Student's $t$, or WCR.
+  \end{column}
+\end{columns}
+
+\vspace{0.25cm}
+\keypoint{The coefficient stays fixed. The estimated standard error and the reference distribution determine the $P$ value.}
+% \source{MacKinnon, Nielsen, and Webb (2023), Sections 2, 4, and 5}
+
+\end{frame}
 
 \end{document}
