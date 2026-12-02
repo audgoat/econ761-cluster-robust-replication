@@ -181,22 +181,6 @@ where $i$ indexes teenagers, $s$ states, and $t$ years.
 \end{frame}
 
 %------------------------------------------------
-\begin{frame}{Replication workflow}
-\small
-\begin{enumerate}
-  \setlength{\itemsep}{0.45em}
-  \item Reproduce the OLS coefficients using the authors' samples and controls.
-  \item Recalculate CV$_1$, CV$_3$, and WCR inference under the reported clustering structures.
-  \item Apply score-variance tests to compare finer and coarser clustering levels.
-  \item Summarize cluster sizes and the effective number of clusters.
-  \item Add two-way cluster-jackknife inference as the main extension.
-\end{enumerate}
-
-\vspace{0.35cm}
-\keypoint{The original scripts remain unchanged. Replication scripts write tables, figures, and logs to the output directory.}
-\end{frame}
-
-%------------------------------------------------
 % Tentative background slides for the replication of Table 1.
 \begin{frame}{Reading Table 1: three separate choices}
 \small
@@ -241,36 +225,6 @@ is the same OLS estimate throughout. Inference requires three further choices.
 \source{MacKinnon, Nielsen, and Webb (2023), Sections 2, 4, and 5}
 \end{frame}
 
-%------------------------------------------------
-\begin{frame}{Why does the coefficient stay the same?}
-\small
-With fixed $\boldsymbol X$ and $\boldsymbol y$,
-$\widehat{\boldsymbol\beta}=(\boldsymbol X^\top\boldsymbol X)^{-1}\boldsymbol X^\top\boldsymbol y$.
-Writing the estimation error by clusters gives
-\begin{equation*}
-  \widehat{\boldsymbol\beta}-\boldsymbol\beta_0
-  =(\boldsymbol X^\top\boldsymbol X)^{-1}\sum_{g=1}^{G}\boldsymbol s_g,
-  \qquad \boldsymbol s_g=\boldsymbol X_g^\top\boldsymbol u_g.
-  \tag{2}
-\end{equation*}
-Every partition satisfies
-$\sum_g\boldsymbol X_g^\top\boldsymbol X_g=\boldsymbol X^\top\boldsymbol X$
-and $\sum_g\boldsymbol X_g^\top\boldsymbol y_g=\boldsymbol X^\top\boldsymbol y$.
-
-For uncorrelated scores across clusters, let
-$\boldsymbol\Sigma_g=E(\boldsymbol s_g\boldsymbol s_g^\top)$. Then
-\begin{equation*}
-  \operatorname{Var}(\widehat{\boldsymbol\beta})
-  =\underbrace{\textcolor{muted}{(\boldsymbol X^\top\boldsymbol X)^{-1}}}_{\text{bread}}
-   \underbrace{\textcolor{wine}{\left(\sum_{g=1}^{G}\boldsymbol\Sigma_g\right)}}_{\text{meat}}
-   \underbrace{\textcolor{muted}{(\boldsymbol X^\top\boldsymbol X)^{-1}}}_{\text{bread}}.
-  \tag{4}
-\end{equation*}
-\keypoint{Regrouping changes the estimated meat; OLS and the bread stay fixed.}
-\source{MNW (2023), Section 2.1, Eqs.~(2)--(4); detailed derivation retained in backup}
-\end{frame}
-
-%------------------------------------------------
 
 
 
@@ -332,28 +286,7 @@ CV$_3$ instead uses transformed residuals:
 \source{MNW (2023), Sections 2.2 and 3.4, Eqs.~(10) and (18)}
 \end{frame}
 
-%------------------------------------------------
-\begin{frame}{CV$_3$: how much does each cluster matter?}
-\small
-Let $\widehat{\beta}^{(g)}$ be the minimum-wage coefficient after deleting cluster $g$.
-Its jackknife variance is
-\[
-  \widehat v_3=\frac{G-1}{G}\sum_{g=1}^{G}
-    (\widehat{\beta}^{(g)}-\widehat{\beta})^2.
-\]
 
-Large changes reveal an influential cluster. CV$_3$ adjusts uncertainty for
-cluster leverage; the reported coefficient remains the full-sample OLS estimate.
-
-For $H_0:\beta=0$, every method uses the same numerator:
-\[
-  t_a=\frac{\widehat\beta}{\operatorname{se}(\widehat\beta)}.
-\]
-\keypoint{A larger standard error gives a smaller $|t_a|$. We still need a reference distribution to obtain a $P$ value.}
-\source{MacKinnon, Nielsen, and Webb (2023), Eqs.~(18) and (24), coefficient form}
-\end{frame}
-
-%------------------------------------------------
 
 
 %------------------------------------------------
@@ -562,52 +495,6 @@ $t_a$ & $\TOneValue{9}{hours}$ & $\TOneValue{12}{hours}$ \\
 \end{frame}
 
 
-% ---------- Table 2: What the test compares ----------
-
-\begin{frame}{What does Table 2 test?}
-  \small
-
-  The score-variance test asks whether moving to a broader clustering
-  level increases the variance of the minimum-wage coefficient.
-
-  \begin{itemize}
-    \item \textbf{Finer level:} State-year clustering allows dependence
-          among observations in the same state and year.
-    \item \textbf{Broader level:} State clustering also allows dependence
-          across years within the same state.
-    \item \textbf{Null hypothesis:} The two levels imply the same variance
-          for the coefficient. A small one-sided \(P\)-value supports the
-          broader level.
-  \end{itemize}
-
-  \source{MacKinnon, Nielsen, and Webb (2023), Section 3.3}
-\end{frame}
-
-
-% ---------- Table 2: Worked example ----------
-
-\begin{frame}{State-year versus state clustering for hours worked}
-  \small
-
-  In the \textbf{Hours} column, the published test gives
-  \[
-    \widehat{\tau}=2.2800, \qquad
-    P_{\text{asymptotic}}=0.0113, \qquad
-    P_{\text{bootstrap}}=0.0227.
-  \]
-
-  \begin{itemize}
-    \item Both \(P\)-values are below \(0.05\), so we reject the
-          state-year null in favor of state clustering.
-    \item For hours worked, accounting for dependence across years
-          within a state matters for inference.
-    \item The test concerns the uncertainty around the minimum-wage
-          estimate. The estimated coefficient stays the same.
-  \end{itemize}
-
-  \source{MacKinnon, Nielsen, and Webb (2023), published Table 2}
-\end{frame}
-
 
 % ---------- Table 2: Authors' recommendation ----------
 
@@ -675,27 +562,6 @@ Equal shares give $G_\beta^*(0)=G$; concentration in a few clusters lowers $G_\b
 \source{Replicated Table 3; MNW (2023), Sections 7 and 8.1; technical details in backup}
 \end{frame}
 
-%------------------------------------------------
-\begin{frame}{What the replication confirms}
-\begin{columns}[T,onlytextwidth]
-  \begin{column}{0.48\textwidth}
-    {\color{wine}\textbf{Numerical replication}}
-    \begin{itemize}
-      \item Replicated coefficients and analytical inference match the published results.
-      \item Cluster-size and effective-cluster diagnostics also match.
-      \item The full Table 2 bootstrap requires the authors' faster implementation.
-    \end{itemize}
-  \end{column}
-  \begin{column}{0.47\textwidth}
-    {\color{blue}\textbf{Substantive interpretation}}
-    \begin{itemize}
-      \item Inference depends strongly on the clustering structure.
-      \item Employment shows the weakest evidence of a minimum-wage effect.
-      \item Few effective clusters motivate finite-sample corrections.
-    \end{itemize}
-  \end{column}
-\end{columns}
-\end{frame}
 
 %------------------------------------------------
 % Extension 1, Slide A. Suggested speaking time: 75 seconds.
@@ -1062,21 +928,6 @@ state and region clustering.}
 %     and \href{https://doi.org/10.1080/07474938.2025.2515161}
 %     {MacKinnon, Nielsen, and Webb (2025)}}
 % \end{frame}
-
-
-%------------------------------------------------
-\begin{frame}{Next steps}
-\small
-\begin{enumerate}
-  \setlength{\itemsep}{0.55em}
-  \item Document the three-term and max-SE jackknife estimates and the
-        bootstrap settings in the paper.
-  \item Discuss why the hours result is sensitive to the reference
-        distribution under state-and-year clustering.
-  \item Report the matched-sample LPM and logit comparison and the
-        sensitivity of logit inference to state versus region clustering.
-\end{enumerate}
-\end{frame}
 
 
 
@@ -1654,5 +1505,160 @@ after controlling for the other regressors, including fixed effects;
 $\widehat{\boldsymbol x}_{g\beta}$ is its subvector for cluster $g$.
 \source{MNW (2023), Eq.~(39), Section 7 and Table 3; full table read from the existing Stata export}
 \end{frame}
+
+
+%------------------------------------------------
+\begin{frame}
+  \centering
+  \vfill
+  {\LARGE Appendix V2}\\[0.45cm]
+  \vfill
+\end{frame}
+
+
+%------------------------------------------------
+\begin{frame}{Replication workflow}
+\small
+\begin{enumerate}
+  \setlength{\itemsep}{0.45em}
+  \item Reproduce the OLS coefficients using the authors' samples and controls.
+  \item Recalculate CV$_1$, CV$_3$, and WCR inference under the reported clustering structures.
+  \item Apply score-variance tests to compare finer and coarser clustering levels.
+  \item Summarize cluster sizes and the effective number of clusters.
+  \item Add two-way cluster-jackknife inference as the main extension.
+\end{enumerate}
+
+\vspace{0.35cm}
+\keypoint{The original scripts remain unchanged. Replication scripts write tables, figures, and logs to the output directory.}
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Why does the coefficient stay the same?}
+\small
+With fixed $\boldsymbol X$ and $\boldsymbol y$,
+$\widehat{\boldsymbol\beta}=(\boldsymbol X^\top\boldsymbol X)^{-1}\boldsymbol X^\top\boldsymbol y$.
+Writing the estimation error by clusters gives
+\begin{equation*}
+  \widehat{\boldsymbol\beta}-\boldsymbol\beta_0
+  =(\boldsymbol X^\top\boldsymbol X)^{-1}\sum_{g=1}^{G}\boldsymbol s_g,
+  \qquad \boldsymbol s_g=\boldsymbol X_g^\top\boldsymbol u_g.
+  \tag{2}
+\end{equation*}
+Every partition satisfies
+$\sum_g\boldsymbol X_g^\top\boldsymbol X_g=\boldsymbol X^\top\boldsymbol X$
+and $\sum_g\boldsymbol X_g^\top\boldsymbol y_g=\boldsymbol X^\top\boldsymbol y$.
+
+For uncorrelated scores across clusters, let
+$\boldsymbol\Sigma_g=E(\boldsymbol s_g\boldsymbol s_g^\top)$. Then
+\begin{equation*}
+  \operatorname{Var}(\widehat{\boldsymbol\beta})
+  =\underbrace{\textcolor{muted}{(\boldsymbol X^\top\boldsymbol X)^{-1}}}_{\text{bread}}
+   \underbrace{\textcolor{wine}{\left(\sum_{g=1}^{G}\boldsymbol\Sigma_g\right)}}_{\text{meat}}
+   \underbrace{\textcolor{muted}{(\boldsymbol X^\top\boldsymbol X)^{-1}}}_{\text{bread}}.
+  \tag{4}
+\end{equation*}
+\keypoint{Regrouping changes the estimated meat; OLS and the bread stay fixed.}
+\source{MNW (2023), Section 2.1, Eqs.~(2)--(4); detailed derivation retained in backup}
+\end{frame}
+
+%------------------------------------------------
+
+
+
+%------------------------------------------------
+\begin{frame}{CV$_3$: how much does each cluster matter?}
+\small
+Let $\widehat{\beta}^{(g)}$ be the minimum-wage coefficient after deleting cluster $g$.
+Its jackknife variance is
+\[
+  \widehat v_3=\frac{G-1}{G}\sum_{g=1}^{G}
+    (\widehat{\beta}^{(g)}-\widehat{\beta})^2.
+\]
+
+Large changes reveal an influential cluster. CV$_3$ adjusts uncertainty for
+cluster leverage; the reported coefficient remains the full-sample OLS estimate.
+
+For $H_0:\beta=0$, every method uses the same numerator:
+\[
+  t_a=\frac{\widehat\beta}{\operatorname{se}(\widehat\beta)}.
+\]
+\keypoint{A larger standard error gives a smaller $|t_a|$. We still need a reference distribution to obtain a $P$ value.}
+\source{MacKinnon, Nielsen, and Webb (2023), Eqs.~(18) and (24), coefficient form}
+\end{frame}
+
+%------------------------------------------------
+
+% ---------- Table 2: What the test compares ----------
+
+\begin{frame}{What does Table 2 test?}
+  \small
+
+  The score-variance test asks whether moving to a broader clustering
+  level increases the variance of the minimum-wage coefficient.
+
+  \begin{itemize}
+    \item \textbf{Finer level:} State-year clustering allows dependence
+          among observations in the same state and year.
+    \item \textbf{Broader level:} State clustering also allows dependence
+          across years within the same state.
+    \item \textbf{Null hypothesis:} The two levels imply the same variance
+          for the coefficient. A small one-sided \(P\)-value supports the
+          broader level.
+  \end{itemize}
+
+  \source{MacKinnon, Nielsen, and Webb (2023), Section 3.3}
+\end{frame}
+
+
+% ---------- Table 2: Worked example ----------
+
+\begin{frame}{State-year versus state clustering for hours worked}
+  \small
+
+  In the \textbf{Hours} column, the published test gives
+  \[
+    \widehat{\tau}=2.2800, \qquad
+    P_{\text{asymptotic}}=0.0113, \qquad
+    P_{\text{bootstrap}}=0.0227.
+  \]
+
+  \begin{itemize}
+    \item Both \(P\)-values are below \(0.05\), so we reject the
+          state-year null in favor of state clustering.
+    \item For hours worked, accounting for dependence across years
+          within a state matters for inference.
+    \item The test concerns the uncertainty around the minimum-wage
+          estimate. The estimated coefficient stays the same.
+  \end{itemize}
+
+  \source{MacKinnon, Nielsen, and Webb (2023), published Table 2}
+\end{frame}
+
+
+%------------------------------------------------
+\begin{frame}{What the replication confirms}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    {\color{wine}\textbf{Numerical replication}}
+    \begin{itemize}
+      \item Replicated coefficients and analytical inference match the published results.
+      \item Cluster-size and effective-cluster diagnostics also match.
+      \item The full Table 2 bootstrap requires the authors' faster implementation.
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.47\textwidth}
+    {\color{blue}\textbf{Substantive interpretation}}
+    \begin{itemize}
+      \item Inference depends strongly on the clustering structure.
+      \item Employment shows the weakest evidence of a minimum-wage effect.
+      \item Few effective clusters motivate finite-sample corrections.
+    \end{itemize}
+  \end{column}
+\end{columns}
+\end{frame}
+
+
+
+
 
 \end{document}
