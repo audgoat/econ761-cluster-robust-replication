@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796242850.67916 "cluster_robust_replication_slides.tex" "cluster_robust_replication_slides.pdf" "cluster_robust_replication_slides" 1796242852.65762 0
+["pdflatex"] 1796244524.9271 "cluster_robust_replication_slides.tex" "cluster_robust_replication_slides.pdf" "cluster_robust_replication_slides" 1796244527.04283 0
   "../tables/extension_table_1.tex" 1795728709.47644 1276 e8f06094d8792ce4895c25341c8e3226 ""
   "../tables/extension_table_1.xlsx" 1795728709.47556 8876 e2875be9cfa833d766572cded6911113 ""
   "../tables/extension_table_2.tex" 1795895763.08553 1342 f78ea486dc222fba46200d5e83533d2c ""
@@ -69,6 +69,7 @@
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb" 1248133631 34694 ad62b13721ee8eda1dcc8993c8bd7041 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmex10.pfb" 1254269338 23055 2e5b42921de910eaa97b85df04ca4891 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi10.pfb" 1254269338 30388 702fae6a5f0e6e9c48a1d872b442ffcf ""
+  "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi12.pfb" 1254269338 30696 2654571912f9cd384da9f7cb8a60c568 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi6.pfb" 1254269338 31113 04b711c9a4c7f8cb4ed784c6fc4cc1c5 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi7.pfb" 1254269338 30789 be3ebdf20b6442cc4aaf81a81e17daf4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmi8.pfb" 1254269338 30635 833ec815d446ec453a4913fc26d24cbc ""
@@ -174,6 +175,7 @@
   "/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsmath.sty" 1761946296 88471 b1bb09142edddebd46ba986341b867bd ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amsopn.sty" 1748806692 4474 c510a88aa5f51b8c773b50a7ee92befd ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/amsmath/amstext.sty" 1748806692 2444 9983e1d0683f102e3b190c64a49313aa ""
+  "/usr/local/texlive/2026/texmf-dist/tex/latex/appendixnumberbeamer/appendixnumberbeamer.sty" 1516054793 2503 8b15dc1f244408537b5337bf97f380a6 ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/base/atbegshi-ltx.sty" 1738182759 2963 d8ec5a1b4e0a106c5c737900202763e4 ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/base/fontenc.sty" 1761946296 5275 6f9d359641b36842524cdb97716ab75f ""
   "/usr/local/texlive/2026/texmf-dist/tex/latex/base/inputenc.sty" 1738182759 5048 0270515b828149155424600fd2d58ac5 ""
@@ -280,10 +282,10 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1793483329 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1774209607 3636776 dc5fa9b6b1453b9d196cd42edf876004 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "cluster_robust_replication_slides.aux" 1796242852.52883 7777 e5212de23ccf6f193c470d043f2b6a92 "pdflatex"
-  "cluster_robust_replication_slides.nav" 1796242852.52997 5472 ee5871470da3419f01b716523a1a9778 "pdflatex"
-  "cluster_robust_replication_slides.out" 1796242852.52979 109 b6ff32602e7fef8766c311502c692e38 "pdflatex"
-  "cluster_robust_replication_slides.tex" 1796242747.60807 71191 4312be643309ec982f5bbc0b3421d108 ""
+  "cluster_robust_replication_slides.aux" 1796244526.91484 8306 943d0a734ecc8b476f3bdffaf62d1623 "pdflatex"
+  "cluster_robust_replication_slides.nav" 1796244526.91605 5760 54bbf273df4f38ef491d5cd24b14d8b5 "pdflatex"
+  "cluster_robust_replication_slides.out" 1796244526.91586 109 b6ff32602e7fef8766c311502c692e38 "pdflatex"
+  "cluster_robust_replication_slides.tex" 1796244096.17586 76377 980b2d561f18d5ff9a04739fad429169 ""
   "extension1_data.tex" 1795896633.52407 3068 f6a9c440b87d2e7c49dff0cad8ab179f ""
   "results_stars.tex" 1796241960.76737 12771 6542a211b3759f88f8ac761ee6fe538d ""
   "table1_data.tex" 1795973303.29761 2667 ca395c6ca9e4f332e64d3c6ff22408b4 ""
