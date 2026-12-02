@@ -82,6 +82,7 @@
 % Read existing Stata results at compile time; this never runs estimation.
 \input{extension1_data.tex}
 \input{table1_data.tex}
+\input{results_stars.tex}
 
 \title{Replication and Extension of\\
 \textit{Cluster-Robust Inference: A Guide to Empirical Practice}}
@@ -318,86 +319,79 @@ but WCR $P=0.0357$.
 \end{frame}
 
 %------------------------------------------------
-\begin{frame}{Does the clustering level matter?}
-\small
-CV$_1$ throughout (HC$_1$ without clustering); the OLS coefficients stay unchanged.
+\begin{frame}{Table 1: Does the clustering level matter?}
+\normalsize\color{black}
 \[
   \widehat\beta_{\mathrm{Hours}}=\TOneValue{1}{hours},\quad
   \widehat\beta_{\mathrm{Employed}}=\TOneValue{1}{employed},\quad
   \widehat\beta_{\mathrm{Student}}=\TOneValue{1}{student}.
 \]
+
+\vspace{0.12cm}
 {\centering
-\footnotesize
-\renewcommand{\arraystretch}{1.14}
+\renewcommand{\arraystretch}{1.40}
 \setlength{\tabcolsep}{8pt}
-\begin{tabular}{lrrrr}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Clustering & $G$ & Hours $P$ & Employed $P$ & Student $P$ \\
+Clustering & $G$ & Hours & Employed & Student \\
 \midrule
-\TOnePRow{None (HC$_1$)}{$N$}{3}
-\TOnePRow{State-year}{765}{5}
-\TOnePRow{State}{51}{10}
-\TOnePRow{Region}{9}{15}
+\TOneStarPRow{HC$_1$}{$N$}{3}
+\TOneStarPRow{State-year CV$_1$}{765}{5}
+\TOneStarPRow{State CV$_1$}{51}{10}
+\TOneStarPRow{Region CV$_1$}{9}{15}
 \bottomrule
 \end{tabular}
 \par}
-\vspace{0.10cm}
-\footnotesize
-\begin{itemize}
-  \item Employment loses significance with state clustering.
-  \item Hours loses significance at 5\% with region clustering.
-  \item Student status remains significant at every clustering level shown.
-\end{itemize}
-\keypoint{Clustering changes variance and reference: normal (HC$_1$) or $t(G-1)$ (CV$_1$).}
-% \source{Replicated Table 1; analytical, two-sided $P$ values; green bold means $P<0.05$}
-\slidenote{Replicated Table 1. Analytical, two-sided $P$ values; green bold: $P<0.05$.}
 
+\vspace{0.12cm}
+{\centering\footnotesize Analytical $P$ values. \ResultStarsLegend\par}
 \end{frame}
 
 %------------------------------------------------
-\begin{frame}{Does the inference method matter?}
-\footnotesize
-Hold state clustering fixed: $G=51$. The same three OLS coefficients apply.
+\begin{frame}{Table 1: Does the inference method matter?}
+\normalsize\color{black}
+\[
+  \text{Hours (state clustering):}\quad
+  G=51,\qquad \widehat\beta=\TOneValue{1}{hours}.
+\]
 
-\vspace{0.10cm}
 {\centering
-\renewcommand{\arraystretch}{1.14}
+\renewcommand{\arraystretch}{1.30}
 \setlength{\tabcolsep}{9pt}
-\begin{tabular}{lrrr}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
-Method & Hours $P$ & Employed $P$ & Student $P$ \\
+Method & SE (approx.) & $t$-statistic & Analytical $P$ & WCR $P$ \\
 \midrule
-\TOneMethodRow{CV$_1$ --- $t(50)$}{10}
-\TOneMethodRow{CV$_3$ --- $t(50)$}{13}
-\TOneMethodRow{CV$_1$ --- WCR}{11}
+CV$_1$ & $\TOneSE{9}{hours}$ & $\TOneValue{9}{hours}$
+ & \TOneStarP{10}{hours} & \TOneStarP{11}{hours} \\
+CV$_3$ & $\TOneSE{12}{hours}$ & $\TOneValue{12}{hours}$
+ & \TOneStarP{13}{hours} & \textemdash\hspace{1.15em} \\
 \bottomrule
 \end{tabular}
 \par}
+{\centering\footnotesize
+SEs recovered from rounded $\widehat\beta$ and $t$ statistics.\par
+\ResultStarsLegend\par}
 
 \vspace{0.10cm}
-\textbf{Hours:} SEs below are recovered as $|\widehat\beta/t_a|$ from rounded results.\par
-{\centering
-\renewcommand{\arraystretch}{1.10}
-\setlength{\tabcolsep}{10pt}
-\begin{tabular}{lrr}
-\toprule
-Quantity & CV$_1$ & CV$_3$ \\
-\midrule
-Coefficient & $\TOneValue{1}{hours}$ & $\TOneValue{1}{hours}$ \\
-SE (approx.) & $\TOneSE{9}{hours}$ & $\TOneSE{12}{hours}$ \\
-$t_a$ & $\TOneValue{9}{hours}$ & $\TOneValue{12}{hours}$ \\
-\bottomrule
-\end{tabular}
-\par}
-
-\begin{itemize}
-  \setlength{\itemsep}{0.10em}
-  \item \textbf{CV$_1$ vs. CV$_3$:} different variance estimator; same clustering and $t(50)$ reference.
-  \item \textbf{CV$_1$: $t(50)$ vs. WCR:} same observed $t_a$; different reference distribution.
-\end{itemize}
-% \source{Replicated Table 1; values loaded directly from the existing Stata export}
-\slidenote{Replicated Table 1.}
-
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.48\textwidth}
+    {\color{wine}\textbf{2. Variance estimator}}\par
+    \vspace{0.10cm}
+    CV$_1$ $\to$ CV$_3$\par
+    $\displaystyle P=\TOneValue{10}{hours}\to\TOneValue{13}{hours}$\par
+    \vspace{0.10cm}
+    Different $t$-statistic, same reference distribution.
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    {\color{wine}\textbf{3. Reference distribution}}\par
+    \vspace{0.10cm}
+    Student's $t(50)$ $\to$ WCR\par
+    $\displaystyle P=\TOneValue{10}{hours}\to\TOneValue{11}{hours}$\par
+    \vspace{0.10cm}
+    Same observed $t$-statistic, different reference distribution.
+  \end{column}
+\end{columns}
 \end{frame}
 
 %------------------------------------------------
@@ -637,18 +631,18 @@ $t=\widehat\beta_{\mathrm{MW}}/\widehat{\mathrm{SE}}(\widehat\beta_{\mathrm{MW}}
 \toprule
 Clustering structure & Outcome & CV$_1^{(3)}$ & CV$_3^{(3)}$ & CV$_3^{(\max)}$ & WCR \\
 \midrule
-\ExtPTableRow{1}
-\ExtPTableRow{2}
-\ExtPTableRow{3}
+\ExtStarPTableRow{1}
+\ExtStarPTableRow{2}
+\ExtStarPTableRow{3}
 \addlinespace[0.3em]
-\ExtPTableRow{4}
-\ExtPTableRow{5}
-\ExtPTableRow{6}
+\ExtStarPTableRow{4}
+\ExtStarPTableRow{5}
+\ExtStarPTableRow{6}
 \bottomrule
 \end{tabular}
 \par}
 
-{\scriptsize Green bold: $P<0.05$. Shaded columns: new jackknife procedures.\par}
+{\scriptsize\color{black}\ResultStarsLegend\ Shaded columns: new jackknife procedures.\par}
 \vspace{0.06cm}
 \footnotesize
 Analytical references are $t(14)$ and $t(8)$, respectively.
@@ -1923,6 +1917,90 @@ is the same OLS estimate throughout. Inference requires three further choices.
 \end{tabular}
 
 \keypoint{Same OLS coefficient and bread.\\Different score construction and finite-sample corrections.}
+\end{frame}
+
+%------------------------------------------------
+% Previous Table 1 discussion slides, preserved in backup.
+\begin{frame}{Backup: Table 1 clustering-level comparison}
+\small
+CV$_1$ throughout (HC$_1$ without clustering); the OLS coefficients stay unchanged.
+\[
+  \widehat\beta_{\mathrm{Hours}}=\TOneValue{1}{hours},\quad
+  \widehat\beta_{\mathrm{Employed}}=\TOneValue{1}{employed},\quad
+  \widehat\beta_{\mathrm{Student}}=\TOneValue{1}{student}.
+\]
+{\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{lrrrr}
+\toprule
+Clustering & $G$ & Hours $P$ & Employed $P$ & Student $P$ \\
+\midrule
+\TOnePRow{None (HC$_1$)}{$N$}{3}
+\TOnePRow{State-year}{765}{5}
+\TOnePRow{State}{51}{10}
+\TOnePRow{Region}{9}{15}
+\bottomrule
+\end{tabular}
+\par}
+\vspace{0.10cm}
+\footnotesize
+\begin{itemize}
+  \item Employment loses significance with state clustering.
+  \item Hours loses significance at 5\% with region clustering.
+  \item Student status remains significant at every clustering level shown.
+\end{itemize}
+\keypoint{Clustering changes variance and reference: normal (HC$_1$) or $t(G-1)$ (CV$_1$).}
+% \source{Replicated Table 1; analytical, two-sided $P$ values; green bold means $P<0.05$}
+\slidenote{Replicated Table 1. Analytical, two-sided $P$ values; green bold: $P<0.05$.}
+
+\end{frame}
+
+%------------------------------------------------
+\begin{frame}{Backup: Table 1 inference-method comparison}
+\footnotesize
+Hold state clustering fixed: $G=51$. The same three OLS coefficients apply.
+
+\vspace{0.10cm}
+{\centering
+\renewcommand{\arraystretch}{1.14}
+\setlength{\tabcolsep}{9pt}
+\begin{tabular}{lrrr}
+\toprule
+Method & Hours $P$ & Employed $P$ & Student $P$ \\
+\midrule
+\TOneMethodRow{CV$_1$ --- $t(50)$}{10}
+\TOneMethodRow{CV$_3$ --- $t(50)$}{13}
+\TOneMethodRow{CV$_1$ --- WCR}{11}
+\bottomrule
+\end{tabular}
+\par}
+
+\vspace{0.10cm}
+\textbf{Hours:} SEs below are recovered as $|\widehat\beta/t_a|$ from rounded results.\par
+{\centering
+\renewcommand{\arraystretch}{1.10}
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{lrr}
+\toprule
+Quantity & CV$_1$ & CV$_3$ \\
+\midrule
+Coefficient & $\TOneValue{1}{hours}$ & $\TOneValue{1}{hours}$ \\
+SE (approx.) & $\TOneSE{9}{hours}$ & $\TOneSE{12}{hours}$ \\
+$t_a$ & $\TOneValue{9}{hours}$ & $\TOneValue{12}{hours}$ \\
+\bottomrule
+\end{tabular}
+\par}
+
+\begin{itemize}
+  \setlength{\itemsep}{0.10em}
+  \item \textbf{CV$_1$ vs. CV$_3$:} different variance estimator; same clustering and $t(50)$ reference.
+  \item \textbf{CV$_1$: $t(50)$ vs. WCR:} same observed $t_a$; different reference distribution.
+\end{itemize}
+% \source{Replicated Table 1; values loaded directly from the existing Stata export}
+\slidenote{Replicated Table 1.}
+
 \end{frame}
 
 \end{document}

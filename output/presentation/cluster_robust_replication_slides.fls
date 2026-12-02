@@ -327,6 +327,11 @@ INPUT ./table1_data.tex
 INPUT table1_data.tex
 INPUT ../tables/table_1.tex
 INPUT ../tables/table_1.tex
+INPUT ./results_stars.tex
+INPUT ./results_stars.tex
+INPUT results_stars.tex
+INPUT ../tables/table_1.xlsx
+INPUT ../tables/extension_table_1.xlsx
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmss.fd
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmss.fd
 INPUT /usr/local/texlive/2026/texmf-dist/tex/latex/lm/t1lmss.fd
@@ -485,10 +490,10 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/lm/lmsy9.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msam10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/symbols/msbm10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmsso9.tfm
+INPUT ../tables/table_2.tex
+INPUT ../tables/table_2.tex
+INPUT ../tables/table_2.tex
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmssbx10.tfm
-INPUT ../tables/table_2.tex
-INPUT ../tables/table_2.tex
-INPUT ../tables/table_2.tex
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmss12.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/lm/ec-lmssbx10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/lm/rm-lmssbx10.tfm
@@ -531,6 +536,7 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmmib10.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr10.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr6.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr7.pfb
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr8.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmr9.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmss10.pfb
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/type1/public/lm/lmss12.pfb
