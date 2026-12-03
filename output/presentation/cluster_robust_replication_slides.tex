@@ -291,9 +291,11 @@ CV$_1$ and CV$_3$ & Student's $t(G-1)$ & State-year $t(764)$ \\
 \par}
 
 \vspace{0.25cm}
-\keypoint{At a given clustering level, CV$_1$ and CV$_3$ use the same
-reference distribution. Their standard errors can give different $t$ statistics.}
-
+\begin{itemize}
+  \item At a given clustering level, CV$_1$ and CV$_3$ use the same
+        reference distribution. Their standard errors can give different
+        $t$ statistics.
+\end{itemize}
 \slidenote{MacKinnon, Nielsen, and Webb (2023), Section 4 and Table 1.}
 \end{frame}
 
@@ -318,11 +320,13 @@ under $H_0:\beta=0$.
       \mathbf{1}\!\left\{|t_a^{*b}| > |t_a|\right\}}{B}.
 \]
 
-\keypoint{For hours clustered by state, the same $t_a=-2.4696$ gives
-$P=0.0170$ under $t(50)$ and $P=0.0357$ under WCR. Both reject at $5\%$.}
 
+\begin{itemize}
+  \item For hours clustered by state, the same $t_a=-2.4696$ gives
+        $P=0.0170$ under $t(50)$ and $P=0.0357$ under WCR.
+        Both tests reject at the 5\% level.
+\end{itemize}
 \vspace{0.12cm}
-
 \slidenote{Replicated Table 1. MNW (2023), Section 5.3, and MNW (2025), Section 3.2.}
 \end{frame}
 
@@ -405,9 +409,8 @@ SEs recovered from rounded $\widehat\beta$ and $t$ statistics.\par
 
 % ---------- Table 2: Selected clustering-level tests ----------
 
-\begin{frame}{Table 2: Which clustering level is needed?}
+\begin{frame}{Which clustering level is needed?}
 \footnotesize
-
 Each comparison tests the finer clustering level shown first.
 The two one-sided $P$-values use the same score-variance statistic
 $\widehat{\tau}$.
@@ -475,8 +478,6 @@ Bootstrap $P$-values from published Table 2 ($B=99{,}999$).}
 
 \slidenote{MacKinnon, Nielsen, and Webb (2023), Section 8 and Table 4.}
 \end{frame}
-
-
 
 %------------------------------------------------
 % Table 3. Suggested speaking time: 90--120 seconds.
@@ -1940,7 +1941,6 @@ Equal shares give $G_\beta^*(0)=G$; concentration in a few clusters lowers $G_\b
 
 \end{frame}
 
-
 % ---------- Table 2: Worked example ----------
 
 \begin{frame}{State-year versus state clustering for hours worked}
@@ -1989,8 +1989,6 @@ Equal shares give $G_\beta^*(0)=G$; concentration in a few clusters lowers $G_\b
   \end{column}
 \end{columns}
 \end{frame}
-
-
 
 
 
