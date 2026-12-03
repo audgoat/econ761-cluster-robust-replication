@@ -105,12 +105,15 @@
 
 %------------------------------------------------
 \begin{frame}{Research question and contribution}
+\small
 \begin{columns}[T,onlytextwidth]
   \begin{column}{0.47\textwidth}
-    {\Large\color{wine}\textbf{Replication question}}\\[0.15cm]
-    Can we reproduce the minimum-wage application in \href{https://doi.org/10.1016/j.jeconom.2022.04.001}{MacKinnon, Nielsen, and Webb (2023)}?
+    {\Large\color{wine}\textbf{Replication}}\\[0.15cm]
+    Can we reproduce the minimum-wage application in
+    \href{https://doi.org/10.1016/j.jeconom.2022.04.001}
+    {MacKinnon, Nielsen, and Webb (2023)}?
 
-    \vspace{0.45cm}
+    \vspace{0.30cm}
     \textbf{Replication targets}
     \begin{itemize}
       \item Minimum-wage estimates and inference.
@@ -119,45 +122,51 @@
     \end{itemize}
   \end{column}
   \begin{column}{0.48\textwidth}
-    {\Large\color{wine}\textbf{Extension question}}\\[0.15cm]
-    Do the empirical conclusions change under newer two-way cluster-jackknife methods?
+    {\Large\color{wine}\textbf{Extensions}}\\[0.15cm]
 
-    \vspace{0.45cm}
-    \textbf{Planned comparison}
-    \begin{itemize}
-      \item Conventional two-way CV$_1^{(3)}$ inference.
-      \item Wild cluster restricted bootstrap inference.
-      \item Two-way cluster-jackknife inference.
-    \end{itemize}
+    \textbf{1. Two-way cluster jackknife}\\
+    Do jackknife standard errors change the conclusions from
+    conventional two-way CV$_1^{(3)}$ and wild cluster bootstrap tests?
+
+    \vspace{0.30cm}
+    \textbf{2. Logit for binary outcomes}\\
+    For employment and school enrollment, how do the estimated
+    probability effects and clustered inference change when we fit
+    logit alongside the linear probability model?
   \end{column}
 \end{columns}
 \end{frame}
 
 %------------------------------------------------
 \begin{frame}{Why clustering matters}
+\small
 \begin{columns}[T,onlytextwidth]
   \begin{column}{0.47\textwidth}
     {\color{wine}\textbf{The problem}}
     \begin{itemize}
       \item Observations within a cluster may share unobserved shocks.
-      \item Treating them as independent can make standard errors too small.
-      \item Statistical significance can then be overstated.
+      \item Treating those observations as independent can make standard
+            errors too small and overstate statistical significance.
+      \item This can affect inference in both OLS and logit.
     \end{itemize}
   \end{column}
   \begin{column}{0.48\textwidth}
     {\color{blue}\textbf{Cluster-robust inference}}
     \begin{itemize}
-      \item Allows arbitrary heteroskedasticity and dependence within clusters.
-      \item Requires independence across clusters.
-      \item Depends on choosing a credible clustering structure.
+      \item Allows unequal error variances and dependence within clusters.
+      \item One-way clustering assumes independence across clusters.
+      \item Two-way clustering allows dependence when observations share
+            either clustering dimension, such as a state or a year.
     \end{itemize}
   \end{column}
 \end{columns}
 
-\vspace{0.35cm}
-\keypoint{The coefficient estimate does not change when the clustering method changes. The estimated uncertainty and the resulting inference do change.}
+\vspace{0.25cm}
+\keypoint{With the model and sample fixed, changing how we cluster
+changes the estimated uncertainty. Switching from an LPM to logit
+also changes how we model the outcome probability.}
 \end{frame}
-
+%%%%
 %------------------------------------------------
 \begin{frame}{Minimum-wage application}
 \small
@@ -203,9 +212,6 @@ across inference methods.
 
 %------------------------------------------------
 % Tentative background slides for the replication of Table 1.
-
-
-
 
 
 %------------------------------------------------
@@ -260,69 +266,66 @@ across inference methods.
 \end{frame}
 
 %------------------------------------------------
-
-
-
-
-
-%------------------------------------------------
-\begin{frame}{From a one-way $t$ statistic to an analytical $P$ value}
+\begin{frame}{From a $t$ statistic to an analytical $P$ value}
 \small
-A two-sided test uses both tails of the reference distribution:
+
+For the two-sided test of $H_0:\beta=0$,
 \[
+  t_a=\frac{\widehat\beta}{\widehat{\mathrm{SE}}(\widehat\beta)},
+  \qquad
   P=2\bigl[1-F(|t_a|)\bigr].
 \]
 
 {\centering
-\renewcommand{\arraystretch}{1.22}
-\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.20}
+\setlength{\tabcolsep}{7pt}
 \begin{tabular}{lll}
 \toprule
-Method & Reference & One-way clustering \\
+Method & Reference distribution & Examples from Table 1 \\
 \midrule
-HC$_1$ & Normal, $F=\Phi$ & $N(0,1)$ \\
-CV$_1$ and CV$_3$ & Student's $t(G-1)$ & State-year: $t(764)$ \\
- & & State: $t(50)$; region: $t(8)$ \\
+HC$_1$ & Standard normal & $N(0,1)$ \\
+CV$_1$ and CV$_3$ & Student's $t(G-1)$ & State-year $t(764)$ \\
+ & & State $t(50)$, region $t(8)$ \\
 \bottomrule
 \end{tabular}
 \par}
 
-\vspace{0.15cm}
-\begin{itemize}
-  \item CV$_1$ and CV$_3$ use the same degrees of freedom at a given clustering level.
-  \item Their different standard errors change $t_a$ and hence the $P$ value.
-\end{itemize}
-\keypoint{Hold $\alpha=0.05$ fixed: reject when $P<0.05$. A small $P$ value depends on both the statistic and its reference distribution.}
-% \source{MacKinnon, Nielsen, and Webb (2023), Section 4 and Table 1}
-\slidenote{Analytical reference distributions used in Table 1.}
+\vspace{0.25cm}
+\keypoint{At a given clustering level, CV$_1$ and CV$_3$ use the same
+reference distribution. Their standard errors can give different $t$ statistics.}
 
+\slidenote{MacKinnon, Nielsen, and Webb (2023), Section 4 and Table 1.}
 \end{frame}
 
 %------------------------------------------------
 \begin{frame}{WCR: a simulated reference distribution}
 \small
-The wild cluster restricted bootstrap generates data under $H_0:\beta=0$.
+
+The wild cluster restricted bootstrap simulates $t$ statistics
+under $H_0:\beta=0$.
+
 \begin{enumerate}
-  \setlength{\itemsep}{0.30em}
-  \item Fit the model under the null and keep its residuals.
-  \item Give all observations in a state the same random weight, then generate bootstrap outcomes.
-  \item Refit the model and calculate a CV$_1$ $t$ statistic for each draw.
+  \setlength{\itemsep}{0.22em}
+  \item Fit the model under the null and save its residuals.
+  \item Apply one random weight per state to its residuals and generate
+        bootstrap outcomes.
+  \item Refit the model and compute a CV$_1$ $t$ statistic for each draw.
 \end{enumerate}
+
 \[
-  \widehat P^*(|t_a|)
-  =\frac{\#\{b:\ |t_a^{*b}|>|t_a|\}}{B}.
+  \widehat{P}^{*}(|t_a|)
+  = \frac{\displaystyle\sum_{b=1}^{B}
+      \mathbf{1}\!\left\{|t_a^{*b}| > |t_a|\right\}}{B}.
 \]
 
-\textbf{Hours, one-way state clustering:}
-$t_a=-2.4696$ gives analytical $P=0.0170$ using $t(50)$,
-but WCR $P=0.0357$.
+\keypoint{For hours clustered by state, the same $t_a=-2.4696$ gives
+$P=0.0170$ under $t(50)$ and $P=0.0357$ under WCR. Both reject at $5\%$.}
 
-\vspace{0.15cm}
-\keypoint{The observed statistic is the same. WCR changes the reference distribution; both state-clustered tests reject at 5\% here.}
-% \source{Replication of Table 1; MNW (2023), Sections 5.1 and 5.3; settings in backup slides}
-\slidenote{Replicated Table 1. Bootstrap settings in backup.}
+\vspace{0.12cm}
 
+\slidenote{Replicated Table 1. MNW (2023), Section 5.3, and MNW (2025), Section 3.2.}
 \end{frame}
+
 
 %------------------------------------------------
 \begin{frame}{Does the clustering level matter?}
@@ -400,100 +403,80 @@ SEs recovered from rounded $\widehat\beta$ and $t$ statistics.\par
 \end{columns}
 \end{frame}
 
-%------------------------------------------------
-% \begin{frame}{Replication result: clustering-level tests}
-% \footnotesize
-% \renewcommand{\arraystretch}{1.14}
-% \setlength{\tabcolsep}{5pt}
-% \centering
-% \begin{tabular}{lrrr}
-% \toprule
-% Comparison & Hours & Employed & Student \\
-% \midrule
-% None vs. state-year & $0.0000$ & $0.0000$ & $0.0021$ \\
-% None vs. state & $0.0000$ & $0.0000$ & $0.0000$ \\
-% None vs. region & $0.0000$ & $0.0000$ & $0.0033$ \\
-% State-year vs. state & $0.0113$ & $0.0000$ & $0.0009$ \\
-% State-year vs. region & $0.0058$ & $0.0000$ & $0.1020$ \\
-% State vs. region & $0.2496$ & $0.0120$ & $0.6257$ \\
-% \bottomrule
-% \end{tabular}
+% ---------- Table 2: Selected clustering-level tests ----------
 
-% \vspace{0.25cm}
-% {\scriptsize One-sided asymptotic $P$ values. The null uses the finer clustering level shown first.}
+\begin{frame}{Table 2: Which clustering level is needed?}
+\footnotesize
 
-% \vspace{0.30cm}
-% \begin{itemize}
-%   \item No clustering is rejected for every outcome.
-%   \item State-year clustering is generally rejected in favor of state clustering.
-%   \item Evidence for region clustering over state clustering is outcome-specific.
-% \end{itemize}
+Each comparison tests the finer clustering level shown first.
+The two one-sided $P$-values use the same score-variance statistic
+$\widehat{\tau}$.
 
-% \source{Replication of Table 2}
-% \end{frame}
+\vspace{0.12cm}
+{\centering
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{11pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Hours & Employed & Student \\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{No clustering vs.\ state-year}} \\
+$\widehat{\tau}$ statistic & 10.1108 & 18.2723 & 2.8558 \\
+Asymptotic $P$             & 0.0000 & 0.0000 & 0.0021 \\
+Wild bootstrap $P$         & 0.0000 & 0.0000 & 0.0026 \\
+\addlinespace[0.22em]
+\multicolumn{4}{@{}l}{\textbf{State-year vs.\ state}} \\
+$\widehat{\tau}$ statistic & 2.2800 & 7.9453 & 3.1105 \\
+Asymptotic $P$             & 0.0113 & 0.0000 & 0.0009 \\
+Wild bootstrap $P$         & 0.0227 & 0.0000 & 0.0085 \\
+\addlinespace[0.22em]
+\multicolumn{4}{@{}l}{\textbf{State vs.\ region}} \\
+$\widehat{\tau}$ statistic & 0.6757 & 2.2566 & $-0.3206$ \\
+Asymptotic $P$             & 0.2496 & \textbf{0.0120} & 0.6257 \\
+Wild bootstrap $P$         & 0.2662 & \textbf{0.0410} & 0.5497 \\
+\bottomrule
+\end{tabular}
+\par}
 
-\begin{frame}{Replication result: clustering-level tests}
-  \footnotesize
-  \centering
-  \renewcommand{\arraystretch}{1.05}
-  \setlength{\tabcolsep}{3pt}
-
-  % Load the generated Table 2 and limit its height to fit the slide.
-  \sbox{0}{%
-    \resizebox{\linewidth}{!}{%
-      \input{\tabdir/table_2.tex}%
-    }%
-  }
-  \ifdim\dimexpr\ht0+\dp0\relax>0.48\textheight
-    \resizebox*{!}{0.48\textheight}{\usebox{0}}%
-  \else
-    \usebox{0}%
-  \fi
-  \par
-
-  \vspace{0.15cm}
-  {\scriptsize The null uses the finer clustering level shown first.
-  All \(P\)-values are one-sided.\par}
-
-  \vspace{0.15cm}
-  Using the asymptotic \(P\)-values at the 5\% level:
-  \begin{itemize}
-    \item The tests reject no clustering for all three outcomes.
-    \item State-year clustering is rejected in favor of state clustering
-          for all three outcomes.
-    \item State clustering is rejected in favor of region clustering
-          only for employment.
-  \end{itemize}
-
-%   \source{Replication of Table 2}
-\slidenote{Replicated Table 2.}
-
+\vspace{0.08cm}
+\slidenote{Replicated statistics and asymptotic $P$-values.
+Bootstrap $P$-values from published Table 2 ($B=99{,}999$).}
 \end{frame}
 
-
+  %  \item The tests reject no clustering for all three outcomes.
+  %  \item State-year clustering is rejected in favor of state clustering
+  %         for all three outcomes.
+  %  \item State clustering is rejected in favor of region clustering
+  %         only for employment.
 
 % ---------- Table 2: Authors' recommendation ----------
 
 \begin{frame}{Why the authors prefer state clustering}
-  \small
+\small
 
-  \begin{itemize}
-    \item The authors compare nested levels in order: no clustering
-          versus state-year, state-year versus state, then state
-          versus region. For a one-way choice, they suggest stopping
-          at the first null they fail to reject.
-    \item For this application, they favor \textbf{state clustering}
-          for all three outcomes. It allows dependence across years
-          within a state and gives 51 clusters. Region clustering
-          leaves only nine clusters, which makes inference harder.
-    \item Their placebo regressions also support using state-level
-          \(\mathrm{CV}_3\) and wild cluster bootstrap inference.
-  \end{itemize}
+\begin{itemize}
+  \setlength{\itemsep}{0.5em}
 
-%   \source{MacKinnon, Nielsen, and Webb (2023), Section 8 and Table 4}
-\slidenote{Published Table 4: placebo-regression evidence.}
+  \item For one-way clustering, the authors suggest stopping at the first
+        null they fail to reject. At the 5\% level, this points to state
+        clustering for hours and enrollment. For employment, the test
+        favors region clustering.
 
+  \item For this application, the authors favor \textbf{state clustering}
+        for all three outcomes. It allows dependence across years within
+        a state and gives 51 clusters. Region clustering leaves only nine
+        clusters, which makes inference harder.
+
+  \item In the placebo regressions, state-clustered CV$_3$ and the wild
+        cluster bootstrap had rejection rates closer to the nominal 5\%
+        level than state-clustered analytical CV$_1$.
+
+\end{itemize}
+
+\slidenote{MacKinnon, Nielsen, and Webb (2023), Section 8 and Table 4.}
 \end{frame}
+
+
 
 %------------------------------------------------
 % Table 3. Suggested speaking time: 90--120 seconds.
@@ -658,200 +641,96 @@ Student & \ExtStarP{3}{cvoneP} & \ExtStarP{3}{cvthreeP}
 \end{itemize}
 \end{frame}
 
-%------------------------------------------------
-% Extension 1, Slide D. Suggested speaking time: 75 seconds.
+% ---------- Extension 2: Logit specification and inference ----------
 
-
-%------------------------------------------------
-
-
-%------------------------------------------------
-
-
-%------------------------------------------------
-
-
-%------------------------------------------------
-
-
-
-
-%------------------------------------------------
-\begin{frame}{Extension 2: LPM versus logit}
+\begin{frame}{Extension 2: Logit specification and inference}
 \small
 
-For employment and student status, we fit both models on the same
-sample with the original controls and fixed effects.
+We fit the LPM and logit on the same observations within each outcome
+(employment or school enrollment), with the original controls and fixed effects.
 
-\vspace{0.05cm}
+\vspace{0.18cm}
 \begin{columns}[T,onlytextwidth]
-  \begin{column}{0.47\textwidth}
-    {\color{wine}\textbf{Linear probability model}}
+  \begin{column}{0.45\textwidth}
+    {\color{wine}\textbf{Probability effects}}
+
     \begin{itemize}
-      \item The minimum-wage coefficient is the slope of the fitted
-            probability.
-      \item The model gives the same slope for every observation.
+      \setlength{\itemsep}{0.30em}
+      \item \textbf{LPM.} The minimum-wage coefficient is a constant
+            probability slope.
+      \item \textbf{Logit.} The coefficient is in log-odds. Convert it
+            to an average marginal effect (AME):
     \end{itemize}
+
+    \[
+      \widehat{\mathrm{AME}}
+      =\widehat\beta_{\mathrm{MW}}
+       \frac{1}{N}\sum_{i=1}^{N}\widehat p_i(1-\widehat p_i).
+    \]
   \end{column}
-  \begin{column}{0.48\textwidth}
-    {\color{blue}\textbf{Logit}}
+
+  \begin{column}{0.51\textwidth}
+    {\color{blue}\textbf{Clustered inference for logit}}
+
     \begin{itemize}
-      \item The coefficient is on the log-odds scale.
-      \item The slope of the fitted probability varies with $\widehat p_i$.
-            We report its average:
-            \[
-              \widehat{\mathrm{AME}}_{\mathrm{MW}}
-              = \frac{1}{N}\sum_{i=1}^{N}
-                \widehat\beta_{\mathrm{MW}}\widehat p_i(1-\widehat p_i).
-            \]
+      \setlength{\itemsep}{0.30em}
+      \item \textbf{CV$_1$.} Builds the clustered standard error from
+            the scores.
+      \item \textbf{CV$_3$ and CV$_{3L}$.} Exact CV$_3$ refits logit
+            after dropping each cluster. CV$_{3L}$ approximates those refits.
+      \item \textbf{WCLR-C and WCLR-S.} Both weight cluster scores
+            under the null. WCLR-S adjusts the scores before weighting.
     \end{itemize}
   \end{column}
 \end{columns}
 
-\vspace{0.08cm}
-\keypoint{Panel A compares effects and clustered standard errors in
-percentage points per dollar of minimum wage.}
-% \source{MacKinnon, Nielsen, and Webb (2023), Section 8, and Extension Table 2}
-\slidenote{Extension Table 2, Panel A.}
-
+\vspace{0.12cm}
+\slidenote{MacKinnon, Nielsen, and Webb (2025), Sections 2--3.}
 \end{frame}
 
-%------------------------------------------------
-\begin{frame}{Extension 2: cluster-robust inference for logit}
+% ---------- Extension 2: Selected full-sample results ----------
+
+\begin{frame}{Extension 2: Full-sample results}
 \footnotesize
 
-In the course's sandwich notation, the logit bread is the inverse
-curvature $\widehat{\boldsymbol J}^{-1}$, and the meat sums outer
-products of the cluster scores
-$\widehat{\boldsymbol s}_g=\sum_{i\in g}\boldsymbol x_i(y_i-\widehat p_i)$:
-\[
-  \widehat{\boldsymbol V}_{\mathrm{CV}_1}
-  \ \propto\
-  \widehat{\boldsymbol J}^{-1}
-  \left(\sum_g\widehat{\boldsymbol s}_g\widehat{\boldsymbol s}_g^\top\right)
-  \widehat{\boldsymbol J}^{-1}.
-\]
+{\color{wine}\textbf{Probability effects and state-clustered SEs}}
+\hfill{\scriptsize Percentage points per dollar}
 
-\begin{columns}[T,onlytextwidth]
-  \begin{column}{0.47\textwidth}
-    {\color{wine}\textbf{Exact CV$_3$}}
-    \begin{itemize}
-      \item Drop cluster $g$ and refit logit.
-      \item Use the actual coefficient movement
-            $\widehat{\boldsymbol\beta}^{(-g)}-\widehat{\boldsymbol\beta}$.
-    \end{itemize}
-  \end{column}
-  \begin{column}{0.48\textwidth}
-    {\color{blue}\textbf{Linearized CV$_{3L}$}}
-    \begin{itemize}
-      \item Approximate that movement in one step:
-            $-(\widehat{\boldsymbol J}-\widehat{\boldsymbol J}_g)^{-1}
-              \widehat{\boldsymbol s}_g$.
-      \item Evaluate the scores and curvature at the full-sample fit.
-    \end{itemize}
-  \end{column}
-\end{columns}
+{\centering
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Outcome & LPM effect & LPM SE & Logit AME & AME SE \\
+\midrule
+Employment & $-0.367$ & 0.268 & $-0.307$ & 0.267 \\
+Enrollment & 0.221 & 0.074 & 0.217 & 0.069 \\
+\bottomrule
+\end{tabular}
+\par}
 
-\vspace{0.10cm}
-\keypoint{Both jackknives estimate variance from squared coefficient movements.
-Panel B tests the minimum-wage logit coefficient.}
-% \source{ECON 761, Bootstrap Part 2, pp.~7--8;
-%   \href{https://arxiv.org/html/2406.00650}{MNW (2025), Eqs.~(8), (10), (17)--(18)}}
-\source{\href{https://doi.org/10.1080/07474938.2025.2515161}{MacKinnon, Nielsen, and Webb (2025)}, Eqs.~(8), (10), (17)--(18)}
+\vspace{0.18cm}
+{\color{wine}\textbf{Logit $P$-values for school enrollment}}
 
+{\centering
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Clustering & CV$_1$ & CV$_3$ & CV$_{3L}$ & WCLR-C & WCLR-S \\
+\midrule
+State  & 0.0029 & 0.0059 & 0.0059 & 0.0247 & 0.0262 \\
+Region & 0.0095 & 0.0226 & 0.0226 & 0.0391 & 0.0367 \\
+\bottomrule
+\end{tabular}
+\par}
+
+\vspace{0.15cm}
+\keypoint{Effects and SEs are similar. All logit tests reject at 5\%
+for enrollment. All fail to reject for employment.}
+
+\slidenote{Selected values from full-sample Extension Table 2.
+Bootstrap $P$-values use 99{,}999 draws.}
 \end{frame}
 
-%------------------------------------------------
-\begin{frame}{Extension 2: wild cluster bootstrap for logit}
-\footnotesize
-
-\begin{enumerate}
-  \setlength{\itemsep}{0.35em}
-  \item \textbf{Impose the null.}
-        Fit logit with $\beta_{\mathrm{MW}}=0$ and form restricted
-        cluster scores $\widetilde{\boldsymbol s}_g$.
-  \item \textbf{Draw one weight per cluster.}
-        The course's linear bootstrap multiplies residuals by $\eta_g^*$.
-        In logit, WCLR-C multiplies the restricted scores by that weight.
-        WCLR-S applies a jackknife-based score adjustment before weighting.
-  \item \textbf{Studentize each draw.}
-        Use the weighted scores and restricted curvature to approximate a
-        coefficient movement, then divide by its draw-specific CV$_1$ SE.
-\end{enumerate}
-\[
-  \boldsymbol b^{*}
-  =\widetilde{\boldsymbol J}^{-1}\sum_g \eta_g^*\,\boldsymbol q_g,
-  \qquad
-  t^*=\frac{b_{\mathrm{MW}}^*}{\widehat{\mathrm{SE}}_{\mathrm{CV}_1}^{*}},
-\]
-where $\boldsymbol q_g$ is the restricted score for WCLR-C and its
-adjusted version for WCLR-S.
-
-\vspace{0.08cm}
-\keypoint{Compare the observed $t$ statistic with the simulated null distribution
-of $t^*$. We use 99{,}999 draws with Rademacher weights by state or Webb weights by region.}
-% \source{ECON 761, Bootstrap Part 1, pp.~18 and 39, and Part 2, pp.~12--13;
-%   \href{https://arxiv.org/html/2406.00650\#S3.SS2}{MNW (2025), Section 3.2}}
-\slidenote{Logit paper, Section 3.2.}
-
-\end{frame}
-
-%------------------------------------------------
-\begin{frame}{Extension 2: Full-sample logit results}
-\centering
-\scriptsize
-\setlength{\tabcolsep}{3pt}
-
-\sbox{0}{\input{\tabdir/extension_table_2.tex}}
-\ifdim\wd0>\linewidth
-  \resizebox{\linewidth}{!}{\usebox{0}}%
-\else
-  \usebox{0}%
-\fi
-\par
-
-\vspace{0.16cm}
-\footnotesize
-Panel A compares LPM coefficients and logit average marginal effects
-on the same estimation sample within each outcome. Both use clustered
-standard errors, with the delta method used for the logit marginal effects.
-Panel B reports tests of the logit coefficient. Bootstrap $P$ values
-use 99{,}999 replications.
-
-% \source{Extension Table 2}
-\slidenote{Extension Table 2.}
-
-\end{frame}
-
-%------------------------------------------------
-\begin{frame}{Extension 2: what changes in the conclusions?}
-\small
-\begin{itemize}
-  \setlength{\itemsep}{0.45em}
-  \item \textbf{Employment.}
-        The LPM effect is $-0.367$ and the logit AME is $-0.307$
-        percentage points per dollar. State-clustered SEs are $0.268$
-        and $0.267$, respectively. All logit tests give $P>0.05$.
-
-  \item \textbf{School enrollment.}
-        The LPM effect is $0.221$ and the logit AME is $0.217$
-        percentage points per dollar. State-clustered SEs are $0.074$
-        and $0.069$, respectively.
-
-  \item \textbf{Inference for school enrollment.}
-        State-clustered CV$_3$ and CV$_{3L}$ both give $P=0.0059$
-        to four decimal places. WCLR-C and WCLR-S give $P=0.0247$
-        and $0.0262$ by state, and $P=0.0391$ and $0.0367$ by region.
-\end{itemize}
-
-\vspace{0.10cm}
-\keypoint{The LPM and logit give similar probability effects and standard
-errors. Both logit bootstrap tests reject at 5\% for enrollment under
-state and region clustering.}
-% \source{Full-sample Extension Table 2}
-\slidenote{Full-sample Extension Table 2.}
-
-\end{frame}
 
 % % ---------- Extension 2: Link to Section 4.4 ----------
 
@@ -880,30 +759,62 @@ state and region clustering.}
 % \end{frame}
 
 
+% ---------- Recommendations for practitioners ----------
 
 
-%------------------------------------------------
 \begin{frame}{Recommendations for practitioners}
 \small
 
 \begin{enumerate}
   \setlength{\itemsep}{0.45em}
-  \item \textbf{Choose clustering from the research design and plausible dependence.}
-  Consider policy assignment, serial correlation, and common year shocks; use clustering-level tests as supporting evidence.
-  \item \textbf{Report information about the clusters.}
-  Include $N$, $G$, cluster-size variation, leverage/influence, and the effective number of clusters.
-  \item \textbf{Compare CV$_1$, CV$_3$, and WCR inference.}
-  Report standard errors, confidence intervals, reference degrees of freedom, and bootstrap settings. Investigate material disagreements.
-  \item \textbf{Check sensitivity when information is concentrated.}
-  Examine estimates after deleting individual clusters. Few effective or treated clusters can make even corrected inference unreliable.
+
+  \item \textbf{Choose clustering based on how shocks may be shared.}
+        Consider how policy is assigned, whether shocks persist within
+        states, and whether states share shocks in the same year.
+        Use clustering-level tests as supporting evidence.
+
+  \item \textbf{Check how much individual clusters matter.}
+        Report the actual and effective numbers of clusters.
+        Check how much the coefficient moves when each cluster is dropped.
+
+  \item \textbf{Compare inference methods.}
+        Compare analytical and wild cluster bootstrap $P$-values.
+        When two-way dependence is plausible, check whether the
+        two-way jackknife changes the conclusion.
+
+  \item \textbf{For binary outcomes, compare effects in the same units.}
+        Fit the LPM and logit on the same sample and compare the LPM
+        coefficient with the logit average marginal effect.
 \end{enumerate}
 
-\vspace{0.22cm}
-\keypoint{For hours, report sensitivity to clustering and inference method.}
-% \source{\href{https://doi.org/10.1016/j.jeconom.2022.04.001}{MacKinnon, Nielsen, and Webb (2023), Sections 3, 5, 7, and 9}; replicated Tables 1--3}
-\slidenote{Replicated Tables 1--3.}
-
+\slidenote{MacKinnon, Nielsen, and Webb (2023), Section 9.
+Replicated Tables 1--3 and Extension Tables 1--2.}
 \end{frame}
+
+
+% %------------------------------------------------
+% \begin{frame}{Recommendations for practitioners}
+% \small
+
+% \begin{enumerate}
+%   \setlength{\itemsep}{0.45em}
+%   \item \textbf{Choose clustering from the research design and plausible dependence.}
+%   Consider policy assignment, serial correlation, and common year shocks; use clustering-level tests as supporting evidence.
+%   \item \textbf{Report information about the clusters.}
+%   Include $N$, $G$, cluster-size variation, leverage/influence, and the effective number of clusters.
+%   \item \textbf{Compare CV$_1$, CV$_3$, and WCR inference.}
+%   Report standard errors, confidence intervals, reference degrees of freedom, and bootstrap settings. Investigate material disagreements.
+%   \item \textbf{Check sensitivity when information is concentrated.}
+%   Examine estimates after deleting individual clusters. Few effective or treated clusters can make even corrected inference unreliable.
+% \end{enumerate}
+
+% \vspace{0.22cm}
+% \keypoint{For hours, report sensitivity to clustering and inference method.}
+% % \source{\href{https://doi.org/10.1016/j.jeconom.2022.04.001}{MacKinnon, Nielsen, and Webb (2023), Sections 3, 5, 7, and 9}; replicated Tables 1--3}
+% \slidenote{Replicated Tables 1--3.}
+
+% \end{frame}
+
 
 %------------------------------------------------
 %------------------------------------------------
@@ -923,8 +834,6 @@ state and region clustering.}
     \href{https://doi.org/10.1080/07474938.2025.2515161}
     {\textit{Cluster-Robust Jackknife and Bootstrap Inference for Logistic Regression Models}}.
     \textit{Econometric Reviews}.
-  \item ECON 761 course notes.
-    \textit{Bootstrap Part 1 and Part 2}. McGill University.
 \end{enumerate}
 \end{frame}
 
@@ -2166,26 +2075,242 @@ is the same OLS estimate throughout. Inference requires three further choices.
 
 \end{frame}
 
-%------------------------------------------------
-% Previous detailed version retained in backup.
-
 
 %------------------------------------------------
-% Previous Table 1 discussion slides, preserved in backup.
+\begin{frame}{Extension 2: LPM versus logit}
+\small
 
+For employment and student status, we fit both models on the same
+sample with the original controls and fixed effects.
+
+\vspace{0.05cm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    {\color{wine}\textbf{Linear probability model}}
+    \begin{itemize}
+      \item The minimum-wage coefficient is the slope of the fitted
+            probability.
+      \item The model gives the same slope for every observation.
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    {\color{blue}\textbf{Logit}}
+    \begin{itemize}
+      \item The coefficient is on the log-odds scale.
+      \item The slope of the fitted probability varies with $\widehat p_i$.
+            We report its average:
+            \[
+              \widehat{\mathrm{AME}}_{\mathrm{MW}}
+              = \frac{1}{N}\sum_{i=1}^{N}
+                \widehat\beta_{\mathrm{MW}}\widehat p_i(1-\widehat p_i).
+            \]
+    \end{itemize}
+  \end{column}
+\end{columns}
+
+\vspace{0.08cm}
+\keypoint{Panel A compares effects and clustered standard errors in
+percentage points per dollar of minimum wage.}
+% \source{MacKinnon, Nielsen, and Webb (2023), Section 8, and Extension Table 2}
+\slidenote{Extension Table 2, Panel A.}
+
+\end{frame}
 
 %------------------------------------------------
+\begin{frame}{Extension 2: cluster-robust inference for logit}
+\footnotesize
 
+In the course's sandwich notation, the logit bread is the inverse
+curvature $\widehat{\boldsymbol J}^{-1}$, and the meat sums outer
+products of the cluster scores
+$\widehat{\boldsymbol s}_g=\sum_{i\in g}\boldsymbol x_i(y_i-\widehat p_i)$:
+\[
+  \widehat{\boldsymbol V}_{\mathrm{CV}_1}
+  \ \propto\
+  \widehat{\boldsymbol J}^{-1}
+  \left(\sum_g\widehat{\boldsymbol s}_g\widehat{\boldsymbol s}_g^\top\right)
+  \widehat{\boldsymbol J}^{-1}.
+\]
+
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    {\color{wine}\textbf{Exact CV$_3$}}
+    \begin{itemize}
+      \item Drop cluster $g$ and refit logit.
+      \item Use the actual coefficient movement
+            $\widehat{\boldsymbol\beta}^{(-g)}-\widehat{\boldsymbol\beta}$.
+    \end{itemize}
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    {\color{blue}\textbf{Linearized CV$_{3L}$}}
+    \begin{itemize}
+      \item Approximate that movement in one step:
+            $-(\widehat{\boldsymbol J}-\widehat{\boldsymbol J}_g)^{-1}
+              \widehat{\boldsymbol s}_g$.
+      \item Evaluate the scores and curvature at the full-sample fit.
+    \end{itemize}
+  \end{column}
+\end{columns}
+
+\vspace{0.10cm}
+\keypoint{Both jackknives estimate variance from squared coefficient movements.
+Panel B tests the minimum-wage logit coefficient.}
+% \source{ECON 761, Bootstrap Part 2, pp.~7--8;
+%   \href{https://arxiv.org/html/2406.00650}{MNW (2025), Eqs.~(8), (10), (17)--(18)}}
+\source{\href{https://doi.org/10.1080/07474938.2025.2515161}{MacKinnon, Nielsen, and Webb (2025)}, Eqs.~(8), (10), (17)--(18)}
+
+\end{frame}
 
 %------------------------------------------------
-% Previous detailed Table 3 slide retained for questions.
+\begin{frame}{Extension 2: wild cluster bootstrap for logit}
+\footnotesize
 
+\begin{enumerate}
+  \setlength{\itemsep}{0.35em}
+  \item \textbf{Impose the null.}
+        Fit logit with $\beta_{\mathrm{MW}}=0$ and form restricted
+        cluster scores $\widetilde{\boldsymbol s}_g$.
+  \item \textbf{Draw one weight per cluster.}
+        The course's linear bootstrap multiplies residuals by $\eta_g^*$.
+        In logit, WCLR-C multiplies the restricted scores by that weight.
+        WCLR-S applies a jackknife-based score adjustment before weighting.
+  \item \textbf{Studentize each draw.}
+        Use the weighted scores and restricted curvature to approximate a
+        coefficient movement, then divide by its draw-specific CV$_1$ SE.
+\end{enumerate}
+\[
+  \boldsymbol b^{*}
+  =\widetilde{\boldsymbol J}^{-1}\sum_g \eta_g^*\,\boldsymbol q_g,
+  \qquad
+  t^*=\frac{b_{\mathrm{MW}}^*}{\widehat{\mathrm{SE}}_{\mathrm{CV}_1}^{*}},
+\]
+where $\boldsymbol q_g$ is the restricted score for WCLR-C and its
+adjusted version for WCLR-S.
 
-% Original four-slide Extension 1 retained for questions.
+\vspace{0.08cm}
+\keypoint{Compare the observed $t$ statistic with the simulated null distribution
+of $t^*$. We use 99{,}999 draws with Rademacher weights by state or Webb weights by region.}
+% \source{ECON 761, Bootstrap Part 1, pp.~18 and 39, and Part 2, pp.~12--13;
+%   \href{https://arxiv.org/html/2406.00650\#S3.SS2}{MNW (2025), Section 3.2}}
+\slidenote{Logit paper, Section 3.2.}
+
+\end{frame}
+
 %------------------------------------------------
+\begin{frame}{Extension 2: Full-sample logit results}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
 
+\sbox{0}{\input{\tabdir/extension_table_2.tex}}
+\ifdim\wd0>\linewidth
+  \resizebox{\linewidth}{!}{\usebox{0}}%
+\else
+  \usebox{0}%
+\fi
+\par
+
+\vspace{0.16cm}
+\footnotesize
+Panel A compares LPM coefficients and logit average marginal effects
+on the same estimation sample within each outcome. Both use clustered
+standard errors, with the delta method used for the logit marginal effects.
+Panel B reports tests of the logit coefficient. Bootstrap $P$ values
+use 99{,}999 replications.
+
+% \source{Extension Table 2}
+\slidenote{Extension Table 2.}
+
+\end{frame}
 
 %------------------------------------------------
+\begin{frame}{Extension 2: what changes in the conclusions?}
+\small
+\begin{itemize}
+  \setlength{\itemsep}{0.45em}
+  \item \textbf{Employment.}
+        The LPM effect is $-0.367$ and the logit AME is $-0.307$
+        percentage points per dollar. State-clustered SEs are $0.268$
+        and $0.267$, respectively. All logit tests give $P>0.05$.
+
+  \item \textbf{School enrollment.}
+        The LPM effect is $0.221$ and the logit AME is $0.217$
+        percentage points per dollar. State-clustered SEs are $0.074$
+        and $0.069$, respectively.
+
+  \item \textbf{Inference for school enrollment.}
+        State-clustered CV$_3$ and CV$_{3L}$ both give $P=0.0059$
+        to four decimal places. WCLR-C and WCLR-S give $P=0.0247$
+        and $0.0262$ by state, and $P=0.0391$ and $0.0367$ by region.
+\end{itemize}
+
+\vspace{0.10cm}
+\keypoint{The LPM and logit give similar probability effects and standard
+errors. Both logit bootstrap tests reject at 5\% for enrollment under
+state and region clustering.}
+% \source{Full-sample Extension Table 2}
+\slidenote{Full-sample Extension Table 2.}
+
+\end{frame}
+
+
+
+% ---------- Extension 2: Linear probability model and logit ----------
+
+\begin{frame}{Extension 2: LPM and logit}
+\small
+
+For employment and school enrollment, we fit both models on the
+same observations within each outcome, with the original controls
+and fixed effects.
+
+\vspace{0.18cm}
+\begin{columns}[T,onlytextwidth]
+  \begin{column}{0.47\textwidth}
+    {\color{wine}\textbf{Linear probability model (LPM)}}\\[0.08cm]
+    The minimum-wage coefficient gives a constant slope for the
+    fitted probability.
+  \end{column}
+  \begin{column}{0.48\textwidth}
+    {\color{blue}\textbf{Logit}}\\[0.08cm]
+    The coefficient gives the change in log-odds per dollar.
+    The probability slope varies with the fitted probability.
+  \end{column}
+\end{columns}
+
+\[
+  \widehat{\mathrm{AME}}_{\mathrm{MW}}
+    =\widehat\beta_{\mathrm{MW}}
+      \frac{1}{N}\sum_{i=1}^{N}\widehat p_i(1-\widehat p_i)
+\]
+
+\keypoint{Compare the LPM coefficient with the logit average marginal
+effect (AME). We report both in percentage points per dollar.}
+\end{frame}
+
+% ---------- Extension 2: Inference ----------
+
+\begin{frame}{Extension 2: Inference for the logit coefficient}
+\small
+
+\begin{itemize}
+  \setlength{\itemsep}{0.5em}
+  \item \textbf{CV$_1$.} The conventional clustered sandwich uses
+        cluster scores. Each score sums
+        $\boldsymbol{x}_i(y_i-\widehat p_i)$ within the cluster.
+  \item \textbf{CV$_3$ and CV$_{3L}$.}
+        CV$_3$ drops one cluster at a time and refits logit.
+        CV$_{3L}$ approximates the same coefficient movement
+        using the score and curvature from the full fit.
+  \item \textbf{Wild cluster bootstrap.} Both versions apply random
+        cluster weights under the null. WCLR-C weights the restricted
+        scores directly. WCLR-S adjusts those scores before weighting.
+\end{itemize}
+
+\slidenote{MacKinnon, Nielsen, and Webb (2025), Sections 2--3.}
+\end{frame}
+
+
 
 
 %------------------------------------------------
