@@ -258,21 +258,16 @@ diagnostics alongside the tests of the minimum-wage coefficient.
 Describe the original study, the results selected for replication, and the
 criteria used to judge whether the replication is successful.
 
-% ---------- Data and computational workflow ----------
-
-\subsection{Data and computational workflow}
-\label{sec:data}
-
-Describe the data, sample construction, variable definitions, software
-environment, and the sequence of scripts required to reproduce the analysis.
-Note any departures from the original materials.
-
 % ---------- Empirical specification ----------
 
 \subsection{Empirical specification}
 \label{sec:empirical-specification}
 
-Audrey - less than one page ideally 
+To illustrate how different choices can impact the statistical significance of the estimates, we use the same 
+empirical application as \citet{mackinnon_nielsen_webb_2023}, and look at the impact of the minimum wage
+on teenagers. The outcomes of interest are the usual hours worked per week, and two binary variables to denote
+employment status and student status. 
+
 
 The minimum-wage application estimates
 \begin{equation}
@@ -280,13 +275,12 @@ The minimum-wage application estimates
       + Z_{ist}'\gamma+\delta_t+\eta_s+u_{ist},
     \label{eq:minimum-wage}
 \end{equation}
-where $i$ indexes teenagers, $s$ states, and $t$ years. The outcomes are
-weekly hours among employed teenagers, employment status, and student
-status. The control vector includes race and sex indicators and education
-and age fixed effects; $\delta_t$ and $\eta_s$ denote year and state fixed
+
+where $i$ indexes teenagers, $s$ states, and $t$ years. The control vector includes different individual
+characteristics such as race, gender, age, and education. $\delta_t$ and $\eta_s$ denote year and state fixed
 effects. Within each outcome, the replication holds the estimation sample
 and regressors fixed while changing the covariance estimator, clustering
-structure, or bootstrap procedure.
+level, or reference distribution.
 
 % ---------- Replication results ----------
 
