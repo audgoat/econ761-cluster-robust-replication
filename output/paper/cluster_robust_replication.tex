@@ -74,7 +74,9 @@ results, and report the findings from our extensions.
 \section{Introduction}
 \label{sec:introduction}
 
-State the paper's research question, explain why the replication is useful,
+1.5-2pages 
+
+State the paper research question, explain why the replication is useful,
 and summarize the main replication and extension findings. The target article
 is \citet{mackinnon_nielsen_webb_2023}.
 
@@ -85,6 +87,7 @@ is \citet{mackinnon_nielsen_webb_2023}.
 \section{Theoretical Framework}
 \label{sec:theory}
 
+3-4pages
 This section sets out the regression framework and inference procedures used
 in the replication. The distinction between estimating a coefficient and
 estimating its uncertainty is central to the comparisons below.
@@ -92,6 +95,7 @@ estimating its uncertainty is central to the comparisons below.
 \subsection{Linear regression with clustered disturbances}
 \label{sec:clustered-model}
 
+Here this could be about why it's important to cluster and what exactly is wrong (similar to how MacKinnon et al. started their paper)
 Consider the linear model
 \begin{equation}
     y_i = x_i'\boldsymbol{\theta} + u_i,
@@ -113,9 +117,20 @@ cluster $g$ is $\widehat{s}_g=X_g'\widehat{u}_g$.
 Following \citet{mackinnon_nielsen_webb_2023}, inference allows for this
 dependence without specifying every within-cluster covariance.
 
-\subsection{\texorpdfstring{HC$_1$ and CV$_1$ variance estimation}{HC1 and CV1 variance estimation}}
-\label{sec:hc1-cv1}
+\subsection{Variance Estimators}
+\label{sec:variance_estimators}
 
+I will try to fit everything in 2-2.5 pages (including two-way clustering)
+Audrey - I will introduce:
+\begin{itemize}
+  \item hc1 and limitations (heteroskedasticity without clustering)
+  \item cv1 and limitation (score aggregation, within-cluster covariance, heterogeneous leverage, finite-sample)
+  \item CV3 (leverage-adjusted scores - can be represented as jackknife)
+\end{itemize}
+
+Before introducing the variance estimators, I will introduce the OLS estimation error + why uncertainty depends on scores
+And also sandwich estimator
+I might do another subsection to introduce two-way clustering here (TBD)
 The heteroskedasticity-robust HC$_1$ covariance estimator is
 \begin{equation}
     \widehat{V}_{\mathrm{HC}_1}
@@ -136,9 +151,6 @@ The score products retain within-cluster covariance terms, and the leading
 scalar adjusts for degrees of freedom. HC$_1$ is the special case with one
 observation per cluster, $G=N$. Changing the covariance estimator leaves
 the OLS coefficient estimates unchanged.
-
-\subsection{\texorpdfstring{CV$_3$ and the cluster jackknife}{CV3 and the cluster jackknife}}
-\label{sec:cv3}
 
 Let $\widehat{\boldsymbol{\theta}}_{(-g)}$ denote the OLS estimator after
 deleting cluster $g$, whenever the coefficients of interest remain
@@ -183,6 +195,8 @@ extension is presented in \cref{sec:extension-cv3max}.
 \subsection{Hypothesis testing and bootstrap inference}
 \label{sec:testing}
 
+(Might be good to talk about reference distribution here? Or could be another subsection?)
+
 For $H_0:\beta=0$, covariance estimator $m$ gives
 \begin{equation}
     t_m = \frac{\widehat{\beta}}
@@ -216,6 +230,8 @@ and bootstrap clustering dimensions used for each specification.
 \subsection{Clustering diagnostics and finite-sample reliability}
 \label{sec:cluster-diagnostics}
 
+TBD - I can take it on me (Audrey) to talk about this - it kind of relates to Table 3 and what are the consequences of high leverage
+
 Score-variance tests compare a finer clustering structure under the null
 with a coarser alternative. Their standardized statistic
 $\widehat{\tau}$ has an asymptotic standard normal reference distribution;
@@ -237,8 +253,7 @@ diagnostics alongside the tests of the minimum-wage coefficient.
 \section{Replication}
 \label{sec:replication}
 
-\subsection{Original study and replication scope}
-\label{sec:scope}
+4-5pages
 
 Describe the original study, the results selected for replication, and the
 criteria used to judge whether the replication is successful.
@@ -256,6 +271,8 @@ Note any departures from the original materials.
 
 \subsection{Empirical specification}
 \label{sec:empirical-specification}
+
+Audrey - less than one page ideally 
 
 The minimum-wage application estimates
 \begin{equation}
@@ -282,6 +299,8 @@ conclusions.
 
 \subsubsection{Minimum-wage estimates}
 
+Audrey - I'll briefly discuss how we got that Table (1.5-2 pages)
+and Clustering level, variance estimator, reference distribution 
 \Cref{tab:table1} reports the replicated minimum-wage coefficients and inference
 results for hours worked, employment, and school enrollment.
 
@@ -316,6 +335,8 @@ results for hours worked, employment, and school enrollment.
 \end{table}
 
 \subsubsection{Score-variance tests for the level of clustering}
+
+Maria 
 
 \Cref{tab:table2} reports score-variance tests comparing successively coarser
 levels of clustering. The null hypothesis uses the finer clustering level,
@@ -353,6 +374,11 @@ evidence in favor of clustering at the coarser level.
 \end{table}
 
 \subsubsection{Cluster heterogeneity and effective cluster counts}
+
+Audrey (1-1.5 pages)
+introduce equation of leverage and g(0)
+
+why few effective clusters may raise concerns about inference 
 
 \Cref{tab:table3} reports variation across clusters. 
 
@@ -393,6 +419,8 @@ evidence in favor of clustering at the coarser level.
 \section{Extensions}
 \label{sec:extensions}
 
+4-5 pages 
+
 We conduct two extensions of the minimum-wage application. First, we examine
 whether the conclusions change when conventional two-way cluster-robust
 inference is replaced with two-way cluster-jackknife inference. Second, we
@@ -409,6 +437,15 @@ final estimates.
 
 \subsection{Two-way cluster-jackknife inference}
 \label{sec:extension-cv3max}
+
+Audrey (i'll aim for 2.5-3 pages max)
+talk about:
+\begin{enumerate}
+  \item motivation (from table 3)
+  \item methodology 
+  \item empirical results and interpretation 
+\end{enumerate}
+
 
 The first extension examines whether the conclusions of the minimum-wage
 application are sensitive to the choice of cluster-robust variance estimator.
@@ -507,6 +544,8 @@ sensitive to both the clustering level and the inference procedure.
 
 \subsection{Logit robustness check for binary outcomes}
 \label{sec:extension-logit}
+
+Maria 
 
 The second extension examines whether the conclusions for employment and
 student status are sensitive to replacing the linear probability model (LPM)
@@ -632,6 +671,8 @@ linear probability model.
 \section{Discussion}
 \label{sec:discussion}
 
+I'll discuss the implications of Tables 1+3 here 
+1-2pages
 Explain what the replication confirms, where it differs from the original
 study, and what the extensions contribute. Separate computational
 discrepancies from economically meaningful differences.
@@ -642,10 +683,12 @@ discrepancies from economically meaningful differences.
 
 \section{Conclusion}
 \label{sec:conclusion}
-
+0.5-1page
 Summarize the main findings, limitations, and lessons for empirical practice.
 
 \section*{Data and Code Availability}
+
+We could send here the git repo? 
 
 All replication code and tracked outputs are organized in the accompanying
 repository. Raw data are excluded from version control where required by the
