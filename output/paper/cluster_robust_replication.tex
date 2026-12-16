@@ -255,8 +255,6 @@ diagnostics alongside the tests of the minimum-wage coefficient.
 
 4-5pages
 
-Describe the original study, the results selected for replication, and the
-criteria used to judge whether the replication is successful.
 
 % ---------- Empirical specification ----------
 
@@ -264,45 +262,66 @@ criteria used to judge whether the replication is successful.
 \label{sec:empirical-specification}
 
 To illustrate how different choices can impact the statistical significance of the estimates, we use the same 
-empirical application as \citet{mackinnon_nielsen_webb_2023}, and look at the impact of the minimum wage
-on teenagers. The outcomes of interest are the usual hours worked per week, and two binary variables to denote
-employment status and student status. 
+empirical application as \citet{mackinnon_nielsen_webb_2023}, and examine the relationship 
+between minimum wages and teennagers' outcomes. The outcomes of interest are the usual hours worked per week
+among employed teenagers, and two binary variables denoting employment status and student status. 
+
+Individual-level data are from the American Community Survey, covering 2005-2019, and the minimum-wage data
+are aggregated at the state-year level. The estimation sample consists of teenagers aged 16--19. We use 
+the original datasets provided in the replication package without imposing additional sample restrictions. 
 
 
-The minimum-wage application estimates
+The minimum-wage application estimates the following specification:
 \begin{equation}
     y_{ist}=\alpha+\beta\,\mathrm{MW}_{st}
       + Z_{ist}'\gamma+\delta_t+\eta_s+u_{ist},
     \label{eq:minimum-wage}
 \end{equation}
 
-where $i$ indexes teenagers, $s$ states, and $t$ years. The control vector includes different individual
+where $i$ indexes teenagers, $s$ states, and $t$ years. The control vector $Z_{ist}$ includes individual
 characteristics such as race, gender, age, and education. $\delta_t$ and $\eta_s$ denote year and state fixed
-effects. Within each outcome, the replication holds the estimation sample
-and regressors fixed while changing the covariance estimator, clustering
-level, or reference distribution.
+effects, respectively. The coefficient of interest is $\beta$, which is identified from changes in minimum 
+wages within states over time, relative to changes in other states, conditional on the included controls. 
+As in the original paper, we do not interpret the estimates causally, since states may be more likely to 
+increase their minimum wage during favorable economic conditions, which may also affect teenagers' employment
+and schooling decisions. Our objective is rather to illustrate how different methodological 
+choices affect statistical inference.  
+
+Within each outcome, the replication holds the estimation sample and regressors fixed while 
+changing the variance estimator, clustering level, or reference distribution.
+
+
 
 % ---------- Replication results ----------
 
 \subsection{Replication results}
 \label{sec:replication-results}
 
-Compare the reproduced results with the published results. Discuss numerical
-differences, their likely causes, and whether they alter the substantive
-conclusions.
+This section reproduces the main empirical results. For all replicated results, we use the 
+original datasets provided in the replication package. 
 
 \subsubsection{Minimum-wage estimates}
 
-Audrey - I'll briefly discuss how we got that Table (1.5-2 pages)
-and Clustering level, variance estimator, reference distribution 
 \Cref{tab:table1} reports the replicated minimum-wage coefficients and inference
-results for hours worked, employment, and school enrollment.
+results for hours worked, employment, and school enrollment. There are no major discrepancies between 
+our replication and the results of \citet{mackinnon_nielsen_webb_2023}. The only discrepancies concern 
+some of the wild cluster restricted (WCR) bootstrap p-values, which are subject to simulation variability 
+when the boostrap draws are not fully enumerated. 
+
+For each outcome, we first estimate the original OLS specification with heteroskedasticity-robust standard errors
+and use the standard normal distribution to obtain the p-value. We then compute CV$_1$ and CV$_3$ 
+t-statistics and p-values using Student's $t$ distribution under different one-way clustering levels. 
+We also compute the wild cluster restricted bootstrap p-values. Lastly, we compute CV$_1$ 
+t-statistics, analytical p-values, and WCR bootstrap p-values under two-way clustering. 
+
+We follow \citet{mackinnon_nielsen_webb_2023}'s choice of bootstrap weights, using Webb weights when 
+bootstrapping by region and Rademacher weights otherwise. 
+
 
 \begin{table}[H]
   \centering
   \caption{Replication of the minimum-wage estimates}
   \label{tab:table1}
-  \label{tab:example} % Retain the illustrative appendix cross-reference.
   \small
   \begin{singlespace}
   \setlength{\tabcolsep}{5pt}
@@ -322,14 +341,66 @@ results for hours worked, employment, and school enrollment.
       replications except when bootstrapping by year, where the 32,768
       Rademacher weight combinations are enumerated. Webb weights are used
       when bootstrapping by region and Rademacher weights otherwise.
-      Values are displayed to four decimal places.
       \end{tablenotes}
   \end{threeparttable}
    \end{singlespace}
 \end{table}
 
-\subsubsection{Score-variance tests for the level of clustering}
+In \Cref{tab:table1}, we can see that the coefficients for hours and employment are negative, suggesting that 
+higher minimum wage are associated with fewer hours worked by teenagers and a lower likelihood 
+of being employed. The coefficient for student status is positive, suggesting an increase in the likelihood
+of being enrolled in school. Depending on the clustering level, the variance estimator, or the reference
+distribution, conclusions regarding the statistical significance of a coefficient may change. 
 
+\textbf{Clustering level.}
+We are considering six different clustering level: none, state-year, state, region, state \& year, and 
+region \& year. 
+Since every individual within the same state and year faces the same minimum wage, and may be exposed to 
+common economic shocks, it is natural to
+considering clustering at the state-year level. Moreover, since minimum wages are persistent across years
+and state-specific shocks may also persist over time, clustering 
+at the state level is sensible to allow for scores to be correlated across years within a state. Clustering 
+at the region allows for shocks to be correlated states within the same region. Lastly, two-way clustering by
+state and year allows for dependence both across years within states and across states within years. 
+Similarly, two-way clustering by region and year allows for dependence along both the regional and 
+temporal dimensions. 
+
+All estimates are statistically significant when no clustering is used. In this application, moving to 
+coarser one-way clustering levels generally reduces statistical significance. Reporting p-values across 
+different clustering levels is not sufficient to conclude which level is preferable. 
+\Cref{sec:score} aims to provide guidance on this question.  
+
+For instance, using CV$_1$, the p-value associated with employment increases from 0.0082 to 0.1775 when moving
+from state-year to state clustering. This highlights the importance of accounting for potential dependence across
+years within states. In contrast, the coefficient for student status remains statistically significant at the
+5 \% level across all clustering levels considered.
+
+\textbf{Variance estimator.}
+\Cref{sec:variance_estimators} introduces the different variance estimators used in \Cref{tab:table1}, along with 
+their respective limitations. Holding the clustering level fixed, we can see that the analytical p-value
+differs depending on the choice of variance estimator. In this specific context, the choice between 
+CV$_1$ and CV$_3$ does not modify the statistical conclusions at the 5 \% significance level, although 
+it could in other applications. 
+\Cref{tab:table3} provides further insights into the potential limitations of conventional variance estimators 
+in this application.   
+
+For hours worked under state clustering, moving from CV$_1$ to CV$_3$ increases the analytical p-value from 
+0.0170 to 0.0261. Since both estimators rely on the same reference distribution, this difference is entirely
+attributable to the change in the estimated variance. 
+
+\textbf{Reference distribution.}
+As for the reference distribution, \Cref{tab:table1} shows that the p-values obtained through the wild cluster 
+restricted bootstrap are generally higher than those obtained using the Student's $t$ distribution. The choice
+of reference distribution is particularly consequential for hours worked under state and yeat clustering.
+While the analytical p-value of 0.0245 leads to rejection of the null hypothesis at the 5 \% level, the 
+WCR bootstrap p-value of 0.1281 does not. Both procedures rely on the same observed t-statistics.
+
+\Cref{sec:testing} provides details on the differences between the two approaches. 
+Practitionners should report both analytical and bootstrap p-values
+to assess the robustness of inference to the choice of reference distribution. 
+
+\subsubsection{Score-variance tests for the level of clustering}
+\label{sec:score}
 Maria 
 
 \Cref{tab:table2} reports score-variance tests comparing successively coarser
