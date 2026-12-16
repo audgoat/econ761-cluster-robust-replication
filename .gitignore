@@ -18,3 +18,16 @@ config_local.do
 
 # Original Paper
 MacKinnon_Nielsen_Webb_2023_Cluster_Robust_Inference.pdf
+
+# LaTeX compilation files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.synctex.gz
+*.out
+*.toc
+*.nav
+*.snm
+*.bbl
+*.blg
