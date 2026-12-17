@@ -440,14 +440,13 @@ evidence in favor of clustering at the coarser level.
 
 \subsubsection{Cluster heterogeneity and effective cluster counts}
 
-Audrey (1-1.5 pages)
 
 \Cref{tab:table3} reports summary statistics on cluster heterogeneity.
-A table as such should always be reported to assess whether results overly 
-rely on a few effective clusters. 
+A table of this kind should routinely be reported to assess whether results may overly 
+rely on a few clusters. 
 
-To compute the effective number of clusters, we first measure the variation within
-each cluster $g$ and we divide by the total variation:
+To compute the effective number of clusters, we first measure the contribution of
+each cluster $g$ to the total identifying variation:
 \begin{equation}
     L_{g\beta} =
     \frac{\tilde{x}_{g\beta}'\tilde{x}_{g\beta}}
@@ -455,10 +454,16 @@ each cluster $g$ and we divide by the total variation:
     \label{eq:partial_leverage}
 \end{equation}
 
+
+where $\tilde{x}_{\beta}$ is the vector of residuals obtained by
+regressing the minimum-wage variable on all other regressors, and
+$\tilde{x}_{g\beta}$ is the corresponding subvector for cluster $g$.
+
+
 Partial leverage therefore measures the proportion of identifying variation 
 attributable to cluster $g$. 
 
-The effective number of clusters $G_{\beta}^{*}(0)$ is the number of equally 
+The effective number of clusters $G_{\beta}^{*}(0)$ represents the number of equally 
 informative clusters and is calculated as:
 \begin{equation}
     G_{\beta}^{*}(0) =
@@ -466,14 +471,22 @@ informative clusters and is calculated as:
     \label{eq:effective_clusters}
 \end{equation}
 
-When all clusters have the same partial leverage, the effective number of clusters
-is equal to the actual number of clusters.
+where the argument $0$ refers to zero intra-cluster correlation
+in the benchmark model used to compute this diagnostic.
 
-Since we rely on the law of large numbers to estimate the variance (the meat of 
-the sandwich covariance), the observed score products may be poorly approximated
-with only a handful of effective clusters. Few effective clusters also raise concerns
-for the reference distribution. In other words, the distribution of the estimator 
-may be driven disproportionately by the shocks experienced in the dominating clusters. 
+
+When all clusters have the same partial leverage, the effective number of clusters
+is equal to the actual number of clusters. As partial leverage becomes more concentrated in a few clusters,
+the effective number of clusters decreases. 
+
+Since we rely on the law of large numbers to estimate the meat of the sandwich
+covariance estimator, the sum of the empirical score outer products may provide a poor 
+approximation of its population counterpart when there are few effective clusters. A small
+effective number of clusters also raises concerns about the central limit theorem and, 
+consequently, the choice of the reference distribution. In other words, the distribution of the estimator 
+may be driven disproportionately by the shocks experienced in a few dominant clusters. 
+
+
 
 \begin{table}[H]
   \centering
@@ -496,9 +509,6 @@ may be driven disproportionately by the shocks experienced in the dominating clu
         for the minimum-wage coefficient.
         \(N_g\) denotes the number of observations in cluster \(g\).
         Q1 and Q3 are the first and third quartiles.
-        Cluster-size statistics give equal weight to each cluster.
-        Employment and Student share a panel because they use
-        the same regressors and estimation sample.
       \end{tablenotes}
 
     \end{threeparttable}
@@ -506,8 +516,11 @@ may be driven disproportionately by the shocks experienced in the dominating clu
 \end{table}
 
 
-Few effective clusters can motivate the use of CV$_3$ for variance estimation
-and bootstrap based inference. 
+\Cref{tab:table3} shows that when clustering at the state level,
+the effective number of clusters is only 16.2 for hours worked and 13.1 for
+employment and student status, compared to 51 actual clusters. 
+A small effective number of clusters motivates the use of CV$_3$ for variance estimation
+and bootstrap-based inference. 
 
 % ============================================================
 % SECTION 4: Extensions
