@@ -441,11 +441,39 @@ evidence in favor of clustering at the coarser level.
 \subsubsection{Cluster heterogeneity and effective cluster counts}
 
 Audrey (1-1.5 pages)
-introduce equation of leverage and g(0)
 
-why few effective clusters may raise concerns about inference 
+\Cref{tab:table3} reports summary statistics on cluster heterogeneity.
+A table as such should always be reported to assess whether results overly 
+rely on a few effective clusters. 
 
-\Cref{tab:table3} reports variation across clusters. 
+To compute the effective number of clusters, we first measure the variation within
+each cluster $g$ and we divide by the total variation:
+\begin{equation}
+    L_{g\beta} =
+    \frac{\tilde{x}_{g\beta}'\tilde{x}_{g\beta}}
+         {\tilde{x}_{\beta}'\tilde{x}_{\beta}},
+    \label{eq:partial_leverage}
+\end{equation}
+
+Partial leverage therefore measures the proportion of identifying variation 
+attributable to cluster $g$. 
+
+The effective number of clusters $G_{\beta}^{*}(0)$ is the number of equally 
+informative clusters and is calculated as:
+\begin{equation}
+    G_{\beta}^{*}(0) =
+    \frac{1}{\sum_{g=1}^{G} L_{g\beta}^{2}},
+    \label{eq:effective_clusters}
+\end{equation}
+
+When all clusters have the same partial leverage, the effective number of clusters
+is equal to the actual number of clusters.
+
+Since we rely on the law of large numbers to estimate the variance (the meat of 
+the sandwich covariance), the observed score products may be poorly approximated
+with only a handful of effective clusters. Few effective clusters also raise concerns
+for the reference distribution. In other words, the distribution of the estimator 
+may be driven disproportionately by the shocks experienced in the dominating clusters. 
 
 \begin{table}[H]
   \centering
@@ -476,6 +504,10 @@ why few effective clusters may raise concerns about inference
     \end{threeparttable}
   \end{singlespace}
 \end{table}
+
+
+Few effective clusters can motivate the use of CV$_3$ for variance estimation
+and bootstrap based inference. 
 
 % ============================================================
 % SECTION 4: Extensions
@@ -736,12 +768,12 @@ linear probability model.
 \section{Discussion}
 \label{sec:discussion}
 
-I'll discuss the implications of Tables 1+3 here 
 1-2pages
 Explain what the replication confirms, where it differs from the original
 study, and what the extensions contribute. Separate computational
 discrepancies from economically meaningful differences.
 
+Note: I'm not sure whether this section is useful. TBC
 % ============================================================
 % SECTION 6: Conclusion
 % ============================================================
