@@ -5,6 +5,11 @@ MacKinnon, J.~G., Nielsen, M.~{\O}., and Webb, M.~D. (2023).
 \newblock Cluster-robust inference: A guide to empirical practice.
 \newblock {\em Journal of Econometrics}, 232(2):272--299.
 
+\bibitem[MacKinnon et~al., 2024]{mackinnon_nielsen_webb_2024}
+MacKinnon, J.~G., Nielsen, M.~{\O}., and Webb, M.~D. (2024).
+\newblock Jackknife inference with two-way clustering.
+\newblock {\em arXiv preprint arXiv:2406.08880}.
+
 \bibitem[MacKinnon et~al., 2025]{mackinnon_nielsen_webb_2025}
 MacKinnon, J.~G., Nielsen, M.~{\O}., and Webb, M.~D. (2025).
 \newblock Cluster-robust jackknife and bootstrap inference for logistic regression models.

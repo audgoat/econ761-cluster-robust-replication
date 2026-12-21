@@ -1,19 +1,19 @@
 # Fdb version 4
-["bibtex cluster_robust_replication"] 1797541975.93262 "cluster_robust_replication.aux" "cluster_robust_replication.bbl" "cluster_robust_replication" 1797541976.77153 0
-  "./references.bib" 1795447767.44266 1704 128777c52426eb8931bdebc0b115317d ""
+["bibtex cluster_robust_replication"] 1797864924.10245 "cluster_robust_replication.aux" "cluster_robust_replication.bbl" "cluster_robust_replication" 1797864924.90693 0
+  "./references.bib" 1797863675.70982 2047 01a46e819abfdf1fc99c0b12b0d51ea1 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/base/apalike.bst" 1292289607 24635 604dafcc79f521a11ea73e506e1fbd98 ""
-  "cluster_robust_replication.aux" 1797541976.51295 10031 af8474ac277f993ddc45cb4f991188d7 "pdflatex"
+  "cluster_robust_replication.aux" 1797864924.66062 10498 63ef5d459a515868e8eaf0f895d6c8dc "pdflatex"
   (generated)
   "cluster_robust_replication.bbl"
   "cluster_robust_replication.blg"
   (rewritten before read)
-["pdflatex"] 1797541976.02054 "/Users/audreyruelgauthier/Documents/Code/econ761-cluster-robust-replication/output/paper/cluster_robust_replication.tex" "cluster_robust_replication.pdf" "cluster_robust_replication" 1797541976.77165 0
+["pdflatex"] 1797864924.17916 "/Users/audreyruelgauthier/Documents/Code/econ761-cluster-robust-replication/output/paper/cluster_robust_replication.tex" "cluster_robust_replication.pdf" "cluster_robust_replication" 1797864924.90705 0
   "../tables/extension_table_1.tex" 1795728709.47644 1276 e8f06094d8792ce4895c25341c8e3226 ""
   "../tables/extension_table_2.tex" 1795895763.08553 1342 f78ea486dc222fba46200d5e83533d2c ""
   "../tables/table_1.tex" 1793477029.35474 2021 1039074a54b7c3a7bfc84f1d76f75c08 ""
   "../tables/table_2.tex" 1795447769.54154 1786 0da49fba5b918566ae6053f58903cd8e ""
   "../tables/table_3.tex" 1794172196.72854 1406 aa57044f269f297f5898ed5c0fa8de90 ""
-  "/Users/audreyruelgauthier/Documents/Code/econ761-cluster-robust-replication/output/paper/cluster_robust_replication.tex" 1797541974.84184 35438 07eb6103bf2286036639af4569a00459 ""
+  "/Users/audreyruelgauthier/Documents/Code/econ761-cluster-robust-replication/output/paper/cluster_robust_replication.tex" 1797864923.16882 37415 db8cf4a5af3c128090eb26b7a99225a6 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -179,10 +179,10 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1793483329 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1774209607 3636776 dc5fa9b6b1453b9d196cd42edf876004 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "cluster_robust_replication.aux" 1797541976.51295 10031 af8474ac277f993ddc45cb4f991188d7 "pdflatex"
-  "cluster_robust_replication.bbl" 1797541976.0184 563 e80a8b0354946252f9b7f89ed274f02e "bibtex cluster_robust_replication"
-  "cluster_robust_replication.out" 1797541976.51359 4196 7f553238769ec89a3c07cc11de32e668 "pdflatex"
-  "cluster_robust_replication.tex" 1797541974.84184 35438 07eb6103bf2286036639af4569a00459 ""
+  "cluster_robust_replication.aux" 1797864924.66062 10498 63ef5d459a515868e8eaf0f895d6c8dc "pdflatex"
+  "cluster_robust_replication.bbl" 1797864924.177 791 c1b4fb5a25a6657e4c8294b6938fb88c "bibtex cluster_robust_replication"
+  "cluster_robust_replication.out" 1797864924.66154 4093 c152eb4eb3f2046e1edb4b85b6ca8bd2 "pdflatex"
+  "cluster_robust_replication.tex" 1797864923.16882 37415 db8cf4a5af3c128090eb26b7a99225a6 ""
   (generated)
   "cluster_robust_replication.aux"
   "cluster_robust_replication.log"

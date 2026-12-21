@@ -549,38 +549,82 @@ final estimates.
 \label{sec:extension-cv3max}
 
 Audrey (i'll aim for 2.5-3 pages max)
-talk about:
-\begin{enumerate}
-  \item motivation (from table 3)
-  \item methodology 
-  \item empirical results and interpretation 
-\end{enumerate}
 
+From \Cref{tab:table1}, we saw that inference is sensitive to the 
+clustering level and the choice of the variance estimator. Moreover,
+\Cref{tab:table3} showed that the number of effective clusters is 
+relatively small for many of the clustering dimensions. 
 
+As discussed in \Cref{sec:variance_estimators}, there are two plausible sources of 
+dependence in the minimum wage application: within states and within years. 
+Two-way clustering allows for both dependence. In addition, even if 
+we correctly specify the clustering level, we may still face problems
+with the variance estimator itself. The theory in \Cref{sec:variance_estimators}
+discuss that CV$_1$ relies on OLS residuals to estimate the variance
+of the scores. When there are a few number of effective clusters, and 
+so when some clusters have high leverage, it can make the residuals 
+artificially small. In other words, a high-leverage cluster can 
+greatly influence the regression line such that it moves towards that
+cluster, thus making the residuals too small. CV$_3$ addresses this
+problem by correcting the leverage when computing the scores. 
+
+In a subsequent paper, \citet{mackinnon_nielsen_webb_2024} propose 
+an approach that combines two-way clustering with jackknife inference. 
 The first extension examines whether the conclusions of the minimum-wage
-application are sensitive to the choice of cluster-robust variance estimator.
-The original analysis uses the conventional CV$_1$ estimator and the wild
-cluster restricted (WCR) bootstrap. We supplement these methods with
-CV$_3^{\max}$, a two-way cluster-jackknife estimator.
+application change with this new approach. We consider two clustering specifications:
+state \& year, and region \& year.
 
-The cluster-jackknife measures how much the coefficient estimate changes when
-clusters are removed. It can provide more reliable inference when the number
-of clusters is small or when some clusters are much more influential than
-others.
+As discussed in \Cref{sec:variance_estimators}, the conventional
+two-way cluster-robust variance estimator computes the variance of 
+the scores for each cluster level, sum them, and then substract the 
+intersection: 
 
-We consider two clustering specifications:
+\begin{equation}
+    \widehat{V}_1^{(3)} =
+    \widehat{V}_{1,G}
+    + \widehat{V}_{1,H}
+    - \widehat{V}_{1,I},
+    \label{eq:twoway_cv1}
+\end{equation}
 
-\begin{enumerate}
-    \item clustering by state and year; and
-    \item clustering by region and year.
-\end{enumerate}
+where $G$ and $H$ denote the two clustering levels, and $I$ the 
+intersection. We substract the intersection to avoid double counting. 
 
+The two-way cluster jackknife variance estimator proceeds the same
+way but by replacing each component with its CV$_3$ counterpart: 
+\begin{equation}
+    \widehat{V}_3^{(3)} =
+    \widehat{V}_{3,G}
+    + \widehat{V}_{3,H}
+    - \widehat{V}_{3,I}.
+    \label{eq:twoway_cv3}
+\end{equation}
+
+In finite samples, the intersection component might be too large such
+that substracting it implies a really small or even negative variance
+estimate. The authors recommend using the maximum procedure as a safeguard
+against small variance estimates. The intuition is to report the 
+highest variance estimate among the two-way cluster jackknife, the
+jackknife variance estimate for either of two cluster levels. It can
+be written as such: 
+
+\begin{equation}
+    \widehat{V}_3^{(\max)}
+    =
+    \max \left\{
+        \widehat{V}_3^{(3)},
+        \widehat{V}_G^{JK},
+        \widehat{V}_H^{JK}
+    \right\},
+    \label{eq:twoway_cv3max}
+\end{equation}
+
+% ---------- Extension 1: Results table ----------
+
+Note to myself: change how the table is presented. 
 For each outcome, \Cref{tab:extension1} reports the minimum-wage coefficient,
 the conventional two-way CV$_1$ standard error and \(P\)-value, the WCR
 bootstrap \(P\)-value, and the CV$_3^{\max}$ standard error and \(P\)-value.
-
-
-% ---------- Extension 1: Results table ----------
 
 \begin{table}[H]
     \centering
@@ -619,9 +663,6 @@ bootstrap \(P\)-value, and the CV$_3^{\max}$ standard error and \(P\)-value.
 \end{table}
 
 
-% ---------- Extension 1: Interpretation ----------
-
-\subsubsection{Results}
 
 The coefficient estimates in \Cref{tab:extension1} do not change across
 inference methods because CV$_1$, WCR, and CV$_3^{\max}$ are applied to the
