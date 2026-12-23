@@ -74,11 +74,106 @@ results, and report the findings from our extensions.
 \section{Introduction}
 \label{sec:introduction}
 
-1.5-2pages 
+**Maria will edit further
+% 1.5-2pages 
+% State the paper research question, explain why the replication is useful,
+% and summarize the main replication and extension findings. The target article
+% is \citet{mackinnon_nielsen_webb_2023}.
 
-State the paper research question, explain why the replication is useful,
-and summarize the main replication and extension findings. The target article
-is \citet{mackinnon_nielsen_webb_2023}.
+Observations exposed to a common shock can provide less independent
+information than the sample size suggests. The minimum-wage application
+in \citet{mackinnon_nielsen_webb_2023} illustrates this problem. The
+minimum wage varies at the state-year level, while outcomes are measured
+for individual teenagers. Teenagers in the same state may face similar
+labor-market conditions, and those conditions may persist across years.
+When such conditions affect the regression errors, the choice of
+clustering level can affect the estimated uncertainty. This paper asks
+how sensitive the evidence linking the minimum wage to weekly hours
+worked, employment, and school enrollment is to the choice of clustering
+level, inference method, and model for the binary outcomes.
+
+The replication uses American Community Survey data from 2005 to 2019
+and retains the original controls and state and year fixed effects.
+The application is useful for studying inference because several
+clustering structures are plausible for the same regression. Holding
+the regression model and estimation sample fixed makes it possible to
+trace changes in \(P\)-values to either the estimated standard errors
+or the reference distributions used for the tests. This comparison
+shows which findings persist across methods and which depend on a
+particular approach to estimating uncertainty.
+
+State and year fixed effects absorb persistent differences across
+states and shifts in average outcomes common to a year. Conditional
+on these effects and the individual controls, the minimum-wage
+coefficient draws on changes within states relative to changes
+elsewhere in the same year. The remaining regression errors can
+still be related within a state or across states in a given year.
+The outcome definitions also motivate the choice of model. Hours
+worked among employed teenagers is a continuous outcome, while
+employment and school enrollment are indicators that can be modeled
+using either a linear probability model or logit.
+
+The replicated minimum-wage coefficients match the published estimates
+at the reported precision. The estimated association is negative for
+hours worked among employed teenagers and for employment, and positive
+for school enrollment. The strength of the evidence varies across
+outcomes. For employment, the analytical CV$_1$ \(P\)-value rises from
+\(0.0082\) with state-year clustering to \(0.1775\) with state clustering.
+For hours, the corresponding \(P\)-value rises from \(0.0170\) with
+state clustering to \(0.0548\) with region clustering. The school
+enrollment coefficient remains statistically significant at the
+\(5\%\) level under state and region clustering using the reported
+analytical and wild cluster bootstrap tests.
+
+The replication also reproduces the score-variance statistics and
+asymptotic \(P\)-values used to assess the clustering level. The tests
+favor state clustering over state-year clustering for all three
+outcomes. Employment is the only outcome for which the
+state-versus-region comparison rejects state clustering at the
+\(5\%\) level. The discussion of bootstrap inference for these tests
+draws on the published \(P\)-values. The cluster diagnostics help
+explain why the choice of inference method matters. For the hours
+regression, the 51 state clusters yield an effective cluster count
+of 16.2, indicating that a subset of states accounts for much of the
+minimum-wage variation used to estimate the coefficient.
+
+The first extension applies a two-way cluster jackknife to the original
+OLS models.\footnote{See MacKinnon, Nielsen, and Webb,
+\textit{Jackknife Inference with Two-Way Clustering},
+\url{https://arxiv.org/abs/2406.08880}.}
+The analysis considers clustering by state and year and by region and
+year. For each specification, the comparison includes the conventional
+two-way variance estimator, a three-term jackknife, and a version
+that takes the maximum of the three-term variance and the two one-way
+jackknife variances. The jackknife standard errors are larger in the
+specifications examined, and the analytical tests reach the same
+rejection decisions at \(5\%\) as the conventional two-way tests.
+For hours under state-and-year clustering, the max jackknife gives
+an analytical \(P\)-value of \(0.0437\), while the original wild cluster
+restricted bootstrap gives \(0.1281\). Inference for hours therefore
+remains sensitive to the choice of procedure.
+
+The second extension examines whether the findings for employment and
+school enrollment depend on the linear probability model. Within each
+outcome, the linear probability model and logit use the same observations,
+controls, and fixed effects. The comparison expresses the linear
+probability coefficient and the logit average marginal effect in
+percentage points per dollar of minimum wage. For school enrollment,
+the two estimates are \(0.221\) and \(0.217\), respectively, with similar
+state-clustered standard errors. The extension also applies the
+jackknife and wild bootstrap methods for logit discussed by
+\citet{mackinnon_nielsen_webb_2025}. All reported logit tests reject
+a zero minimum-wage coefficient for enrollment at \(5\%\) under
+both state and region clustering. The corresponding employment
+tests fail to reject.
+
+The evidence for hours worked is sensitive to the clustering structure
+and inference procedure. For school enrollment, the positive association
+persists across the probability models and clustering choices considered.
+The employment results provide little evidence of an association under
+state or region clustering.
+
+
 
 % ============================================================
 % SECTION 2: Theoretical Framework
