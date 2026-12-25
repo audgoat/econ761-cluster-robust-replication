@@ -1,19 +1,19 @@
 # Fdb version 4
-["bibtex cluster_robust_replication"] 1797997285.97949 "cluster_robust_replication.aux" "cluster_robust_replication.bbl" "cluster_robust_replication" 1797997356.02566 0
+["bibtex cluster_robust_replication"] 1798168096.09563 "cluster_robust_replication.aux" "cluster_robust_replication.bbl" "cluster_robust_replication" 1798168099.22233 0
   "./references.bib" 1797911562.88567 2047 01a46e819abfdf1fc99c0b12b0d51ea1 ""
   "/usr/local/texlive/2025/texmf-dist/bibtex/bst/base/apalike.bst" 1292289607 24635 604dafcc79f521a11ea73e506e1fbd98 ""
-  "cluster_robust_replication.aux" 1797997355.58437 10546 8095e82abed9b212f4fb0897d3cf42f0 "pdflatex"
+  "cluster_robust_replication.aux" 1798168098.77984 10719 f981032b4e0db1343fe1cd8e781d0c88 "pdflatex"
   (generated)
   "cluster_robust_replication.bbl"
   "cluster_robust_replication.blg"
   (rewritten before read)
-["pdflatex"] 1797997354.51718 "/Users/maria/Documents/GitHub/econ761-cluster-robust-replication/output/paper/cluster_robust_replication.tex" "cluster_robust_replication.pdf" "cluster_robust_replication" 1797997356.0259 0
+["pdflatex"] 1798168097.7648 "/Users/maria/Documents/GitHub/econ761-cluster-robust-replication/output/paper/cluster_robust_replication.tex" "cluster_robust_replication.pdf" "cluster_robust_replication" 1798168099.22255 0
   "../tables/extension_table_1.tex" 1795729753.26171 1276 e8f06094d8792ce4895c25341c8e3226 ""
   "../tables/extension_table_2.tex" 1795768795.93043 1342 f78ea486dc222fba46200d5e83533d2c ""
   "../tables/table_1.tex" 1794172470.82734 2021 1039074a54b7c3a7bfc84f1d76f75c08 ""
   "../tables/table_2.tex" 1794174002.55156 1786 0da49fba5b918566ae6053f58903cd8e ""
   "../tables/table_3.tex" 1794175254.65337 1406 aa57044f269f297f5898ed5c0fa8de90 ""
-  "/Users/maria/Documents/GitHub/econ761-cluster-robust-replication/output/paper/cluster_robust_replication.tex" 1797997354.38456 42995 6caa593b47acfc5658bd3c984864b94f ""
+  "/Users/maria/Documents/GitHub/econ761-cluster-robust-replication/output/paper/cluster_robust_replication.tex" 1798168096.27032 49649 b7efca020761d22ed84edf3bc2b6bb81 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-ts1.enc" 1136849721 2900 1537cc8184ad1792082cd229ecc269f4 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
@@ -91,6 +91,7 @@
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy7.pfb" 1248133631 32716 08e384dc442464e7285e891af9f45947 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy8.pfb" 1248133631 32626 4f5c1b83753b1dd3a97d1b399a005b4b ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/cmextra/cmex9.pfb" 1248133631 30212 b6aafa449db0097a6b9b890f66741063 ""
+  "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/amsfonts/symbols/msbm10.pfb" 1248133631 34694 ad62b13721ee8eda1dcc8993c8bd7041 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1000.pfb" 1215737283 145408 43d44302ca7d82d487f511f83e309505 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1095.pfb" 1215737283 154600 ea54091d31de803b613ba9e80ca51709 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/type1/public/cm-super/sfbx1200.pfb" 1215737283 140176 d4962f948b4cc0adf4d3dde77a128c95 ""
@@ -185,10 +186,10 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1759955955 5467155 19efa205003f9ecad95fbbaa6ff24da1 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1741450574 3345740 46b66fdb0378f7bf5921b5eabf1762b8 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "cluster_robust_replication.aux" 1797997355.58437 10546 8095e82abed9b212f4fb0897d3cf42f0 "pdflatex"
-  "cluster_robust_replication.bbl" 1797997286.14511 791 c1b4fb5a25a6657e4c8294b6938fb88c "bibtex cluster_robust_replication"
-  "cluster_robust_replication.out" 1797997355.58549 4093 c152eb4eb3f2046e1edb4b85b6ca8bd2 "pdflatex"
-  "cluster_robust_replication.tex" 1797997354.38456 42995 6caa593b47acfc5658bd3c984864b94f ""
+  "cluster_robust_replication.aux" 1798168098.77984 10719 f981032b4e0db1343fe1cd8e781d0c88 "pdflatex"
+  "cluster_robust_replication.bbl" 1798168096.24697 791 c1b4fb5a25a6657e4c8294b6938fb88c "bibtex cluster_robust_replication"
+  "cluster_robust_replication.out" 1798168098.78133 4093 aabfbb8fdae7dc702eaedd42a5487f05 "pdflatex"
+  "cluster_robust_replication.tex" 1798168096.27032 49649 b7efca020761d22ed84edf3bc2b6bb81 ""
   (generated)
   "cluster_robust_replication.aux"
   "cluster_robust_replication.log"
