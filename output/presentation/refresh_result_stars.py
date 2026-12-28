@@ -71,7 +71,8 @@ def precision_entries():
     extension = worksheet(TABLES / "extension_table_1.xlsx")
     rows = []
     for line in (TABLES / "extension_table_1.tex").read_text().splitlines():
-        if re.match(r"^(State|Region) and year\s*&", line):
+        if line.startswith("% Data: "):
+            line = line.removeprefix("% Data: ")
             rows.append([cell.strip() for cell in line.removesuffix(r"\\").split("&")])
     if len(rows) != 6 or any(len(row) != 10 for row in rows):
         raise ValueError("Expected six ten-column rows in Extension Table 1.")

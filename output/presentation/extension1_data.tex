@@ -1,6 +1,6 @@
 % Presentation-only views of the existing Stata export.
-% Read on every LaTeX build: no estimation, generated-table edits, or copied
-% numerical results are needed when extension_table_1.tex is refreshed.
+% Read the Stata-generated data comments on every LaTeX build. The original
+% ten-column schema is independent of the paper table's visible layout.
 \ExplSyntaxOn
 \ior_new:N \l_extension_input_ior
 \int_new:N \g_extension_row_int
@@ -15,7 +15,7 @@
 \ior_open:Nn \l_extension_input_ior {\tabdir/extension_table_1.tex}
 \ior_str_map_inline:Nn \l_extension_input_ior
   {
-    \regex_match:nnT {\A(?:State|Region)\s+and\s+year\s*\x{26}} {#1}
+    \regex_match:nnT {\A\x{25}\s+Data:\s+(?:State|Region)\s+and\s+year\s*\x{26}} {#1}
       {
         \int_gincr:N \g_extension_row_int
         % The input is read as strings, so the ampersand has category 12.
@@ -28,6 +28,7 @@
           {
             \tl_set:Nx \l_extension_value_tl
               {\seq_item:Nn \l_extension_cells_seq {##1}}
+            \regex_replace_once:nnN {\A\x{25}\s+Data:\s+} {} \l_extension_value_tl
             \regex_replace_all:nnN {\x{5C}} {} \l_extension_value_tl
             \tl_trim_spaces:N \l_extension_value_tl
             \prop_gput:Nxx \g_extension_data_prop

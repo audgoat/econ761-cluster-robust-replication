@@ -187,6 +187,8 @@ estimating its uncertainty is central to the comparisons below.
 \subsection{Linear regression with clustered disturbances}
 \label{sec:clustered-model}
 
+\textcolor{red}{**Audrey}
+
 Here this could be about why it's important to cluster and what exactly is wrong (similar to how MacKinnon et al. started their paper)
 Consider the linear model
 \begin{equation}
@@ -750,10 +752,15 @@ be written as such:
 
 % ---------- Extension 1: Results table ----------
 
-Note to myself: change how the table is presented. 
 For each outcome, \Cref{tab:extension1} reports the minimum-wage coefficient,
-the conventional two-way CV$_1$ standard error and \(P\)-value, the WCR
-bootstrap \(P\)-value, and the CV$_3^{\max}$ standard error and \(P\)-value.
+the analytical \(P\)-values for \(\mathrm{CV}_1^{(3)}\),
+\(\mathrm{CV}_3^{(3)}\), and \(\mathrm{CV}_3^{(\max)}\), and the WCR
+bootstrap \(P\)-value. Panel A uses state-and-year clustering, and Panel B
+uses region-and-year clustering. Comparing \(\mathrm{CV}_1^{(3)}\) with
+\(\mathrm{CV}_3^{(3)}\) isolates the jackknife adjustment; comparing
+\(\mathrm{CV}_3^{(3)}\) with \(\mathrm{CV}_3^{(\max)}\) isolates the
+additional effect of the maximum procedure. The separate WCR column
+compares analytical and bootstrap inference.
 
 \begin{table}[H]
     \centering
@@ -762,13 +769,11 @@ bootstrap \(P\)-value, and the CV$_3^{\max}$ standard error and \(P\)-value.
     \small
 
     \begin{singlespace}
-        \setlength{\tabcolsep}{4pt}
+        \setlength{\tabcolsep}{5pt}
 
         \begin{threeparttable}
 
-            \resizebox{\textwidth}{!}{%
-                \input{\tabdir/extension_table_1.tex}%
-            }
+            \input{\tabdir/extension_table_1.tex}
 
             \begin{tablenotes}[flushleft]
                 \footnotesize
@@ -776,14 +781,27 @@ bootstrap \(P\)-value, and the CV$_3^{\max}$ standard error and \(P\)-value.
                 \item \textit{Notes:} The dependent variables are weekly hours
                 worked, employment status, and student status. All regressions
                 control for race and sex and include education, age, year, and
-                state fixed effects. CV$_1$ is the conventional two-way
-                cluster-robust variance estimator. CV$_3^{\max}$ is the
-                two-way cluster-jackknife estimator. WCR denotes the wild
-                cluster restricted bootstrap. The results use the full
-                estimation samples, and the WCR calculations use 99,999
-                bootstrap replications. The reported tests are two-sided tests
-                of the null hypothesis that the minimum-wage coefficient
-                equals zero.
+                state fixed effects and use the full estimation samples.
+                \(\mathrm{CV}_1^{(3)}\) is the conventional two-way
+                inclusion--exclusion estimator; \(\mathrm{CV}_3^{(3)}\)
+                applies the three-term cluster-jackknife adjustment;
+                \(\mathrm{CV}_3^{(\max)}\) takes the maximum of the
+                three-term and the two one-way jackknife variances.
+                Analytical \(P\)-values use Student's \(t\) distribution
+                with \(\min(G,H)-1\) degrees of freedom: \(t(14)\) for
+                state-and-year clustering and \(t(8)\) for region-and-year
+                clustering. WCR denotes the wild cluster restricted
+                bootstrap, with the null imposed and 99,999 replications
+                requested. Panel A bootstraps by year with Rademacher
+                weights, enumerating all \(2^{15}=32{,}768\) weight vectors;
+                six infeasible draws are excluded for employment.
+                Panel B bootstraps by region with Webb weights and 99,999
+                replications. All tests are two-sided tests of a zero
+                minimum-wage coefficient. Stars are determined from unrounded
+                \(P\)-values: \({}^{***}P<0.01\), \({}^{**}P<0.05\),
+                and \({}^{*}P<0.10\). Coefficients and \(P\)-values are
+                displayed to four decimal places; standard errors are
+                retained in the machine-readable results.
 
             \end{tablenotes}
 
