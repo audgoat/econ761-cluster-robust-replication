@@ -419,28 +419,17 @@ provides the foundation for our first extension, presented in
 \subsection{Two-way clustering}
 \label{sec:two-way-theory}
 
-
-Two-way clustering allows dependence whenever observations share a cluster
-in either of two dimensions. With $G$ groups in the first dimension and
-$H$ in the second, conventional two-way CV$_1$ combines the covariance
-components as
-\begin{equation}
-    \widehat{V}_{\mathrm{CV}_1,\mathrm{2way}}
-    = \widehat{V}_G + \widehat{V}_H
-      - \widehat{V}_{G\cap H},
-    \label{eq:two-way-cv1}
-\end{equation}
-where each component uses its own CV$_1$ correction and $G\cap H$ denotes
-the intersection clusters. The subtraction avoids double counting.
-For state and year clustering, dependence can extend across years within a
-state and across states within a year. One-way state-year clustering allows
-dependence only within the same state-year cell. The two-way jackknife
-extension is presented in \cref{sec:extension-cv3max}.
+% Introduce the possibility of dependence along two clustering dimensions.
+% Explain the difference between clustering at the intersection
+% (e.g., state-year) and two-way clustering (e.g., state and year).
+% Introduce the conventional three-term two-way CV1 estimator.
+% Explain why the intersection component is subtracted (double counting).
+% Mention that the two-way cluster-jackknife estimator will be
+% introduced in the first extension.
 
 \subsection{Hypothesis testing and bootstrap inference}
 \label{sec:testing}
 
-(Might be good to talk about reference distribution here? Or could be another subsection?)
 
 For $H_0:\beta=0$, covariance estimator $m$ gives
 \begin{equation}
@@ -474,23 +463,21 @@ and bootstrap clustering dimensions used for each specification.
 
 \subsection{Clustering diagnostics and finite-sample reliability}
 \label{sec:cluster-diagnostics}
+% Explain why a large number of observations or clusters does not
+% necessarily guarantee reliable cluster-robust inference.
 
-TBD - I can take it on me (Audrey) to talk about this - it kind of relates to Table 3 and what are the consequences of high leverage
+% Score-variance tests:
+% Explain how these tests compare finer and coarser clustering levels
+% to assess whether additional dependence matters for inference.
+% This motivates Table 2.
 
-Score-variance tests compare a finer clustering structure under the null
-with a coarser alternative. Their standardized statistic
-$\widehat{\tau}$ has an asymptotic standard normal reference distribution;
-the one-sided analytical $P$ value is $1-\Phi(\widehat{\tau})$.
-These tests complement evidence about the sources of dependence.
-
-Cluster-size variation, leverage, and the changes in
-$\widehat{\beta}_{(-g)}$ help assess whether information is concentrated in
-a few groups. The coefficient-specific effective cluster count,
-$G_\beta^*(0)$, provides an additional diagnostic of that concentration.
-A large observation count or nominal cluster count alone does not establish
-the reliability of cluster-robust inference. The replication reports these
-diagnostics alongside the tests of the minimum-wage coefficient.
-
+% Cluster heterogeneity:
+% Explain why differences in cluster sizes and leverage matter.
+% Introduce partial leverage and its coefficient-specific interpretation.
+% Introduce the effective number of clusters, G_beta^*(0).
+% Explain why having few effective clusters raises concerns about
+% variance estimation and the reference distribution.
+% This motivates Table 3 and the use of jackknife and bootstrap methods.
 % ============================================================
 % SECTION 3: Replication
 % ============================================================
