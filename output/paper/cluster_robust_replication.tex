@@ -658,9 +658,7 @@ and bootstrap-based inference.
 % ============================================================
 
 \section{Extensions}
-\label{sec:extensions}
-
-4-5 pages 
+\label{sec:extensions} 
 
 We conduct two extensions of the minimum-wage application. First, we examine
 whether the conclusions change when conventional two-way cluster-robust
@@ -679,36 +677,37 @@ final estimates.
 \subsection{Two-way cluster-jackknife inference}
 \label{sec:extension-cv3max}
 
-Audrey (i'll aim for 2.5-3 pages max)
 
-From \Cref{tab:table1}, we saw that inference is sensitive to the 
+\Cref{tab:table1} shows that inference is sensitive to the 
 clustering level and the choice of the variance estimator. Moreover,
-\Cref{tab:table3} showed that the number of effective clusters is 
+\Cref{tab:table3} shows that the effective number of clusters is 
 relatively small for many of the clustering dimensions. 
 
 As discussed in \Cref{sec:variance_estimators}, there are two plausible sources of 
 dependence in the minimum wage application: within states and within years. 
-Two-way clustering allows for both dependence. In addition, even if 
+Two-way clustering allows for both sources of dependence. In addition, even if 
 we correctly specify the clustering level, we may still face problems
-with the variance estimator itself. The theory in \Cref{sec:variance_estimators}
-discuss that CV$_1$ relies on OLS residuals to estimate the variance
-of the scores. When there are a few number of effective clusters, and 
-so when some clusters have high leverage, it can make the residuals 
-artificially small. In other words, a high-leverage cluster can 
-greatly influence the regression line such that it moves towards that
-cluster, thus making the residuals too small. CV$_3$ addresses this
-problem by correcting the leverage when computing the scores. 
+with the variance estimator itself. As discussed in \Cref{sec:variance_estimators}, 
+CV$_1$ relies on OLS residuals to estimate the variance
+of the scores. A small effective number of clusters indicates that identifying variation
+is concentred in a few clusters. High-leverage clusters may
+greatly influence the regression line, such that it moves towards these
+clusters, potentially making their residuals artificially small and leading to
+downward-biased variance estimates. CV$_3$ addresses this
+problem by adjusting the residuals for leverage when computing the scores. 
 
 In a subsequent paper, \citet{mackinnon_nielsen_webb_2024} propose 
 an approach that combines two-way clustering with jackknife inference. 
-The first extension examines whether the conclusions of the minimum-wage
-application change with this new approach. We consider two clustering specifications:
+Our first extension examines whether the conclusions of the minimum-wage
+application change with this approach. We consider two clustering specifications:
 state \& year, and region \& year.
 
 As discussed in \Cref{sec:variance_estimators}, the conventional
-two-way cluster-robust variance estimator computes the variance of 
-the scores for each cluster level, sum them, and then substract the 
-intersection: 
+two-way cluster-robust variance estimator combines the covariance
+matrix estimates associated with each clustering dimension and 
+subtracts the covariance matrix estimate associated with their 
+intersection:
+ 
 
 \begin{equation}
     \widehat{V}_1^{(3)} =
@@ -719,25 +718,34 @@ intersection:
 \end{equation}
 
 where $G$ and $H$ denote the two clustering levels, and $I$ the 
-intersection. We substract the intersection to avoid double counting. 
+intersection. We substract the intersection component to avoid double counting. 
 
-The two-way cluster jackknife variance estimator proceeds the same
-way but by replacing each component with its CV$_3$ counterpart: 
+The two-way cluster jackknife variance estimator proceeds in the same
+way but replaces each component with its CV$_3$ counterpart: 
 \begin{equation}
     \widehat{V}_3^{(3)} =
-    \widehat{V}_{3,G}
-    + \widehat{V}_{3,H}
-    - \widehat{V}_{3,I}.
+    \widehat{V}_G^{JK}
+    + \widehat{V}_H^{JK}
+    - \widehat{V}_I^{JK},
     \label{eq:twoway_cv3}
 \end{equation}
 
-In finite samples, the intersection component might be too large such
-that substracting it implies a really small or even negative variance
+where $\widehat{V}_J^{JK}$ denotes the jackknife covariance matrix 
+estimator for clustering dimension $J \in \{G,H,I\}$. The jackknife 
+estimates the variance by examining how the coefficient estimates 
+change when one cluster is omitted at a time. This procedure is 
+performed separately for each clustering dimension and their 
+intersection.
+
+In finite samples, the intersection component may be large relative to the other two
+components, such that substracting it results in a very small or even negative variance
 estimate. The authors recommend using the maximum procedure as a safeguard
-against small variance estimates. The intuition is to report the 
-highest variance estimate among the two-way cluster jackknife, the
-jackknife variance estimate for either of two cluster levels. It can
-be written as such: 
+against small variance estimates. The idea is to select the 
+largest variance estimate among the three-term cluster-jackknife estimator and the 
+two one-way cluster-jackknife estimators.
+
+For the scalar variance of the minimum-wage coefficient, this can 
+be written as:
 
 \begin{equation}
     \widehat{V}_3^{(\max)}
@@ -750,17 +758,27 @@ be written as such:
     \label{eq:twoway_cv3max}
 \end{equation}
 
+where each component in \Cref{eq:twoway_cv3max} refers to the 
+variance estimate of the coefficient of interest, rather than 
+the full covariance matrix.
+
 % ---------- Extension 1: Results table ----------
+Following \citet{mackinnon_nielsen_webb_2024}, analytical inference 
+is based on Student's $t$ distribution with $\min(G,H)-1$ degrees 
+of freedom, corresponding to 14 degrees of freedom for state-and-year 
+clustering and 8 for region-and-year clustering.
 
 For each outcome, \Cref{tab:extension1} reports the minimum-wage coefficient,
 the analytical \(P\)-values for \(\mathrm{CV}_1^{(3)}\),
 \(\mathrm{CV}_3^{(3)}\), and \(\mathrm{CV}_3^{(\max)}\), and the WCR
 bootstrap \(P\)-value. Panel A uses state-and-year clustering, and Panel B
-uses region-and-year clustering. Comparing \(\mathrm{CV}_1^{(3)}\) with
-\(\mathrm{CV}_3^{(3)}\) isolates the jackknife adjustment; comparing
+uses region-and-year clustering.  Within each panel, the analytical methods
+use the same reference distribution and coefficient estimates, such that
+only the variance estimator changes. Comparing \(\mathrm{CV}_1^{(3)}\) with
+\(\mathrm{CV}_3^{(3)}\) isolates the jackknife adjustment, while comparing
 \(\mathrm{CV}_3^{(3)}\) with \(\mathrm{CV}_3^{(\max)}\) isolates the
-additional effect of the maximum procedure. The separate WCR column
-compares analytical and bootstrap inference.
+additional effect of the maximum procedure. The WCR column
+allows us to compare these results with bootstrap inference.
 
 \begin{table}[H]
     \centering
@@ -778,65 +796,60 @@ compares analytical and bootstrap inference.
             \begin{tablenotes}[flushleft]
                 \footnotesize
 
-                \item \textit{Notes:} The dependent variables are weekly hours
-                worked, employment status, and student status. All regressions
-                control for race and sex and include education, age, year, and
-                state fixed effects and use the full estimation samples.
-                \(\mathrm{CV}_1^{(3)}\) is the conventional two-way
-                inclusion--exclusion estimator; \(\mathrm{CV}_3^{(3)}\)
-                applies the three-term cluster-jackknife adjustment;
-                \(\mathrm{CV}_3^{(\max)}\) takes the maximum of the
-                three-term and the two one-way jackknife variances.
-                Analytical \(P\)-values use Student's \(t\) distribution
-                with \(\min(G,H)-1\) degrees of freedom: \(t(14)\) for
-                state-and-year clustering and \(t(8)\) for region-and-year
-                clustering. WCR denotes the wild cluster restricted
-                bootstrap, with the null imposed and 99,999 replications
-                requested. Panel A bootstraps by year with Rademacher
-                weights, enumerating all \(2^{15}=32{,}768\) weight vectors;
-                six infeasible draws are excluded for employment.
-                Panel B bootstraps by region with Webb weights and 99,999
-                replications. All tests are two-sided tests of a zero
-                minimum-wage coefficient. Stars are determined from unrounded
-                \(P\)-values: \({}^{***}P<0.01\), \({}^{**}P<0.05\),
-                and \({}^{*}P<0.10\). Coefficients and \(P\)-values are
-                displayed to four decimal places; standard errors are
-                retained in the machine-readable results.
-
+               \item \textit{Notes:} All regressions use the original specification
+and full estimation samples from \Cref{tab:table1}.
+Analytical $P$-values are based on Student's $t$ distribution
+with $\min(G,H)-1$ degrees of freedom.
+WCR uses Rademacher weights in Panel A (all 32,768 combinations,
+with six infeasible draws excluded for employment) and Webb
+weights in Panel B (99,999 replications).
+All tests are two-sided.
+${}^{***}P<0.01$, ${}^{**}P<0.05$, ${}^{*}P<0.10$.
             \end{tablenotes}
 
         \end{threeparttable}
     \end{singlespace}
 \end{table}
 
+The jackknife adjustment increases the p-values for all outcomes under
+the two clustering specifications considered. However, in this empirical application, 
+it does not change the statistical conclusions at the 5\% 
+significance level.
+
+For hours worked, the maximum procedure does not further increase 
+the estimated variance, since the \(\mathrm{CV}_3^{(3)}\) estimate is 
+already the largest under both clustering specifications. However,
+for employment and student status, \(\mathrm{CV}_3^{(\max)}\) yields
+larger variance estimates and, consequently, largerp-values.
+Under state-and-year clustering, the p-value for the student 
+outcome increases from 0.0039 to 0.0043 with the jackknife adjustment,
+and to 0.0145 with the maximum procedure. Most of the increase 
+therefore comes from the maximum procedure rather than the 
+jackknife adjustment itself. Although the analytical conclusions 
+remain unchanged at the 5\% significance level, this is not the 
+case at the 1\% level for student status. This illustrates the 
+importance of distinguishing the jackknife adjustment from the 
+maximum procedure.
+
+The jackknife adjustment does not resolve the discrepancy between analytical and 
+bootstrap inference for hours worked under state-and-year clustering.
+While all three analytical methods reject the null hypothesis
+at the 5\% level, WCR does not. Under region-and-year clustering, 
+none of the methods rejects the null hypothesis at the 5\% level.
+The coefficient for student status remains statistically significant 
+at the 5\% level across all inference methods and both clustering 
+specifications, while we consistently fail to reject the null 
+hypothesis for employment.
 
 
-The coefficient estimates in \Cref{tab:extension1} do not change across
-inference methods because CV$_1$, WCR, and CV$_3^{\max}$ are applied to the
-same OLS estimates. What changes is the estimated uncertainty surrounding
-those coefficients.
-
-For hours worked with state-and-year clustering, the conventional CV$_1$
-\(P\)-value is \(0.0245\), the CV$_3^{\max}$ \(P\)-value is \(0.0437\), and
-the WCR \(P\)-value is \(0.1281\). CV$_1$ and CV$_3^{\max}$ therefore reject
-the null hypothesis at the 5\% level, while WCR does not. The conclusion for
-hours is consequently sensitive to the inference method.
-
-With region-and-year clustering, the CV$_1$, WCR, and CV$_3^{\max}$
-\(P\)-values for hours are \(0.0517\), \(0.0727\), and \(0.0794\),
-respectively. None of the three methods rejects the null hypothesis at the
-5\% level.
-
-The estimated employment effect is not statistically significant under either
-clustering specification or any of the three inference methods. In contrast,
-the positive student-status coefficient remains statistically significant at
-the 5\% level across both clustering specifications and all three methods. Its
-largest reported \(P\)-value is \(0.0354\).
-
-Overall, the conclusion for student status is robust, and the conclusion for
-employment remains null. The evidence of an effect on hours worked is more
-sensitive to both the clustering level and the inference procedure.
-
+Overall, the conclusion for student status is robust at the 5\% 
+significance level, and the coefficient for employment remains 
+statistically insignificant. The evidence of an association between 
+the minimum wage and hours worked is more sensitive to both the 
+clustering structure and the inference procedure. While these results illustrate 
+the sensitivity of inference to the 
+choice of variance estimator, this empirical comparison alone does 
+not establish which estimator provides the most reliable inference.
 
 % ---------- Extension 2: Logit robustness check ----------
 

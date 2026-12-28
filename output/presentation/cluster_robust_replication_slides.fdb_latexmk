@@ -1,6 +1,6 @@
 # Fdb version 4
-["pdflatex"] 1798416168.15332 "/Users/audreyruelgauthier/Documents/Code/econ761-cluster-robust-replication/output/presentation/cluster_robust_replication_slides.tex" "cluster_robust_replication_slides.pdf" "cluster_robust_replication_slides" 1798416183.3635 0
-  "../tables/extension_table_1.tex" 1798416153.45234 2588 2af7578d1009dfd546ca3a1079f532c9 ""
+["pdflatex"] 1798417331.03996 "/Users/audreyruelgauthier/Documents/Code/econ761-cluster-robust-replication/output/presentation/cluster_robust_replication_slides.tex" "cluster_robust_replication_slides.pdf" "cluster_robust_replication_slides" 1798417332.24513 0
+  "../tables/extension_table_1.tex" 1798417330.84487 2403 ee933c663705809f46864ed2448982fa ""
   "../tables/extension_table_1.xlsx" 1798415785.0122 8882 61fa18a9fe71a99698d05afffe294ea2 ""
   "../tables/table_1.tex" 1793477029.35474 2021 1039074a54b7c3a7bfc84f1d76f75c08 ""
   "../tables/table_1.xlsx" 1793477029.35381 5302 9e7d961039af1d7e824c3877c5254ebb ""
@@ -273,9 +273,9 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1793483329 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1774209607 3636776 dc5fa9b6b1453b9d196cd42edf876004 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "cluster_robust_replication_slides.aux" 1798416183.21773 3012 036faa90b20a45022c4224774976b10a "pdflatex"
-  "cluster_robust_replication_slides.nav" 1798416183.22144 2039 5a4196ea47006e239fc20568aaec1af6 "pdflatex"
-  "cluster_robust_replication_slides.out" 1798416175.56251 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
+  "cluster_robust_replication_slides.aux" 1798417332.15171 3012 036faa90b20a45022c4224774976b10a "pdflatex"
+  "cluster_robust_replication_slides.nav" 1798417332.1525 2039 5a4196ea47006e239fc20568aaec1af6 "pdflatex"
+  "cluster_robust_replication_slides.out" 1798417331.71584 0 d41d8cd98f00b204e9800998ecf8427e "pdflatex"
   "cluster_robust_replication_slides.tex" 1798416158.79345 83303 2b9e8fd028c47010b22878a9dc11ddd3 ""
   "extension1_data.tex" 1798415157.65124 3167 2637186928d602bd0dfc839b78ead8f4 ""
   "results_stars.tex" 1796241960.76737 12771 6542a211b3759f88f8ac761ee6fe538d ""

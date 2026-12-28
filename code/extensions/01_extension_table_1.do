@@ -262,7 +262,7 @@ file write extensiontable1tex ///
 file write extensiontable1tex ///
     "\providecommand{\ExtTableP}[2]{#1\rlap{\textsuperscript{#2}}\hspace{1.15em}}" _n
 file write extensiontable1tex ///
-    "\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr*{3}{r}@{\hspace{1.5em}}r@{}}" _n
+    "\begin{tabular}{@{}lrrrrr@{}}" _n
 file write extensiontable1tex "\toprule" _n
 file write extensiontable1tex ///
     "& & \multicolumn{3}{c}{Analytical \(P\)-values} & " ///
@@ -308,7 +308,7 @@ forvalues row = 1/6 {
 }
 
 file write extensiontable1tex "\bottomrule" _n
-file write extensiontable1tex "\end{tabular*}" _n
+file write extensiontable1tex "\end{tabular}" _n
 
 * Keep the original ten-column data schema for the presentation readers.
 * These comments are not typeset; the full-precision values remain in Excel.

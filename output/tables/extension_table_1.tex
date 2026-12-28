@@ -3,7 +3,7 @@
 % CV3(3) = V_3,G + V_3,H - V_3,I; negative variances have missing SE/P values (.).
 % All analytical P values use Student's t with min(G,H)-1 degrees of freedom.
 \providecommand{\ExtTableP}[2]{#1\rlap{\textsuperscript{#2}}\hspace{1.15em}}
-\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lr*{3}{r}@{\hspace{1.5em}}r@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
 & & \multicolumn{3}{c}{Analytical \(P\)-values} & \\
 \cmidrule(lr){3-5}
@@ -11,17 +11,17 @@ Outcome & \(\hat{\beta}\) & \(\mathrm{CV}_1^{(3)}\) & \(\mathrm{CV}_3^{(3)}\) & 
 \midrule
 \multicolumn{6}{@{}l}{\textit{Panel A: State and year clustering}} \\
 \addlinespace[0.25em]
-Hours &   -0.1539 & \ExtTableP{   0.0245}{**} & \ExtTableP{   0.0437}{**} & \ExtTableP{   0.0437}{**} & \ExtTableP{   0.1281}{} \\
-Employment &   -0.0037 & \ExtTableP{   0.1617}{} & \ExtTableP{   0.2064}{} & \ExtTableP{   0.2425}{} & \ExtTableP{   0.2148}{} \\
-Student &    0.0022 & \ExtTableP{   0.0039}{***} & \ExtTableP{   0.0043}{***} & \ExtTableP{   0.0145}{**} & \ExtTableP{   0.0034}{***} \\
+Hours & -0.1539 & \ExtTableP{0.0245}{**} & \ExtTableP{0.0437}{**} & \ExtTableP{0.0437}{**} & \ExtTableP{0.1281}{} \\
+Employment & -0.0037 & \ExtTableP{0.1617}{} & \ExtTableP{0.2064}{} & \ExtTableP{0.2425}{} & \ExtTableP{0.2148}{} \\
+Student & 0.0022 & \ExtTableP{0.0039}{***} & \ExtTableP{0.0043}{***} & \ExtTableP{0.0145}{**} & \ExtTableP{0.0034}{***} \\
 \midrule
 \multicolumn{6}{@{}l}{\textit{Panel B: Region and year clustering}} \\
 \addlinespace[0.25em]
-Hours &   -0.1539 & \ExtTableP{   0.0517}{*} & \ExtTableP{   0.0794}{*} & \ExtTableP{   0.0794}{*} & \ExtTableP{   0.0727}{*} \\
-Employment &   -0.0037 & \ExtTableP{   0.3034}{} & \ExtTableP{   0.3659}{} & \ExtTableP{   0.4031}{} & \ExtTableP{   0.3707}{} \\
-Student &    0.0022 & \ExtTableP{   0.0072}{***} & \ExtTableP{   0.0134}{**} & \ExtTableP{   0.0283}{**} & \ExtTableP{   0.0354}{**} \\
+Hours & -0.1539 & \ExtTableP{0.0517}{*} & \ExtTableP{0.0794}{*} & \ExtTableP{0.0794}{*} & \ExtTableP{0.0727}{*} \\
+Employment & -0.0037 & \ExtTableP{0.3034}{} & \ExtTableP{0.3659}{} & \ExtTableP{0.4031}{} & \ExtTableP{0.3707}{} \\
+Student & 0.0022 & \ExtTableP{0.0072}{***} & \ExtTableP{0.0134}{**} & \ExtTableP{0.0283}{**} & \ExtTableP{0.0354}{**} \\
 \bottomrule
-\end{tabular*}
+\end{tabular}
 % Data columns: clustering, outcome, beta, CV1_se, CV1_p, WCR_p, CV3max_se, CV3max_p, CV3_3_se, CV3_3_p.
 % Data: State and year & Hours &   -0.1539 &    0.0611 &    0.0245 &    0.1281 &    0.0694 &    0.0437 &    0.0694 &    0.0437 \\
 % Data: State and year & Employed &   -0.0037 &    0.0025 &    0.1617 &    0.2148 &    0.0030 &    0.2425 &    0.0028 &    0.2064 \\
