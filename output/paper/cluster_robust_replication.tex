@@ -179,7 +179,6 @@ state or region clustering.
 \section{Theoretical Framework}
 \label{sec:theory}
 
-3-4pages
 This section sets out the regression framework and inference procedures used
 in the replication. The distinction between estimating a coefficient and
 estimating its uncertainty is central to the comparisons below.
@@ -187,87 +186,162 @@ estimating its uncertainty is central to the comparisons below.
 \subsection{Linear regression with clustered disturbances}
 \label{sec:clustered-model}
 
-\textcolor{red}{**Audrey}
 
-Here this could be about why it's important to cluster and what exactly is wrong (similar to how MacKinnon et al. started their paper)
-Consider the linear model
+To motivate the variance estimators, we first consider a linear 
+regression model, following \citet{mackinnon_nielsen_webb_2023}:
 \begin{equation}
-    y_i = x_i'\boldsymbol{\theta} + u_i,
-    \qquad E(u_i\mid X)=0,
-    \label{eq:linear-model}
+    y = X\theta + u, \qquad \mathbb{E}(u \mid X)=0,
+    \label{eq:linear_model}
 \end{equation}
-where $X$ contains $N$ observations on $K$ linearly independent regressors,
-including the retained fixed-effect indicators. Write
-$A=(X'X)^{-1}$, so that
-$\widehat{\boldsymbol{\theta}}=AX'y$ and
-$\widehat{u}_i=y_i-x_i'\widehat{\boldsymbol{\theta}}$.
-The coefficient of interest, $\beta$, is the element of
-$\boldsymbol{\theta}$ associated with the minimum wage.
 
-Under one-way clustering, observations are partitioned into $G$ disjoint
-groups. Disturbances may be heteroskedastic and dependent within a group,
-while different groups are assumed independent. The empirical score for
-cluster $g$ is $\widehat{s}_g=X_g'\widehat{u}_g$.
-Following \citet{mackinnon_nielsen_webb_2023}, inference allows for this
-dependence without specifying every within-cluster covariance.
+where $y$ is an $N \times 1$ vector of outcomes, $X$ is an 
+$N \times k$ matrix of regressors with full column rank, 
+$\theta$ is the vector of coefficients, and $u$ is the vector 
+of disturbances. The OLS estimator is
+
+\begin{equation}
+    \widehat{\theta} = (X^\top X)^{-1}X^\top y,
+    \label{eq:ols_estimator}
+\end{equation}
+
+and the residuals are 
+\begin{equation}
+    \widehat{u} = y-X\widehat{\theta}.
+    \label{eq:ols_residuals}
+\end{equation}
+
+
+If we partition the sample into $G$ disjoint clusters, we can allow 
+heteroskedasticity and 
+dependence within clusters, while assuming independence across clusters conditional on $X$. 
+
+The true score for cluster $g$ is defined as: 
+\begin{equation}
+    s_g = X_g^\top u_g
+    = \sum_{i \in g} x_i u_i,
+    \label{eq:true_score}
+\end{equation}
+
+where $X_g$ and $u_g$ denote the regressors and disturbances 
+associated with cluster $g$. The score captures the joint 
+contribution of a cluster's regressors and disturbances to 
+the OLS estimation error.
+
+We can express the OLS estimation error in terms of the scores
+\begin{equation}
+    \widehat{\theta}-\theta
+    =
+    (X^\top X)^{-1}
+    \sum_{g=1}^{G}s_g.
+    \label{eq:ols_estimation_error}
+\end{equation}
+
+The uncertainty surrounding the coefficient estimates depends on the distribution
+of the scores. We are therefore interested in the sandwich covariance matrix 
+
+\begin{equation}
+    \operatorname{Var}(\widehat{\theta}\mid X)
+    =
+    \underbrace{(X^\top X)^{-1}}_{\text{Bread}}
+    \underbrace{
+        \left(\sum_{g=1}^{G}\Sigma_g\right)
+    }_{\text{Meat}}
+    \underbrace{(X^\top X)^{-1}}_{\text{Bread}},
+    \label{eq:sandwich_variance}
+\end{equation}
+
+where 
+\begin{equation}
+    \Sigma_g =
+    \mathbb{E}\left[s_g s_g^\top \mid X\right].
+    \label{eq:score_variance}
+\end{equation}
+
+The bread determines how sensitive the coefficient estimates are to the scores 
+and depends solely on the regressors. 
+The meat represents the sum of the covariance matrices of 
+the cluster scores. For a given regression specification and 
+estimation sample, the bread remains unchanged across the 
+variance estimators considered in this paper.  The dependence structure matters because 
+it determines which covariance terms enter the meat. Misspecifying this structure 
+may therefore lead to incorrect estimates of the variance of the OLS estimator.
+Under the assumption of independence across clusters, the 
+covariances between the true scores of different clusters are zero.
+
+However, the true disturbances are unobserved. Consequently, the true scores 
+and their covariance matrix are unknown. We therefore need to construct empirical
+scores using OLS residuals:
+
+\begin{equation}
+    \widehat{s}_g = X_g^\top\widehat{u}_g.
+    \label{eq:empirical_score}
+\end{equation}
+
+The variance estimators introduced in the following subsection 
+differ in how they construct, aggregate, and adjust empirical 
+scores to estimate the covariance matrix of the OLS estimator.
 
 \subsection{Variance Estimators}
 \label{sec:variance_estimators}
 
-I will try to fit everything in 2-2.5 pages (including two-way clustering)
-Audrey - I will introduce:
-\begin{itemize}
-  \item hc1 and limitations (heteroskedasticity without clustering)
-  \item cv1 and limitation (score aggregation, within-cluster covariance, heterogeneous leverage, finite-sample)
-  \item CV3 (leverage-adjusted scores - can be represented as jackknife)
-\end{itemize}
-
-Before introducing the variance estimators, I will introduce the OLS estimation error + why uncertainty depends on scores
-And also sandwich estimator
-I might do another subsection to introduce two-way clustering here (TBD)
-The heteroskedasticity-robust HC$_1$ covariance estimator is
 \begin{equation}
-    \widehat{V}_{\mathrm{HC}_1}
-    = \frac{N}{N-K}\,A
-      \left(\sum_{i=1}^{N}x_i x_i'\widehat{u}_i^2\right)A.
-    \label{eq:hc1}
-\end{equation}
-It accommodates unequal error variances but excludes covariance between
-different observations. The conventional one-way cluster-robust estimator
-instead aggregates scores within clusters:
-\begin{equation}
-    \widehat{V}_{\mathrm{CV}_1}
-    = \frac{G}{G-1}\frac{N-1}{N-K}\,A
-      \left(\sum_{g=1}^{G}\widehat{s}_g\widehat{s}_g'\right)A.
+    \widehat{V}_1 =
+    \frac{G(N-1)}{(G-1)(N-k)}
+    (X^\top X)^{-1}
+    \left(
+        \sum_{g=1}^{G}
+        \widehat{s}_g\widehat{s}_g^\top
+    \right)
+    (X^\top X)^{-1},
     \label{eq:cv1}
 \end{equation}
-The score products retain within-cluster covariance terms, and the leading
-scalar adjusts for degrees of freedom. HC$_1$ is the special case with one
-observation per cluster, $G=N$. Changing the covariance estimator leaves
-the OLS coefficient estimates unchanged.
 
-Let $\widehat{\boldsymbol{\theta}}_{(-g)}$ denote the OLS estimator after
-deleting cluster $g$, whenever the coefficients of interest remain
-identified. The one-way CV$_3$ estimator can be written as
+where the empirical scores are 
 \begin{equation}
-    \widehat{V}_{\mathrm{CV}_3}
-    = \frac{G-1}{G}\sum_{g=1}^{G}
-      (\widehat{\boldsymbol{\theta}}_{(-g)}
-       -\widehat{\boldsymbol{\theta}})
-      (\widehat{\boldsymbol{\theta}}_{(-g)}
-       -\widehat{\boldsymbol{\theta}})'.
+    \widehat{s}_g = X_g^\top \widehat{u}_g.
+    \label{eq:empirical_score}
+\end{equation}
+
+
+\begin{equation}
+    \widehat{V}_3 =
+    \frac{G-1}{G}
+    (X^\top X)^{-1}
+    \left(
+        \sum_{g=1}^{G}
+        \acute{s}_g\acute{s}_g^\top
+    \right)
+    (X^\top X)^{-1},
     \label{eq:cv3}
 \end{equation}
-This representation centers the deletion estimates on the full-sample
-estimate. It adjusts for cluster leverage and makes sensitivity to
-influential clusters explicit. For the minimum-wage coefficient, the
-corresponding diagonal element is
-$(G-1)G^{-1}\sum_g(\widehat{\beta}_{(-g)}-\widehat{\beta})^2$.
-The full-sample coefficient remains the reported point estimate; cluster
-deletions determine its estimated variance.
 
+where the modified empirical scores are
+\begin{equation}
+    \acute{s}_g =
+    X_g^\top M_{gg}^{-1}\widehat{u}_g,
+    \label{eq:adjusted_score}
+\end{equation}
+
+and 
+\begin{equation}
+    M_{gg} =
+    I_{N_g} -
+    X_g(X^\top X)^{-1}X_g^\top.
+    \label{eq:leverage_adjustment}
+\end{equation}
+
+
+\begin{equation}
+    \widehat{V}_3 =
+    \frac{G-1}{G}
+    \sum_{g=1}^{G}
+    (\widehat{\theta}^{(g)}-\widehat{\theta})
+    (\widehat{\theta}^{(g)}-\widehat{\theta})^\top.
+    \label{eq:cv3_jackknife}
+\end{equation}
 \subsection{Two-way clustering}
 \label{sec:two-way-theory}
+
 
 Two-way clustering allows dependence whenever observations share a cluster
 in either of two dimensions. With $G$ groups in the first dimension and
