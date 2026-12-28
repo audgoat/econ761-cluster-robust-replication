@@ -284,6 +284,40 @@ scores to estimate the covariance matrix of the OLS estimator.
 \subsection{Variance Estimators}
 \label{sec:variance_estimators}
 
+Since the true covariance matrix is unknown, we rely on variance estimators. 
+In this section, we introduce three different variance estimators, following \citet{mackinnon_nielsen_webb_2023}.
+
+\textbf{Heteroskedasticity-robust inference (HC$_1$).}
+We first consider  HC$_1$, for which the scores are computed at the 
+individual level. This estimator allows for heteroskedasticity but 
+does not account for dependence across observations. It also includes
+a degrees-of-freedom correction:
+
+\begin{equation}
+    \widehat{V}_{\mathrm{HC}_1} =
+    \frac{N}{N-k}
+    (X^\top X)^{-1}
+    \left(
+        \sum_{i=1}^{N}
+        \widehat{s}_i\widehat{s}_i^\top
+    \right)
+    (X^\top X)^{-1},
+    \label{eq:hc1}
+\end{equation}
+
+
+where the individual empirical score is:
+\begin{equation}
+    \widehat{s}_i = x_i\widehat{u}_i.
+    \label{eq:individual_score}
+\end{equation}
+
+However, HC1 can provide unreliable inference when individual scores 
+are correlated. 
+
+\textbf{Cluster-robust inference (CV$_1$).}
+This motivates the use of the conventional cluster-robust variance 
+estimator, CV$_1$:
 \begin{equation}
     \widehat{V}_1 =
     \frac{G(N-1)}{(G-1)(N-k)}
@@ -302,6 +336,24 @@ where the empirical scores are
     \label{eq:empirical_score}
 \end{equation}
 
+We aggregate the individual scores within clusters before computing their 
+outer products. This allows us to account for within-cluster 
+dependence. This variance
+estimator also includes a finite-sample correction factor. HC$_1$ is a special
+case of CV$_1$ when $G=N$, 
+that is, when each observation forms its own cluster. 
+
+The degrees-of-freedom correction depends on the sample size, 
+the number of clusters, and the number of regressors. However, it does not directly account for 
+heterogeneous cluster leverage. A high-leverage cluster may 
+disproportionately influence the fitted regression, making its 
+empirical score a poor approximation of its true score. Consequently,
+CV$_1$ may underestimate uncertainty. 
+
+\textbf{Cluster-jackknife inference (CV$_3$).}
+The third variance estimator allows for the same dependence structure 
+as CV$_1$ but modifies the empirical scores to account for cluster 
+leverage. We refer to this estimator as CV$_3$:
 
 \begin{equation}
     \widehat{V}_3 =
@@ -331,6 +383,16 @@ and
 \end{equation}
 
 
+where $I_{N_g}$ is the identity matrix of dimension $N_g$, 
+the number of observations in cluster $g$.
+
+The transformation $M_{gg}^{-1}$ adjusts the residuals for 
+cluster leverage, aiming to provide a better approximation of 
+the true scores. However, this representation requires $M_{gg}$ 
+to be invertible, which may not hold in the presence of cluster 
+fixed effects.
+
+We can also express CV$_3$ using its jackknife representation:
 \begin{equation}
     \widehat{V}_3 =
     \frac{G-1}{G}
@@ -339,6 +401,17 @@ and
     (\widehat{\theta}^{(g)}-\widehat{\theta})^\top.
     \label{eq:cv3_jackknife}
 \end{equation}
+
+where $\widehat{\theta}^{(g)}$ denotes the OLS coefficient 
+estimates obtained after omitting cluster $g$.
+
+We re-estimate the regression while omitting one cluster at a time.
+This procedure measures how sensitive the coefficient estimates 
+are to the omission of individual clusters. Greater sensitivity 
+indicates greater estimated uncertainty. The jackknife representation 
+provides the foundation for our first extension, presented in 
+\Cref{sec:extension-cv3max}.
+
 \subsection{Two-way clustering}
 \label{sec:two-way-theory}
 
