@@ -85,20 +85,11 @@ results, and report the findings from our extensions.
 % and summarize the main replication and extension findings. The target article
 % is \citet{mackinnon_nielsen_webb_2023}.
 
-In many empirical settings, observations within the same group are exposed to common shocks, which can induce correlation among their regression scores. Conventional OLS inference that treats these observations as independent can understate standard errors and overstate statistical significance. Cluster-robust inference accounts for within-group dependence when estimating the uncertainty of regression coefficients.
-
+In many empirical settings, observations within the same group are exposed to common shocks, which can lead to correlation among their regression scores. Conventional OLS inference that would treat these observations as independent can understate standard errors and overstate statistical significance. Cluster-robust inference accounts for this within-group dependence when estimating the uncertainty of regression coefficients. How best to account for this dependence depends on the application, including how large the clusters are and which inference method is used.
 
 \citet{mackinnon_nielsen_webb_2023} illustrate this problem looking at a minimum wag application. The minimum wage varies at the state-year level, while outcomes are measured for individual teenagers. Teenagers in the same state may face similar labor-market conditions, and those conditions may persist across years. When such conditions affect the regression errors, the choice of clustering level can affect the estimated uncertainty. This paper asks how sensitive the evidence linking the minimum wage to weekly hours worked, employment, and school enrollment is to the choice of clustering level, inference method, and model for the binary outcomes.
 
-The replication uses American Community Survey data from 2005 to 2019
-and retains the original controls and state and year fixed effects.
-The application is useful for studying inference because several
-clustering structures are plausible for the same regression. Holding
-the regression model and estimation sample fixed makes it possible to
-trace changes in \(P\)-values to either the estimated standard errors
-or the reference distributions used for the tests. This comparison
-shows which findings persist across methods and which depend on a
-particular approach to estimating uncertainty.
+The replication uses American Community Survey data from 2005 to 2019 and retains the original controls and state and year fixed effects. The application is useful for studying inference because several clustering structures are plausible for the same regression. Holding the regression model and estimation sample fixed makes it possible to trace changes in \(P\)-values to either the estimated standard errors or the reference distributions used for the tests. This comparison shows which findings persist across methods and which depend on a particular approach to estimating uncertainty.
 
 State and year fixed effects absorb persistent differences across
 states and shifts in average outcomes common to a year. Conditional
