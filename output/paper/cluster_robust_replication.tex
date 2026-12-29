@@ -938,6 +938,8 @@ not establish which estimator provides the most reliable inference.
 \subsection{Logit robustness check for binary outcomes}
 \label{sec:extension-logit}
 
+\textcolor{red}{**Maria will edit further}
+
 The second extension examines whether the minimum-wage results for teenage
 employment and school enrollment are sensitive to the choice of probability
 model. The original application in \citet{mackinnon_nielsen_webb_2023}
@@ -1072,46 +1074,14 @@ I’d keep the discussion to one page. Its job is to explain which findings hold
 \\
 
 
-The replication confirms the main finding of the minimum-wage application
-in \citet{mackinnon_nielsen_webb_2023}: the same coefficient estimates can
-support different conclusions depending on how uncertainty is estimated.
-The minimum-wage coefficients match the published values at the reported
-precision. For employment, the analytical \(P\)-value rises from \(0.0082\)
-under state-year clustering to \(0.1775\) under state clustering, even
-though the estimated coefficient is identical. The score-variance tests
-support allowing dependence across years within states for all three
-outcomes. The employment test also provides evidence in favor of region
-clustering, although that choice leaves only nine clusters.
+The replication confirms the main finding of the minimum-wage application in \citet{mackinnon_nielsen_webb_2023}: the same coefficient estimates can support different conclusions depending on how uncertainty is estimated. The minimum-wage coefficients match the published values at the reported precision. For employment, the analytical \(P\)-value rises from \(0.0082\) under state-year clustering to \(0.1775\) under state clustering, even though the estimated coefficient is identical. The score-variance tests support allowing dependence across years within states for all three outcomes. The employment test also provides evidence in favor of region clustering, although that choice leaves only nine clusters.
+ 
+The computational discrepancies concern the bootstrap results. Small differences in some of the \(P\)-values in \Cref{tab:table1} are consistent with simulation variability when the bootstrap draws are randomly sampled. For the score-variance tests in \Cref{tab:table2}, the replication reproduces the test statistics and asymptotic \(P\)-values. The local bootstrap run used two draws as a computational check, so the comparison with bootstrap inference relies on the published \(P\)-values based on 99,999 draws.
 
-The computational discrepancies concern the bootstrap results. Small
-differences in some of the \(P\)-values in \Cref{tab:table1} are consistent
-with simulation variability when the bootstrap draws are randomly sampled.
-For the score-variance tests in \Cref{tab:table2}, the replication
-reproduces the test statistics and asymptotic \(P\)-values. The local
-bootstrap run used two draws as a computational check, so the comparison
-with bootstrap inference relies on the published \(P\)-values based on
-99,999 draws.
+The two-way jackknife extension shows that the evidence for hours worked remains sensitive even when the clustering dimensions are held fixed. Under state-and-year clustering, the max jackknife gives an analytical \(P\)-value of \(0.0437\), while the wild cluster restricted bootstrap gives \(0.1281\) (\Cref{tab:extension1}). The two procedures therefore lead to different decisions at the 5\% level for the same estimated decline in hours. With region-and-year clustering, none of the reported tests rejects the zero coefficient for hours at that level.
 
-The two-way jackknife extension shows that the evidence for hours worked
-remains sensitive even when the clustering dimensions are held fixed.
-Under state-and-year clustering, the max jackknife gives an analytical
-\(P\)-value of \(0.0437\), while the wild cluster restricted bootstrap
-gives \(0.1281\) (\Cref{tab:extension1}). The two procedures therefore
-lead to different decisions at the 5\% level for the same estimated
-decline in hours. With region-and-year clustering, none of the reported
-tests rejects the zero coefficient for hours at that level.
-
-The logit extension addresses a separate question about the estimated
-magnitude of the associations for the binary outcomes. For school
-enrollment, the LPM and logit both imply an increase of about \(0.22\)
-percentage points in the fitted probability per dollar of minimum wage,
-with similar state-clustered standard errors (\Cref{tab:extension2}).
-The positive enrollment association remains statistically significant
-across the reported state- and region-clustered logit tests. The
-employment estimates remain negative and imprecise under both models.
-Taken together, the results provide the most consistent evidence for
-school enrollment, weaker evidence for employment, and evidence for
-hours that depends on the clustering and inference procedure.
+The logit extension addresses a separate question about the estimated magnitude of the associations for the binary outcomes. For school enrollment, the LPM and logit both imply an increase of about \(0.22\) percentage points in the fitted probability per dollar of minimum wage, with similar state-clustered standard errors (\Cref{tab:extension2}).
+The positive enrollment association remains statistically significant across the reported state- and region-clustered logit tests. The employment estimates remain negative and imprecise under both models. Taken together, the results provide the most consistent evidence for school enrollment, weaker evidence for employment, and evidence for hours that depends on the clustering and inference procedure.
 
 % ============================================================
 % SECTION 6: Conclusion
@@ -1120,6 +1090,8 @@ hours that depends on the clustering and inference procedure.
 \section{Conclusion}
 \label{sec:conclusion}
 0.5-1page
+\textcolor{red}{**Maria will work on the conclusion}
+
 Summarize the main findings, limitations, and lessons for empirical practice.
 
 \section*{Data and Code Availability}
