@@ -225,6 +225,7 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecbx1200.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx10.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx8.tfm
 INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/cm/cmbx6.tfm
+INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ectt1095.tfm
 INPUT ../tables/table_1.tex
 INPUT ../tables/table_1.tex
 INPUT ../tables/table_1.tex
@@ -257,7 +258,6 @@ INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmbsy
 INPUT ../tables/extension_table_2.tex
 INPUT ../tables/extension_table_2.tex
 INPUT ../tables/extension_table_2.tex
-INPUT /usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ectt1095.tfm
 INPUT ./cluster_robust_replication.bbl
 INPUT ./cluster_robust_replication.bbl
 INPUT cluster_robust_replication.bbl

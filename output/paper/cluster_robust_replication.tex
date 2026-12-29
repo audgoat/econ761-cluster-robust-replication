@@ -129,7 +129,7 @@ $N \times k$ matrix of regressors with full column rank,
 $\theta$ is the vector of coefficients, and $u$ is the vector 
 of disturbances. 
 
-The OLS estimator and the corresponding residuals are given by
+The OLS estimator and the corresponding residuals are given by:
 \begin{equation}
     \widehat{\theta} = (X^\top X)^{-1}X^\top y,
     \qquad
@@ -153,7 +153,7 @@ associated with cluster $g$. The score captures the joint
 contribution of a cluster's regressors and disturbances to 
 the OLS estimation error.
 
-We can express the OLS estimation error in terms of the scores
+We can express the OLS estimation error in terms of the scores:
 \begin{equation}
     \widehat{\theta}-\theta
     =
@@ -163,7 +163,7 @@ We can express the OLS estimation error in terms of the scores
 \end{equation}
 
 The uncertainty surrounding the coefficient estimates depends on the distribution
-of the scores. We are therefore interested in the sandwich covariance matrix 
+of the scores. We are therefore interested in the sandwich covariance matrix: 
 
 \begin{equation}
     \operatorname{Var}(\widehat{\theta}\mid X)
@@ -210,8 +210,8 @@ Following \citet{mackinnon_nielsen_webb_2023}, we consider three
 variance estimators: HC$_1$, CV$_1$, and CV$_3$.
 
 \textbf{Heteroskedasticity-robust inference (HC$_1$).}
-We first consider  HC$_1$, for which the scores are computed at the 
-individual level. This estimator allows for heteroskedasticity but 
+We first consider  HC$_1$ for which the scores are computed at the 
+individual level \citep{mackinnon_white_1985}. This estimator allows for heteroskedasticity but 
 does not account for dependence across observations. It also includes
 a degrees-of-freedom correction:
 
@@ -337,8 +337,9 @@ provides the foundation for our first extension, presented in
 One-way clustering may be insufficient when there are multiple
 sources of dependence. Two-way clustering allows for dependence 
 between observations within clusters along two different dimensions
-simultaneously. The conventional two-way 
-cluster-robust variance estimator is defined as:
+simultaneously. Following \citet{cameron_gelbach_miller_2011}, 
+the conventional two-way 
+cluster-robust variance estimator can be defined as:
 
 \begin{equation}
     \widehat{V}_1^{(3)} =
@@ -396,7 +397,7 @@ As discussed in \Cref{sec:clustered-model}, the choice of clustering
 structure determines 
 which covariance terms enter the meat of the sandwich covariance matrix. 
 Clustering at too fine a level may fail to account for relevant sources of dependence,
- which can potentially underestimate standard errors. 
+ which can potentially underestimate standard errors \citep{cameron_miller_2015}. 
 However, clustering at a coarser level reduces the number of clusters, 
 which can make finite-sample inference more challenging. 
 
@@ -410,7 +411,7 @@ contribution to identifying variation, and influence on the estimated coefficien
 When only a few clusters contribute to the estimation of a coefficient, the asymptotic
 approximation may be compromised.
 
-We can measure the contribution of each cluster $g$ to the total identifying variation
+Following \citet{mackinnon_nielsen_webb_summclust_2023}, we can measure the contribution of each cluster $g$ to the total identifying variation
 for the coefficient of interest $\beta$:
 \begin{equation}
     L_{g\beta} =
@@ -428,7 +429,8 @@ $\tilde{x}_{g\beta}$ is the corresponding subvector for cluster $g$.
 Partial leverage therefore measures the proportion of identifying variation 
 attributable to cluster $g$. 
 
-The effective number of clusters $G_{\beta}^{*}(0)$ represents the number of equally 
+To assess the extent of cluster heterogeneity, \citet{carter_schnepel_steigerwald_2017}
+ introduce the concept of the effective number of clusters. The effective number of clusters $G_{\beta}^{*}(0)$ represents the number of equally 
 informative clusters and is calculated as:
 \begin{equation}
     G_{\beta}^{*}(0) =
@@ -511,7 +513,9 @@ in bootstrap p-values consistent with simulation variability.
 For each outcome, we first estimate the original OLS specification with heteroskedasticity-robust standard errors
 and use the standard normal distribution to obtain the p-value. We then compute CV$_1$ and CV$_3$ 
 t-statistics and p-values using Student's $t$ distribution under different one-way clustering levels. 
-We also compute the wild cluster restricted bootstrap p-values. Lastly, we compute CV$_1$ 
+We also compute the wild cluster restricted bootstrap p-values
+using the Stata package \texttt{boottest} developed by
+\citet{roodman_et_al_2019}. Lastly, we compute CV$_1$ 
 t-statistics, analytical p-values, and WCR bootstrap p-values under two-way clustering. 
 
 We follow \citet{mackinnon_nielsen_webb_2023}'s choice of bootstrap weights, using Webb weights when 
@@ -553,12 +557,15 @@ of being enrolled in school. Depending on the clustering level, the variance est
 distribution, conclusions regarding the statistical significance of a coefficient may change. 
 
 \textbf{Clustering level.}
-We considering the same clustering levels as \citet{mackinnon_nielsen_webb_2023}.
+We consider the same clustering levels as \citet{mackinnon_nielsen_webb_2023}.
+Since the minimum wage varies at the state-year level while outcomes 
+are measured at the individual level, ignoring within-cluster dependence 
+may lead to underestimated standard errors \citep{moulton_1990}.
 State-year clustering accounts for dependence among individuals exposed to the same
 minimum wage and common state-year shocks. State clustering additionally allows
 for dependence across years within states, while region clustering allows for 
 dependence across states within the same region. Two-way clustering allows for
- dependence along both the regional and  temporal dimensions. 
+ dependence along both the geographical and temporal dimensions. 
 
 All estimates are statistically significant when no clustering is used. In this application, moving to 
 coarser one-way clustering levels generally reduces statistical significance. Reporting p-values across 
