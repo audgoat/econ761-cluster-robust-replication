@@ -467,21 +467,65 @@ and bootstrap clustering dimensions used for each specification.
 
 \subsection{Clustering diagnostics and finite-sample reliability}
 \label{sec:cluster-diagnostics}
-% Explain why a large number of observations or clusters does not
-% necessarily guarantee reliable cluster-robust inference.
 
-% Score-variance tests:
-% Explain how these tests compare finer and coarser clustering levels
-% to assess whether additional dependence matters for inference.
-% This motivates Table 2.
+As discussed in \Cref{sec:clustered-model}, cluster-robust inference relies on
+assumptions regarding the dependence structure of the scores, as this determines 
+which covariance terms enter the meat of the sandwich covariance matrix. 
+Different clustering levels allow for different sources of dependence between observations. 
+Clustering at too fine a level may fail to account for relevant sources of dependence,
+ which can potentially underestimate standard errors. 
+However, clustering at a coarser level typically reduces the number of clusters, 
+which can make finite-sample inference more challenging. 
 
-% Cluster heterogeneity:
-% Explain why differences in cluster sizes and leverage matter.
-% Introduce partial leverage and its coefficient-specific interpretation.
-% Introduce the effective number of clusters, G_beta^*(0).
-% Explain why having few effective clusters raises concerns about
-% variance estimation and the reference distribution.
-% This motivates Table 3 and the use of jackknife and bootstrap methods.
+Cluster-robust inference relies on the law of large numbers for consistent estimation
+of the meat of the sandwich covariance matrix and on the central limit 
+theorem to justify the asymptotic reference distribution. 
+
+However, the actual number of clusters may not be sufficient to assess the 
+reliability of inference. Clusters may differ in terms of their number of observations, 
+contribution to identifying variation, and influence on the estimated coefficients. 
+When only a few clusters contribute to the estimation of a coefficient, the asymptotic
+approximation may be compromised.
+
+We can measure the contribution of each cluster $g$ to the total identifying variation
+for the coefficient of interest $\beta$:
+\begin{equation}
+    L_{g\beta} =
+    \frac{\tilde{x}_{g\beta}'\tilde{x}_{g\beta}}
+         {\tilde{x}_{\beta}'\tilde{x}_{\beta}},
+    \label{eq:partial_leverage}
+\end{equation}
+
+
+where $\tilde{x}_{\beta}$ is the vector of residuals obtained by
+regressing the minimum-wage variable on all other regressors, and
+$\tilde{x}_{g\beta}$ is the corresponding subvector for cluster $g$.
+
+
+Partial leverage therefore measures the proportion of identifying variation 
+attributable to cluster $g$. 
+
+The effective number of clusters $G_{\beta}^{*}(0)$ represents the number of equally 
+informative clusters and is calculated as:
+\begin{equation}
+    G_{\beta}^{*}(0) =
+    \frac{1}{\sum_{g=1}^{G} L_{g\beta}^{2}},
+    \label{eq:effective_clusters}
+\end{equation}
+
+where the argument $0$ refers to zero intra-cluster correlation
+in the benchmark model used to compute this diagnostic.
+
+
+When all clusters have the same partial leverage, the effective number of clusters
+is equal to the actual number of clusters. As partial leverage becomes more concentrated in a few clusters,
+the effective number of clusters decreases. 
+
+A small effective number of clusters may therefore raise concerns 
+about the reliability of both variance estimation and the reference 
+distribution, motivating the use of alternative inference procedures 
+such as the cluster jackknife and the wild cluster bootstrap.
+
 % ============================================================
 % SECTION 3: Replication
 % ============================================================
@@ -718,41 +762,7 @@ with few clusters.
 A table of this kind should routinely be reported to assess whether results may overly 
 rely on a few clusters. 
 
-To compute the effective number of clusters, we first measure the contribution of
-each cluster $g$ to the total identifying variation:
-\begin{equation}
-    L_{g\beta} =
-    \frac{\tilde{x}_{g\beta}'\tilde{x}_{g\beta}}
-         {\tilde{x}_{\beta}'\tilde{x}_{\beta}},
-    \label{eq:partial_leverage}
-\end{equation}
-
-
-where $\tilde{x}_{\beta}$ is the vector of residuals obtained by
-regressing the minimum-wage variable on all other regressors, and
-$\tilde{x}_{g\beta}$ is the corresponding subvector for cluster $g$.
-
-
-Partial leverage therefore measures the proportion of identifying variation 
-attributable to cluster $g$. 
-
-The effective number of clusters $G_{\beta}^{*}(0)$ represents the number of equally 
-informative clusters and is calculated as:
-\begin{equation}
-    G_{\beta}^{*}(0) =
-    \frac{1}{\sum_{g=1}^{G} L_{g\beta}^{2}},
-    \label{eq:effective_clusters}
-\end{equation}
-
-where the argument $0$ refers to zero intra-cluster correlation
-in the benchmark model used to compute this diagnostic.
-
-
-When all clusters have the same partial leverage, the effective number of clusters
-is equal to the actual number of clusters. As partial leverage becomes more concentrated in a few clusters,
-the effective number of clusters decreases. 
-
-Since we rely on the law of large numbers to estimate the meat of the sandwich
+As discussed in \Cref{sec:cluster-diagnostics}, since we rely on the law of large numbers to estimate the meat of the sandwich
 covariance estimator, the sum of the empirical score outer products may provide a poor 
 approximation of its population counterpart when there are few effective clusters. A small
 effective number of clusters also raises concerns about the central limit theorem and, 
