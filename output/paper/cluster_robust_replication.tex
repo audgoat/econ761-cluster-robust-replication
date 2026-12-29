@@ -112,9 +112,6 @@ The evidence for hours worked is sensitive to the clustering structure and infer
 \section{Theoretical Framework}
 \label{sec:theory}
 
-This section sets out the regression framework and inference procedures used
-in the replication. The distinction between estimating a coefficient and
-estimating its uncertainty is central to the comparisons below.
 
 \subsection{Linear regression with clustered disturbances}
 \label{sec:clustered-model}
@@ -130,19 +127,15 @@ regression model, following \citet{mackinnon_nielsen_webb_2023}:
 where $y$ is an $N \times 1$ vector of outcomes, $X$ is an 
 $N \times k$ matrix of regressors with full column rank, 
 $\theta$ is the vector of coefficients, and $u$ is the vector 
-of disturbances. The OLS estimator is
+of disturbances. 
 
+The OLS estimator and the corresponding residuals are given by
 \begin{equation}
     \widehat{\theta} = (X^\top X)^{-1}X^\top y,
+    \qquad
+    \widehat{u} = y-X\widehat{\theta}.
     \label{eq:ols_estimator}
 \end{equation}
-
-and the residuals are 
-\begin{equation}
-    \widehat{u} = y-X\widehat{\theta}.
-    \label{eq:ols_residuals}
-\end{equation}
-
 
 If we partition the sample into $G$ disjoint clusters, we can allow 
 heteroskedasticity and 
@@ -193,13 +186,9 @@ where
 The bread determines how sensitive the coefficient estimates are to the scores 
 and depends solely on the regressors. 
 The meat represents the sum of the covariance matrices of 
-the cluster scores. For a given regression specification and 
-estimation sample, the bread remains unchanged across the 
-variance estimators considered in this paper.  The dependence structure matters because 
+the cluster scores. The dependence structure matters because 
 it determines which covariance terms enter the meat. Misspecifying this structure 
 may therefore lead to incorrect estimates of the variance of the OLS estimator.
-Under the assumption of independence across clusters, the 
-covariances between the true scores of different clusters are zero.
 
 However, the true disturbances are unobserved. Consequently, the true scores 
 and their covariance matrix are unknown. We therefore need to construct empirical
@@ -217,8 +206,8 @@ scores to estimate the covariance matrix of the OLS estimator.
 \subsection{Variance Estimators}
 \label{sec:variance_estimators}
 
-Since the true covariance matrix is unknown, we rely on variance estimators. 
-In this section, we introduce three different variance estimators, following \citet{mackinnon_nielsen_webb_2023}.
+Following \citet{mackinnon_nielsen_webb_2023}, we consider three 
+variance estimators: HC$_1$, CV$_1$, and CV$_3$.
 
 \textbf{Heteroskedasticity-robust inference (HC$_1$).}
 We first consider  HC$_1$, for which the scores are computed at the 
@@ -263,11 +252,8 @@ estimator, CV$_1$:
     \label{eq:cv1}
 \end{equation}
 
-where the empirical scores are 
-\begin{equation}
-    \widehat{s}_g = X_g^\top \widehat{u}_g.
-    \label{eq:empirical_score}
-\end{equation}
+where the empirical cluster scores are defined in 
+\Cref{eq:empirical_score}.
 
 We aggregate the individual scores within clusters before computing their 
 outer products. This allows us to account for within-cluster 
@@ -340,11 +326,7 @@ We can also express CV$_3$ using its jackknife representation:
 \end{equation}
 
 where $\widehat{\theta}^{(g)}$ denotes the OLS coefficient 
-estimates obtained after omitting cluster $g$.
-
-We re-estimate the regression while omitting one cluster at a time.
-This procedure measures how sensitive the coefficient estimates 
-are to the omission of individual clusters. Greater sensitivity 
+estimates obtained after omitting cluster $g$. Greater sensitivity
 indicates greater estimated uncertainty. The jackknife representation 
 provides the foundation for our first extension, presented in 
 \Cref{sec:extension-cv3max}.
@@ -410,13 +392,12 @@ and bootstrap clustering dimensions used for each specification.
 \subsection{Clustering diagnostics and finite-sample reliability}
 \label{sec:cluster-diagnostics}
 
-As discussed in \Cref{sec:clustered-model}, cluster-robust inference relies on
-assumptions regarding the dependence structure of the scores, as this determines 
+As discussed in \Cref{sec:clustered-model}, the choice of clustering 
+structure determines 
 which covariance terms enter the meat of the sandwich covariance matrix. 
-Different clustering levels allow for different sources of dependence between observations. 
 Clustering at too fine a level may fail to account for relevant sources of dependence,
  which can potentially underestimate standard errors. 
-However, clustering at a coarser level typically reduces the number of clusters, 
+However, clustering at a coarser level reduces the number of clusters, 
 which can make finite-sample inference more challenging. 
 
 Cluster-robust inference relies on the law of large numbers for consistent estimation
@@ -475,8 +456,6 @@ such as the cluster jackknife and the wild cluster bootstrap.
 \section{Replication}
 \label{sec:replication}
 
-4-5pages
-
 
 % ---------- Empirical specification ----------
 
@@ -526,9 +505,8 @@ original datasets provided in the replication package.
 
 \Cref{tab:table1} reports the replicated minimum-wage coefficients and inference
 results for hours worked, employment, and school enrollment. There are no major discrepancies between 
-our replication and the results of \citet{mackinnon_nielsen_webb_2023}. The only discrepancies concern 
-some of the wild cluster restricted (WCR) bootstrap p-values, which are subject to simulation variability 
-when the boostrap draws are not fully enumerated. 
+our replication and the results of \citet{mackinnon_nielsen_webb_2023}, with minor differences
+in bootstrap p-values consistent with simulation variability.  
 
 For each outcome, we first estimate the original OLS specification with heteroskedasticity-robust standard errors
 and use the standard normal distribution to obtain the p-value. We then compute CV$_1$ and CV$_3$ 
@@ -575,17 +553,12 @@ of being enrolled in school. Depending on the clustering level, the variance est
 distribution, conclusions regarding the statistical significance of a coefficient may change. 
 
 \textbf{Clustering level.}
-We are considering six different clustering level: none, state-year, state, region, state \& year, and 
-region \& year. 
-Since every individual within the same state and year faces the same minimum wage, and may be exposed to 
-common economic shocks, it is natural to
-considering clustering at the state-year level. Moreover, since minimum wages are persistent across years
-and state-specific shocks may also persist over time, clustering 
-at the state level is sensible to allow for scores to be correlated across years within a state. Clustering 
-at the region allows for shocks to be correlated states within the same region. Lastly, two-way clustering by
-state and year allows for dependence both across years within states and across states within years. 
-Similarly, two-way clustering by region and year allows for dependence along both the regional and 
-temporal dimensions. 
+We considering the same clustering levels as \citet{mackinnon_nielsen_webb_2023}.
+State-year clustering accounts for dependence among individuals exposed to the same
+minimum wage and common state-year shocks. State clustering additionally allows
+for dependence across years within states, while region clustering allows for 
+dependence across states within the same region. Two-way clustering allows for
+ dependence along both the regional and  temporal dimensions. 
 
 All estimates are statistically significant when no clustering is used. In this application, moving to 
 coarser one-way clustering levels generally reduces statistical significance. Reporting p-values across 
@@ -704,15 +677,6 @@ with few clusters.
 A table of this kind should routinely be reported to assess whether results may overly 
 rely on a few clusters. 
 
-As discussed in \Cref{sec:cluster-diagnostics}, since we rely on the law of large numbers to estimate the meat of the sandwich
-covariance estimator, the sum of the empirical score outer products may provide a poor 
-approximation of its population counterpart when there are few effective clusters. A small
-effective number of clusters also raises concerns about the central limit theorem and, 
-consequently, the choice of the reference distribution. In other words, the distribution of the estimator 
-may be driven disproportionately by the shocks experienced in a few dominant clusters. 
-
-
-
 \begin{table}[H]
   \centering
   \caption{Summary statistics for cluster heterogeneity}
@@ -741,11 +705,14 @@ may be driven disproportionately by the shocks experienced in a few dominant clu
 \end{table}
 
 
-\Cref{tab:table3} shows that when clustering at the state level,
+When clustering at the state level,
 the effective number of clusters is only 16.2 for hours worked and 13.1 for
-employment and student status, compared to 51 actual clusters. 
-A small effective number of clusters motivates the use of CV$_3$ for variance estimation
-and bootstrap-based inference. 
+employment and student status, compared to 51 actual clusters. Moreover, even though
+the cluster size is homogeneous when clustering by year, the effective number 
+of clusters is less than half the actual number. 
+These findings suggest that cluster size and 
+the nominal number of clusters alone are insufficient to assess 
+the reliability of inference.
 
 % ============================================================
 % SECTION 4: Extensions
@@ -775,25 +742,14 @@ final estimates.
 \Cref{tab:table1} shows that inference is sensitive to the 
 clustering level and the choice of the variance estimator. Moreover,
 \Cref{tab:table3} shows that the effective number of clusters is 
-relatively small for many of the clustering dimensions. 
+relatively small for many of the clustering dimensions. These findings 
+motivate combining two-way clustering with the leverage adjustment 
+provided by the cluster jackknife.
 
-As discussed in \Cref{sec:variance_estimators}, there are two plausible sources of 
-dependence in the minimum wage application: within states and within years. 
-Two-way clustering allows for both sources of dependence. In addition, even if 
-we correctly specify the clustering level, we may still face problems
-with the variance estimator itself. As discussed in \Cref{sec:variance_estimators}, 
-CV$_1$ relies on OLS residuals to estimate the variance
-of the scores. A small effective number of clusters indicates that identifying variation
-is concentred in a few clusters. High-leverage clusters may
-greatly influence the regression line, such that it moves towards these
-clusters, potentially making their residuals artificially small and leading to
-downward-biased variance estimates. CV$_3$ addresses this
-problem by adjusting the residuals for leverage when computing the scores. 
 
-In a subsequent paper, \citet{mackinnon_nielsen_webb_2024} propose 
-an approach that combines two-way clustering with jackknife inference. 
-Our first extension examines whether the conclusions of the minimum-wage
-application change with this approach. We consider two clustering specifications:
+Following \citet{mackinnon_nielsen_webb_2024}, our first extension examines whether the conclusions of the minimum-wage
+application change when conventional two-way cluster-robust inference is replaced
+by two-way cluster-jackknife inference. We consider two clustering specifications:
 state \& year, and region \& year.
 
 As discussed in \Cref{sec:two-way-theory}, the conventional
@@ -813,11 +769,7 @@ way as \Cref{eq:twoway_cv1} but replaces each component with its CV$_3$ counterp
 \end{equation}
 
 where $\widehat{V}_J^{JK}$ denotes the jackknife covariance matrix 
-estimator for clustering dimension $J \in \{G,H,I\}$. The jackknife 
-estimates the variance by examining how the coefficient estimates 
-change when one cluster is omitted at a time. This procedure is 
-performed separately for each clustering dimension and their 
-intersection.
+estimator for clustering dimension $J \in \{G,H,I\}$. 
 
 In finite samples, the intersection component may be large relative to the other two
 components, such that substracting it results in a very small or even negative variance
@@ -924,11 +876,7 @@ specifications, while we consistently fail to reject the null
 hypothesis for employment.
 
 
-Overall, the conclusion for student status is robust at the 5\% 
-significance level, and the coefficient for employment remains 
-statistically insignificant. The evidence of an association between 
-the minimum wage and hours worked is more sensitive to both the 
-clustering structure and the inference procedure. While these results illustrate 
+While these results illustrate 
 the sensitivity of inference to the 
 choice of variance estimator, this empirical comparison alone does 
 not establish which estimator provides the most reliable inference.
@@ -1089,22 +1037,17 @@ The positive enrollment association remains statistically significant across the
 
 \section{Conclusion}
 \label{sec:conclusion}
-0.5-1page
 \textcolor{red}{**Maria will work on the conclusion}
 
 Summarize the main findings, limitations, and lessons for empirical practice.
 
+
+
 \section*{Data and Code Availability}
 
-We could send here the git repo? 
 
-All replication code and tracked outputs are organized in the accompanying
-repository. Raw data are excluded from version control where required by the
-repository policy.
-\\
-\\
 The Stata code for the replication and both extensions, along with the
-generated tables, is available in the
+generated tables and instructions for reproducing the results, is available in the
 \href{https://github.com/audgoat/econ761-cluster-robust-replication}
 {accompanying GitHub repository}. \textcolor{red}{(NOTE LINK NOT WORKING AS PRIVATE FOR NOW)}
 
@@ -1120,41 +1063,5 @@ package for \citet{mackinnon_nielsen_webb_2023}. Download
 \bibliographystyle{apalike}
 \bibliography{references}
 
-\clearpage
-\appendix
-
-\section{Additional Results}
-\label{app:additional}
-
-Place supplementary tables, figures, and robustness checks here.
-
-\subsection{Example figure}
-
-The following block looks for
-\texttt{output/figures/example\_figure.pdf}. PDF is preferred for vector
-graphics; PNG also works after changing the extension.
-
-\begin{figure}[H]
-  \centering
-  \IfFileExists{\figdir/example_figure.pdf}{
-    \includegraphics[width=0.82\textwidth]{\figdir/example_figure.pdf}
-  }{
-    \fbox{\parbox[c][2.25in][c]{0.78\textwidth}{
-      \centering Figure placeholder\\
-      Save the final file as \texttt{output/figures/example\_figure.pdf}.
-    }}
-  }
-  \caption{Example replication figure}
-  \label{fig:example}
-\end{figure}
-
-Reference objects in the text with \verb|\cref{tab:example}| and
-\verb|\cref{fig:example}|; for example, \cref{tab:example,fig:example}.
-
-\section{Replication Log}
-\label{app:log}
-
-Record software versions, package versions, execution order, and any manual
-steps needed to reproduce the final output.
 
 \end{document}
