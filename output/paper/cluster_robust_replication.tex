@@ -410,13 +410,26 @@ provides the foundation for our first extension, presented in
 \subsection{Two-way clustering}
 \label{sec:two-way-theory}
 
-% Introduce the possibility of dependence along two clustering dimensions.
-% Explain the difference between clustering at the intersection
-% (e.g., state-year) and two-way clustering (e.g., state and year).
-% Introduce the conventional three-term two-way CV1 estimator.
-% Explain why the intersection component is subtracted (double counting).
-% Mention that the two-way cluster-jackknife estimator will be
-% introduced in the first extension.
+One-way clustering may be insufficient when there are multiple
+sources of dependence. Two-way clustering allows for dependence 
+between observations within clusters along two different dimensions
+simultaneously. The conventional two-way 
+cluster-robust variance estimator is defined as:
+
+\begin{equation}
+    \widehat{V}_1^{(3)} =
+    \widehat{V}_{1,G}
+    + \widehat{V}_{1,H}
+    - \widehat{V}_{1,I},
+    \label{eq:twoway_cv1}
+\end{equation}
+
+where $G$ and $H$ denote the two clustering dimensions, and $I$ denotes their
+intersection. Each component is computed using the one-way CV$_1$ estimator defined
+in \Cref{eq:cv1}, with its respective clustering dimension and finite-sample 
+correction factor. We substract the intersection component to avoid double counting
+the contribution of observations that belong to the same cluster in both dimensions. 
+
 
 \subsection{Hypothesis testing and bootstrap inference}
 \label{sec:testing}
@@ -831,26 +844,14 @@ Our first extension examines whether the conclusions of the minimum-wage
 application change with this approach. We consider two clustering specifications:
 state \& year, and region \& year.
 
-As discussed in \Cref{sec:variance_estimators}, the conventional
+As discussed in \Cref{sec:two-way-theory}, the conventional
 two-way cluster-robust variance estimator combines the covariance
 matrix estimates associated with each clustering dimension and 
 subtracts the covariance matrix estimate associated with their 
-intersection:
- 
-
-\begin{equation}
-    \widehat{V}_1^{(3)} =
-    \widehat{V}_{1,G}
-    + \widehat{V}_{1,H}
-    - \widehat{V}_{1,I},
-    \label{eq:twoway_cv1}
-\end{equation}
-
-where $G$ and $H$ denote the two clustering levels, and $I$ the 
-intersection. We substract the intersection component to avoid double counting. 
+intersection. 
 
 The two-way cluster jackknife variance estimator proceeds in the same
-way but replaces each component with its CV$_3$ counterpart: 
+way as \Cref{eq:twoway_cv1} but replaces each component with its CV$_3$ counterpart: 
 \begin{equation}
     \widehat{V}_3^{(3)} =
     \widehat{V}_G^{JK}
