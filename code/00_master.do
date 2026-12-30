@@ -59,20 +59,21 @@ global REP_B        99999
 set rng mt64
 set seed $REP_SEED
 
-* ============================================================
+* Extension settings
+global EXT_B ""
+global EXT_LOGIT_SAMPLE ""
+global EXT_LOGIT_CV3 1
+
 * Replication
-* Uncomment each call once its script is implemented
-* ============================================================
+run "$ORIGINAL/summclust.ado"
+do "$REPLICATION/01_table_1.do"
 
-*do "$REPLICATION/01_table_1.do"
-*do "$REPLICATION/02_table_2.do"
-*do "$REPLICATION/03_table_3.do"
+global REP_B 2
+do "$REPLICATION/02_table_2.do"
+global REP_B 99999
 
-* ============================================================
+do "$REPLICATION/03_table_3.do"
+
 * Extensions
-* Extension tables use their own numbering so additional replication
-* tables can be added without renaming the extension files.
-* ============================================================
-
-*do "$EXTENSIONS/01_extension_table_1.do"
-*do "$EXTENSIONS/02_extension_table_2.do"
+do "$EXTENSIONS/01_extension_table_1.do"
+do "$EXTENSIONS/02_extension_table_2.do"
