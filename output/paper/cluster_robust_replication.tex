@@ -900,58 +900,6 @@ not establish which estimator provides the most reliable inference.
 \subsection{Logit robustness check for binary outcomes}
 \label{sec:extension-logit}
 
-% \textcolor{red}{**Maria will edit further}
-
-The second extension examines whether the minimum-wage results for teenage
-employment and school enrollment are sensitive to the choice of probability
-model. The original application in \citet{mackinnon_nielsen_webb_2023}
-estimates a linear probability model (LPM) by ordinary least squares for
-each outcome. For each comparison, the LPM and logit are fit on the same
-observations, with the original controls for race and sex and fixed effects
-for education, age, year, and state.
-
-Let \(y_i\) indicate employment or school enrollment, \(\mathrm{MW}_i\)
-denote the minimum wage, and \(\boldsymbol{x}_i\) collect the controls and
-fixed effects. The logit model specifies
-\[
-    \Pr(y_i=1 \mid \mathrm{MW}_i,\boldsymbol{x}_i)
-    =
-    \Lambda\!\left(
-        \alpha + \beta_{\mathrm{MW}}\mathrm{MW}_i
-        + \boldsymbol{x}_i^\top\boldsymbol{\gamma}
-    \right),
-    \qquad
-    \Lambda(z)=\frac{\exp(z)}{1+\exp(z)}.
-\]
-The LPM coefficient gives a constant slope for the fitted probability.
-In the logit model, \(\beta_{\mathrm{MW}}\) gives the change in log-odds
-per dollar, and the probability slope depends on the fitted probability
-\citep{hellevik_2009}. In the logit model, \(\beta_{\mathrm{MW}}\) gives the change in log-odds
-per dollar, and the probability slope depends on the fitted probability.
-The average marginal effect (AME) puts the logit estimate on the same
-probability scale as the LPM coefficient. It averages the slope across observations at their observed covariate
-values \citep{williams_2012}.
-\[
-    \widehat{\mathrm{AME}}_{\mathrm{MW}}
-    =
-    \frac{1}{N}\sum_{i=1}^{N}
-    \widehat{\beta}_{\mathrm{MW}}\,\widehat p_i(1-\widehat p_i),
-\]
-where \(\widehat p_i\) is the fitted probability for observation \(i\).
-Both estimates are multiplied by 100 for reporting in percentage points
-per dollar.
-
-Following \citet{mackinnon_nielsen_webb_2025}, the logit analysis compares
-the conventional cluster-robust estimator \(\mathrm{CV}_1\), the exact
-cluster jackknife \(\mathrm{CV}_3\), and its linearized approximation
-\(\mathrm{CV}_{3L}\). The exact jackknife refits logit after dropping each
-cluster in turn. The linearized version approximates the resulting
-coefficient changes using scores and curvature evaluated at the
-full-sample fit. Two restricted wild cluster bootstrap procedures are
-also considered. WCLR-C applies random weights to the cluster scores
-from the fit under the null, while WCLR-S adjusts those scores before
-weighting. Each procedure is applied separately with one-way clustering
-by state and by region.
 
 % ---------- Extension 2: Full-sample results table ----------
 
