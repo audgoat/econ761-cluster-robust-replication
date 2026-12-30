@@ -8,7 +8,6 @@
 *.log
 *.smcl
 *.tmp
-__*.dta
 *.stswp
 
 # Temporary outputs
@@ -37,14 +36,36 @@ MacKinnon_Nielsen_Webb_2023_Cluster_Robust_Inference.pdf
 .env
 .env.*
 !.env.example
+.envrc
+.venv/
+venv/
 credentials.json
-private.pem
-private.key
+credentials.*.json
+credentials.yml
+credentials.yaml
+secrets.json
+secrets.*.json
+secrets.yml
+secrets.yaml
+*.pem
+*.key
+*.p12
+*.pfx
 id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
 
 # Editor and Office temporary files
 *.swp
+*.swo
+*.swn
+*.bak
+*~
+.#*
+\#*\#
 ~$*
+.~lock.*#
 
 # Stata datasets
 *.dta

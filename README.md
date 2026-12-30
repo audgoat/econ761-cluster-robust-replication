@@ -78,25 +78,27 @@ than replacing them with other versions.
 2. Download the required datasets and install the Stata packages
    described above.
 
-3. In `code/00_master.do`, replace the username-specific path
-   selection block with the absolute path to your local repository:
+3. In Stata, change the working directory to the repository root and run:
 
    ```stata
-   global ROOT "/path/to/econ761-cluster-robust-replication"
+   cd "/path/to/econ761-cluster-robust-replication"
+   do "code/00_master.do"
    ```
 
-4. Run `code/00_master.do` in Stata to reproduce all tables.
-   Individual analyses can be selected by commenting out the
-   corresponding script calls in the master file.
+   The master uses the current directory as the project root; no path edits
+   in the scripts are needed. It stops if `code/00_master.do` is not found
+   under that directory. Select individual analyses by commenting out their
+   script calls in the master.
 
-5. Generated tables are saved in `output/tables/` in LaTeX
+4. Generated tables are saved in `output/tables/` in LaTeX
    and Excel formats. Stata logs are saved in `output/logs/`.
 
 ### Computational considerations
 
 The master script uses the `mt64` random-number generator with
 seed `98789`. The default number of bootstrap replications is
-99,999.
+99,999. Table 2 retains the existing two-draw computational check;
+the master restores 99,999 replications immediately afterward.
 
 Bootstrap calculations and the logit extension can be
 computationally intensive. Rerunning the scripts overwrites

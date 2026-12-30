@@ -108,12 +108,17 @@ considers clustering by state and year and by region and year. For each
 specification, the analysis reports the conventional two-way variance
 estimate, the three-term jackknife variance estimate, and a version that
 takes the maximum of the three-term jackknife variance and the two
-one-way jackknife variances.In this application, the jackknife produces larger standard errors, although the analytical tests reach the same conclusions at the \(5\%\) level. A larger difference is seen when comparing analytical and bootstrap inference for hours worked. Under state-and-year clustering, the max jackknife gives an analytical \(P\)-value of \(0.0437\), while the original wild cluster restricted bootstrap gives \(0.1281\). Inference for hours therefore remains sensitive to the choice of procedure.
+one-way jackknife variances. In this application, the jackknife produces larger standard errors, although the analytical tests reach the same conclusions at the \(5\%\) level. A larger difference is seen when comparing analytical and bootstrap inference for hours worked. Under state-and-year clustering, the max jackknife gives an analytical \(P\)-value of \(0.0437\), while the original wild cluster restricted bootstrap gives \(0.1281\). Inference for hours therefore remains sensitive to the choice of procedure.
 
 
 The second extension looks at the implications of using a logit model in place of a linear probability model (LPM). For the binary outcomes (school enrollment and employment),  both models use the same observations, include
 the same controls, and account for the same fixed effects. The LPM coefficient and the logit average marginal effect are both reported in percentage points per dollar of minimum wage. For school enrollment, the LPM estimate and the logit average marginal effect are \(0.221\) and \(0.217\), respectively. The standard errors are also similar when clustering by state. Applying the logit inference methods from \citet{mackinnon_nielsen_webb_2025} leads to the same conclusions as the LPM under both state and region clustering. The estimated association with school enrollment is positive and statistically significant, while the employment estimates remain imprecise.
 
+The remainder of the paper is organized as follows. \Cref{sec:theory} introduces 
+the theoretical framework and inference procedures. \Cref{sec:replication} presents 
+the replication of the original empirical results, while \Cref{sec:extensions} 
+introduces our two methodological extensions. \Cref{sec:discussion} discusses the 
+main findings, and \Cref{sec:conclusion} concludes.
 
 % ============================================================
 % SECTION 2: Theoretical Framework
@@ -303,17 +308,17 @@ where the modified empirical scores are
     \label{eq:adjusted_score}
 \end{equation}
 
-and 
+
+and
 \begin{equation}
     M_{gg} =
     I_{N_g} -
-    X_g(X^\top X)^{-1}X_g^\top.
+    X_g(X^\top X)^{-1}X_g^\top,
     \label{eq:leverage_adjustment}
 \end{equation}
 
-
-where $I_{N_g}$ is the identity matrix of dimension $N_g$, 
-the number of observations in cluster $g$.
+with $I_{N_g}$ denoting the $N_g \times N_g$ identity matrix,
+where $N_g$ is the number of observations in cluster $g$.
 
 The transformation $M_{gg}^{-1}$ adjusts the residuals for 
 cluster leverage, aiming to provide a better approximation of 

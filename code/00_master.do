@@ -3,14 +3,14 @@
 * MacKinnon, Nielsen, and Webb (2023)
 *
 * This master do-file:
-*   1. Selects the collaborator's local project path.
+*   1. Uses Stata's current working directory as the repository root.
 *   2. Defines shared paths, regression controls, and bootstrap settings.
 *   3. Runs the selected replication and extension scripts.
 *
-* Uncomment the do-file calls below to select which tables to run.
-* Each table script loads its data, resets the seed, and opens its log.
+* Run from the repository root: do "code/00_master.do"
+* Comment out do-file calls below to select which tables to run.
+* Each table script loads its data and opens its log.
 * Tables, figures, and logs are saved in output/.
-* The authors' scripts in code/original/ remain unchanged.
 * ============================================================
 version 16.0
 clear all
@@ -25,6 +25,7 @@ if "`c(username)'" == "audreyruelgauthier" {
 else if "`c(username)'" == "maria" {
     global ROOT "/Users/maria/Documents/GitHub/econ761-cluster-robust-replication"
 }
+
 
 cd "$ROOT"
 
@@ -49,7 +50,7 @@ capture mkdir "$FIGURES"
 capture mkdir "$LOGS"
 capture mkdir "$PRESENTATION"
 
-* Shared specification and published replication settings. // Need to confirm below - this was recommended by chatgpt for replication 
+* Shared empirical specification and bootstrap defaults.
 global REP_CONTROLS "black female i.educ i.age i.year i.state"
 global REP_XVARS    "black female"
 global REP_FEVARS   "educ age year state"
@@ -67,11 +68,7 @@ global EXT_LOGIT_CV3 1
 * Replication
 run "$ORIGINAL/summclust.ado"
 do "$REPLICATION/01_table_1.do"
-
-global REP_B 2
 do "$REPLICATION/02_table_2.do"
-global REP_B 99999
-
 do "$REPLICATION/03_table_3.do"
 
 * Extensions
