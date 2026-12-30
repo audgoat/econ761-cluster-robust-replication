@@ -84,11 +84,11 @@ results, and report the findings from our extensions.
 % % and summarize the main replication and extension findings. The target article
 % % is \citet{mackinnon_nielsen_webb_2023}.
 
-In empirical settings, it is common to see certain divisions and subgroups of the data exposed to common shocks. These common shocks can often lead to correlation among the groups regression scores. Conventional OLS inference that treats these scores as independent can lead to smaller standard errors, causing researchers to overstate statistical significance Cluster-robust inference can account for the dependence that arises when observations in the same cluster experience common shocks. The choice of inference method depends on the application, including how the clusters are defined and how much they differ in size and influence on the estimates.
+In empirical settings, it is common to see certain divisions and subgroups of the data exposed to common shocks. These common shocks can often lead to correlation among regression scores within a group. Conventional OLS inference that treats these scores as independent can lead to smaller standard errors, causing researchers to overstate statistical significance Cluster-robust inference can account for the dependence that arises when observations in the same cluster experience common shocks. The choice of inference method depends on the application, including how the clusters are defined and how much they differ in size and influence on the estimates.
 
-\citet{mackinnon_nielsen_webb_2023} illustrate this problem by using a minimum wage application. Minimum wage varies from state to state and from year to year, while certain labour market outcomes are measured for teenagers. Teenagers in the same state may face similar employment conditions, and these conditions may persist across years. As a result, regression scores may be correlated within a state across years, and the choice of clustering level can affect the estimated uncertainty. Their paper goes through the different inference methods and clustering levels that may be used. Building on that analysis, this paper asks how the evidence linking the minimum wage to weekly hours worked, employment, and school enrollment changes with the choice of clustering level, inference method, and model for the binary outcomes.
+\citet{mackinnon_nielsen_webb_2023} illustrate this problem using a minimum-wage application. Minimum wage varies from state to state and from year to year, while certain labour market outcomes are measured for teenagers. Teenagers in the same state may face similar employment conditions, and these conditions may persist across years. As a result, regression scores may be correlated within a state across years, and the choice of clustering level can affect the estimated uncertainty. Their paper goes through the different inference methods and clustering levels that may be used. Building on that analysis, this paper asks how the evidence linking the minimum wage to weekly hours worked, employment, and school enrollment changes with the choice of clustering level, inference method, and model for the binary outcomes.
 
-The replication uses American Community Survey data from 2005 to 2019. The analysis accounts for state and year fixed effects. However, the remaining regression disturbances can still be related across years within a state, therefore clustering can still matter for inference. The benefit of this application is that different clustering levels and inference methods can be compared while holding the regression model, sample, and coefficient estimates fixed. This shows which conclusions remain the same and which depend on the approach used.
+The replication uses American Community Survey data from 2005 to 2019. The analysis accounts for state and year fixed effects. However, the remaining regression disturbances can still be related across years within a state, so clustering can still matter for inference. The benefit of this application is that different clustering levels and inference methods can be compared while holding the regression model, sample, and coefficient estimates fixed. This shows which conclusions remain the same and which depend on the approach used.
 
 The replicated coefficients match those reported in the original paper by
 \citet{mackinnon_nielsen_webb_2023}. The estimates show that a higher minimum wage is associated with fewer weekly hours worked among employed teenagers, a lower probability of employment, and a higher probability of school enrollment. The associated \(P\)-values differ across clustering levels and inference methods. This difference is particularly noticeable for the employment results. The analytical \(\mathrm{CV}_1\) \(P\)-value rises from \(0.0082\) with state-year clustering to \(0.1775\) with state clustering. For hours, the corresponding \(P\)-value rises from \(0.0170\) with state clustering to \(0.0548\) with region clustering. The school enrollment coefficient remains statistically significant at the \(5\%\) level under state and region clustering using the reported analytical and wild cluster bootstrap tests.
@@ -100,7 +100,7 @@ clustering as a baseline. Employment is the only outcome for which the
 state-versus-region comparison rejects state clustering at the \(5\%\)
 level.The bootstrap comparisons use \(99{,}999\) draws, with the null set to the finer clustering level. The bootstrap tests reach the same conclusions as the asymptotic tests in the sequential comparisons. At the \(5\%\) level, both support state-level clustering for hours worked and school enrollment and reject state clustering in favor of region clustering for employment. At the state level, the replication confirms the authors' finding that clusters contribute unevenly to the estimation of the minimum-wage coefficient in the hours regression, yielding an effective cluster count of \(16.2\).
 
-To extend these findings, the first extension looks at the implications of applying a two-way cluster jackknife to the original OLS models. The second extension assesses whether using a nonlinear model such as logit changes the estimated probability effects or the resulting inference for employment and school enrollment.
+% To extend these findings, the first extension looks at the implications of applying a two-way cluster jackknife to the original OLS models. The second extension assesses whether using a nonlinear model such as logit changes the estimated probability effects or the resulting inference for employment and school enrollment.
 
 The first extension applies a two-way cluster jackknife to the original
 OLS models, following \citet{mackinnon_nielsen_webb_2024}. The analysis
@@ -111,21 +111,8 @@ takes the maximum of the three-term jackknife variance and the two
 one-way jackknife variances.In this application, the jackknife produces larger standard errors, although the analytical tests reach the same conclusions at the \(5\%\) level. A larger difference is seen when comparing analytical and bootstrap inference for hours worked. Under state-and-year clustering, the max jackknife gives an analytical \(P\)-value of \(0.0437\), while the original wild cluster restricted bootstrap gives \(0.1281\). Inference for hours therefore remains sensitive to the choice of procedure.
 
 
-The second extension looks at the implications of using a logit model in place of a linear probability model (LPM). For the binary outcomes (school enrollment and employment), both models use the same controls and account for the same fixed effects. The LPM coefficient and the logit average marginal effect are both reported in percentage points per dollar of minimum wage. For school enrollment, the LPM estimate and the logit average marginal effect are \(0.221\) and \(0.217\), respectively. The standard errors are also similar when clustering by state. Applying the logit inference methods from \citet{mackinnon_nielsen_webb_2025} leads to the same conclusions as the LPM under both state and region clustering. The estimated association with school enrollment is positive and statistically significant, while the employment estimates remain imprecise.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+The second extension looks at the implications of using a logit model in place of a linear probability model (LPM). For the binary outcomes (school enrollment and employment),  both models use the same observations, include
+the same controls, and account for the same fixed effects. The LPM coefficient and the logit average marginal effect are both reported in percentage points per dollar of minimum wage. For school enrollment, the LPM estimate and the logit average marginal effect are \(0.221\) and \(0.217\), respectively. The standard errors are also similar when clustering by state. Applying the logit inference methods from \citet{mackinnon_nielsen_webb_2025} leads to the same conclusions as the LPM under both state and region clustering. The estimated association with school enrollment is positive and statistically significant, while the employment estimates remain imprecise.
 
 
 % ============================================================
@@ -626,24 +613,41 @@ to assess the robustness of inference to the choice of reference distribution.
 
 \subsubsection{Score-variance tests for the level of clustering}
 \label{sec:score}
-\textcolor{red}{Maria - will edit further}
+% \textcolor{red}{Maria - will edit further}
 
-\Cref{tab:table2} reports score-variance tests for the appropriate level
-of clustering, following \citet{mackinnon_nielsen_webb_2023}. Each test
-compares two nested clustering levels. Under the null, the finer and
-coarser structures imply the same variance for the minimum-wage
-coefficient. The one-sided alternative is that the variance is larger
-under the coarser structure.
+\Cref{tab:table2} reports the score-variance tests used to check for
+the appropriate level at which to cluster, following
+\citet{mackinnon_nielsen_webb_2023}. Each test compares two different
+clustering levels. The null is that the finer and coarser levels imply
+the same variance for the coefficient. The alternative is that the
+variance is larger under the coarser level. If the null is rejected, the coarser level becomes the null in the next comparison. This continues until the test fails to reject the null, supporting the use of the finer level
+in that comparison.
 
-The test statistic, \(\widehat{\tau}\), divides the estimated difference
-between the coarse and fine score variances by the estimated standard
-error of that difference. For example, moving from state-year to state
-clustering adds cross-products between scores from different years
-within the same state. A large positive statistic indicates that these
-additional terms increase the estimated variance. The asymptotic
-\(P\)-value uses the upper tail of the standard normal distribution.
-The wild bootstrap instead estimates that tail probability from
-simulated samples generated under the finer clustering structure.
+
+The reported test statistic, \(\widehat{\tau}\), is calculated by dividing
+the difference between the estimated score variances at the coarser and
+finer clustering levels by the estimated standard error of that difference:
+\[
+\widehat{\tau}
+=
+\frac{\widehat{\sigma}_{\mathrm{coarse}}^{2}
+      - \widehat{\sigma}_{\mathrm{fine}}^{2}}
+     {\widehat{\mathrm{SE}}\!\left(
+        \widehat{\sigma}_{\mathrm{coarse}}^{2}
+        - \widehat{\sigma}_{\mathrm{fine}}^{2}
+      \right)}.
+\]
+
+For example, moving from state-year clustering to state clustering adds
+cross-products between scores from different years in the same state. A large positive value of \(\widehat{\tau}\) means that the additional cross-products increase the estimated variance by a large amount relative to the standard error of the difference.
+
+The reported asymptotic \(P\)-value comes from the upper tail of the
+standard normal distribution. It shows the probability, under the null
+hypothesis, of getting a test statistic at least as large as
+\(\widehat{\tau}\). The upper tail is used because this is a one-sided
+test of whether the variance is larger under the coarser clustering
+level. Similarly, the wild bootstrap estimates the same probability using draws generated under the finer clustering level.  In each draw, the estimated disturbances within the same finer cluster are multiplied by a common Rademacher weight, which takes the value \(+1\) or \(-1\) with equal probability. The test statistic is then recalculated. The bootstrap \(P\) -value is the proportion of draws in which the recalculated statistic is at least as large as the reported \(\widehat{\tau}\). 
+
 
 \begin{table}[H]
   \centering
@@ -658,48 +662,28 @@ simulated samples generated under the finer clustering structure.
       }{}
       \begin{tablenotes}[flushleft]
         \footnotesize
-        \item Notes: Replication of Table~2 in
-        \citet{mackinnon_nielsen_webb_2023}. The tests compare the null
-        clustering level shown first with the coarser alternative shown
-        second. There are 765 state-year clusters, 51 state clusters, and
-        9 region clusters. The test statistic \(\widehat{\tau}\) is
-        asymptotically distributed as \(N(0,1)\), and all \(P\) values are
-        for one-sided tests. The bootstrap \(P\) values generated by the
-        replication script use the number of replications specified by
-        \texttt{REP\_B} = 2 in the master do-file. The published bootstrap
-        results were calculated using a Fortran implementation with
-        \(B=99{,}999\). Values are displayed to four decimal places.
+        \item \textit{Notes.} Replication of Table~2 in
+        \citet{mackinnon_nielsen_webb_2023}. Each test uses the full estimation sample for the corresponding outcome. The finer clustering level shown first is the null, and the coarser level shown second is the alternative. There are 765 state-year clusters, 51 state clusters, and 9 region clusters. The test statistic \(\widehat{\tau}\) is asymptotically distributed as \(N(0,1)\) under the null, and all \(P\)-values are one-sided. The bootstrap \(P\)-values are calculated using \(B=99{,}999\) draws under the null. Values are displayed to four decimal places.
       \end{tablenotes}
     \end{threeparttable}
   \end{singlespace}
 \end{table}
 
-The sequential comparisons begin with no clustering against state-year
-clustering, followed by state-year against state clustering. Both
-comparisons reject the finer level at the \(5\%\) level for all three
-outcomes. For hours worked, the state-year versus state comparison
-yields \(\widehat{\tau}=2.2800\) and an asymptotic \(P\)-value of
-\(0.0113\). The corresponding \(P\)-value in the published wild
-bootstrap results is \(0.0227\). Both tests therefore give evidence
-that dependence across years within a state matters for inference
-on the hours coefficient.
+The tests start by comparing no clustering with the coarser state-year clustering level. Across both inference methods and all three outcomes, the finer level is rejected at the \(5\%\) level. The same is observed when state-year clustering is compared with the coarser state level. For example, when state-year clustering is compared with state clustering for hours worked, the test statistic is \(\widehat{\tau}=2.2800\) and the asymptotic \(P\)-value. is \(0.0113\). 
 
-The state-versus-region comparison yields different conclusions across
-outcomes. For hours worked and school enrollment, the asymptotic
-\(P\)-values are \(0.2496\) and \(0.6257\), respectively, so the
-sequential procedure stops at state clustering. For employment, the
-asymptotic \(P\)-value is \(0.0120\), and the published bootstrap
-\(P\)-value is \(0.0410\). Both provide evidence in favor of region
-clustering at the \(5\%\) level.
+When testing state clustering against region clustering, we can see that
+the conclusions differ across outcomes. For hours worked and school
+enrollment, the asymptotic \(P\)-values are \(0.2496\) and \(0.6257\),
+respectively, so we fail to reject the null and can stop at state-level
+clustering.  For employment, the state-versus-region comparison gives an asymptotic \(P\)-value of \(0.0120\) and a bootstrap \(P\)-value of \(0.0000\) in the replication, providing evidence in favor of region clustering over state clustering at the \(5\%\) level. Since region is the coarsest level considered here, this result applies only to the comparison with state clustering. If region clustering were tested against a coarser level and the test failed to reject the null of region clustering, the sequential procedure would stop at region clustering.
 
-Overall, the results support state clustering as a common baseline
-for this application, with region clustering as a relevant sensitivity
-check for employment. State clustering allows dependence across years
-within states and yields 51 clusters, compared with nine under region
-clustering. The choice therefore balances evidence of dependence across
-states within a region against the difficulty of conducting inference
-with few clusters.
 
+Overall, the results tend to support the use of state-level clustering
+for this model. Since the null that the difference in variances is zero
+was rejected for employment, including regional clustering as a
+sensitivity check for employment may be relevant. Beyond these tests,
+it is important to note that state-level clustering gives 51 clusters,
+while regional clustering gives provides nine. \citet{mackinnon_nielsen_webb_2023} argue that a smaller number of clusters introduces challenges for inference, so it may be reasonable to use state-level clustering even for employment.
 
 \subsubsection{Cluster heterogeneity and effective cluster counts}
 
