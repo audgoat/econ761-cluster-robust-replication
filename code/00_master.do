@@ -68,9 +68,7 @@ global EXT_LOGIT_CV3 1
 * Replication
 run "$ORIGINAL/summclust.ado"
 do "$REPLICATION/01_table_1.do"
-global REP_B 99
 do "$REPLICATION/02_table_2.do"
-global REP_B 99999
 do "$REPLICATION/03_table_3.do"
 
 * Extensions
