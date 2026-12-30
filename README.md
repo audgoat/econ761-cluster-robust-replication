@@ -91,6 +91,11 @@ than replacing them with other versions.
 4. Generated tables are saved in `output/tables/` in LaTeX
    and Excel formats. Stata logs are saved in `output/logs/`.
 
+The master uses seed `98789` and 99,999 bootstrap replications, except
+for Table 2, which uses 99 replications. It restores the 99,999 setting
+immediately after Table 2. The saved Table 2 output still records an earlier
+two-draw check; it has not been regenerated with the new setting.
+
 
 ## Script–table correspondence
 
