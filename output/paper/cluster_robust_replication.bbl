@@ -15,6 +15,11 @@ Carter, A.~V., Schnepel, K.~T., and Steigerwald, D.~G. (2017).
 \newblock Asymptotic behavior of a {$t$}-test robust to cluster heterogeneity.
 \newblock {\em Review of Economics and Statistics}, 99(4):698--709.
 
+\bibitem[Hellevik, 2009]{hellevik_2009}
+Hellevik, O. (2009).
+\newblock Linear versus logistic regression when the dependent variable is a dichotomy.
+\newblock {\em Quality \& Quantity}, 43(1):59--74.
+
 \bibitem[MacKinnon et~al., 2023a]{mackinnon_nielsen_webb_2023}
 MacKinnon, J.~G., Nielsen, M.~{\O}., and Webb, M.~D. (2023a).
 \newblock Cluster-robust inference: A guide to empirical practice.
@@ -54,5 +59,10 @@ Oehlert, G.~W. (1992).
 Roodman, D., MacKinnon, J.~G., Nielsen, M.~{\O}., and Webb, M.~D. (2019).
 \newblock Fast and wild: Bootstrap inference in stata using {boottest}.
 \newblock {\em The Stata Journal}, 19(1):4--60.
+
+\bibitem[Williams, 2012]{williams_2012}
+Williams, R. (2012).
+\newblock Using the {margins} command to estimate and interpret adjusted predictions and marginal effects.
+\newblock {\em The Stata Journal}, 12(2):308--331.
 
 \end{thebibliography}

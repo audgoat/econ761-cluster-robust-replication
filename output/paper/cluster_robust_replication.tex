@@ -899,6 +899,57 @@ not establish which estimator provides the most reliable inference.
 
 \subsection{Logit robustness check for binary outcomes}
 \label{sec:extension-logit}
+The second extension examines how the conclusions and coefficients
+change when the model changes. This applies to the binary outcomes
+evaluated (i.e., school enrollment and employment). The original
+application by \citet{mackinnon_nielsen_webb_2023} estimates a linear
+probability model (LPM) by OLS. Given that these are binary outcomes,
+one might think that a logit model is better suited. The extension
+compares the logit and LPM estimates, with both models using the
+original controls for race and sex and fixed effects for education,
+age, year, and state.
+ 
+
+Let \(y_i\) indicate employment or school enrollment, \(\mathrm{MW}_i\)
+denote the minimum wage, and \(\boldsymbol{x}_i\) represent the controls and
+fixed effects. The logit model specifies
+\[
+    \Pr(y_i=1 \mid \mathrm{MW}_i,\boldsymbol{x}_i)
+    =
+    \Lambda\!\left(
+        \alpha + \beta_{\mathrm{MW}}\mathrm{MW}_i
+        + \boldsymbol{x}_i^\top\boldsymbol{\gamma}
+    \right),
+    \qquad
+    \Lambda(z)=\frac{\exp(z)}{1+\exp(z)}.
+\]
+
+The LPM coefficient represents a constant slope for the fitted
+probability. In the logit model, the coefficient \(\beta_{\mathrm{MW}}\)
+represents the change in log-odds per dollar, and the probability slope
+depends on the fitted probability \citep{hellevik_2009}.
+Since the logit model gives a coefficient in log-odds, a direct
+comparison with the LPM coefficient requires a common scale. We use
+the average marginal effect (AME), which expresses the logit estimate
+in percentage points per dollar of minimum wage, putting it on the
+same scale as the LPM coefficient and making the two estimates
+directly comparable.
+
+The average marginal effect averages the slope across observations at their observed covariate
+values \citep{williams_2012}.
+\[
+    \widehat{\mathrm{AME}}_{\mathrm{MW}}
+    =
+    \frac{1}{N}\sum_{i=1}^{N}
+    \widehat{\beta}_{\mathrm{MW}}\,\widehat p_i(1-\widehat p_i),
+\]
+where \(\widehat p_i\) is the fitted probability for observation \(i\).
+Both estimates are multiplied by 100 for reporting in percentage points
+per dollar.
+
+Following \citet{mackinnon_nielsen_webb_2025}, the logit analysis compares the conventional cluster-robust estimator \(\mathrm{CV}_1\), the exact
+cluster jackknife \(\mathrm{CV}_3\), and its linearised approximation
+\(\mathrm{CV}_{3L}\). 
 
 
 % ---------- Extension 2: Full-sample results table ----------
