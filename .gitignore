@@ -1,29 +1,29 @@
-# Mac system files
+# macOS system files
 .DS_Store
 
-# Original datasets
-data/
+# Raw datasets
+/data/
 
 # Stata logs and temporary files
 *.log
 *.smcl
 *.tmp
 __*.dta
+*.stswp
 
-# Temporary output only
-output/temp/
+# Temporary outputs
+/output/temp/
 
 # Local machine configuration
 config_local.do
 
-# Original Paper
+# Original paper
 MacKinnon_Nielsen_Webb_2023_Cluster_Robust_Inference.pdf
 
 # LaTeX compilation files
 *.aux
 *.fdb_latexmk
 *.fls
-*.log
 *.synctex.gz
 *.out
 *.toc
@@ -31,3 +31,4 @@ MacKinnon_Nielsen_Webb_2023_Cluster_Robust_Inference.pdf
 *.snm
 *.bbl
 *.blg
+*.vrb
