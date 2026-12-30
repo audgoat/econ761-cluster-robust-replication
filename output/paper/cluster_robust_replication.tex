@@ -909,7 +909,6 @@ compares the logit and LPM estimates, with both models using the
 original controls for race and sex and fixed effects for education,
 age, year, and state.
  
-
 Let \(y_i\) indicate employment or school enrollment, \(\mathrm{MW}_i\)
 denote the minimum wage, and \(\boldsymbol{x}_i\) represent the controls and
 fixed effects. The logit model specifies
@@ -944,13 +943,17 @@ values \citep{williams_2012}.
     \widehat{\beta}_{\mathrm{MW}}\,\widehat p_i(1-\widehat p_i),
 \]
 where \(\widehat p_i\) is the fitted probability for observation \(i\).
-Both estimates are multiplied by 100 for reporting in percentage points
+Both estimates are then multiplied by 100 for reporting in percentage points
 per dollar.
 
 Following \citet{mackinnon_nielsen_webb_2025}, the logit analysis compares the conventional cluster-robust estimator \(\mathrm{CV}_1\), the exact
 cluster jackknife \(\mathrm{CV}_3\), and its linearised approximation
 \(\mathrm{CV}_{3L}\). 
+The exact jackknife estimates the standard error by dropping one cluster at a time and re-estimating the logit model after each drop. If dropping one of the clusters leads to a noticeable change in the coefficient, that cluster contributes more to the jackknife variance estimate \citep{mackinnon_nielsen_webb_2025}.
 
+The linearised version approximates the same variance estimate by using the scores and curvature from the full-sample model to evaluate how much the coefficient would change when each cluster is dropped. The score shows how the observations in a cluster pull on the fitted coefficients, while the curvature indicates how much the coefficients are likely tomove in response to that pull \citep{mackinnon_nielsen_webb_2025}.
+
+The other inference methods used are two versions of the restricted wild cluster bootstrap. When clustering by state, the classic version (WCLR-C) applies random Rademacher weights to each cluster's score assessed under the null. The score-adjusted version (WCLR-S) adjusts those scores before applying the Rademacher weights. This is a jackknife-based adjustment that accounts for each cluster's influence by approximating how much the fitted coefficients would change if that cluster were dropped \citep{mackinnon_nielsen_webb_2025}. The idea behind WCLR-S is that an influential cluster can pull the fitted model toward its own observations, which affects the score calculated for that cluster. For region clustering both versions use the six-point weights proposed by \citet{webb_2023}. In each bootstrap draw, each region receives one weight from the six possible values \(\pm\sqrt{1/2}\), \(\pm 1\), and \(\pm\sqrt{3/2}\), each with probability \(1/6\). With only nine regions, these six values give the bootstrap more possible weight combinations than the two-point Rademacher distribution.
 
 % ---------- Extension 2: Full-sample results table ----------
 
@@ -987,21 +990,14 @@ cluster jackknife \(\mathrm{CV}_3\), and its linearised approximation
 
 Panel A of \Cref{tab:extension2} shows that the two models yield similar
 estimated probability effects and standard errors. For employment, the
-LPM coefficient is \(-0.367\) percentage points per dollar and the logit
-AME is \(-0.307\). Their state-clustered standard errors are \(0.268\)
-and \(0.267\), respectively. For school enrollment, the corresponding
-estimates are \(0.221\) and \(0.217\) percentage points per dollar, with
-state-clustered standard errors of \(0.074\) and \(0.069\).
+LPM coefficient is \(-0.367\) and the logit AME is \(-0.307\) percentage points per dollar. The state-clustered standard errors are \(0.268\) and \(0.267\), respectively. For school enrolment, the corresponding estimates are \(0.221\) and \(0.217\) percentage points per dollar, with state-clustered standard errors of \(0.074\) and \(0.069\).
 
-Panel B shows that the strength of the evidence for school enrollment
-varies across inference procedures. With state clustering, the
+Panel B shows that the significance of these coefficient for school enrolment can vary depending on the inference method. At the state clustering level, the
 \(P\)-value rises from \(0.0029\) under \(\mathrm{CV}_1\) to \(0.0059\)
 under the exact jackknife and to \(0.0262\) under WCLR-S. With region
 clustering, the corresponding values are \(0.0095\), \(0.0226\), and
-\(0.0367\). The exact and linearized jackknife \(P\)-values for enrollment
-agree to four decimal places under both clustering choices. All reported
-logit tests reject the zero-coefficient null at the 5\% level for
-enrollment. The employment tests all fail to reject at that level.
+\(0.0367\). 
+
 
 The logit results preserve the main conclusion from the LPM under state
 and region clustering. The estimated association between the minimum wage
@@ -1014,23 +1010,16 @@ the employment estimates provide weaker evidence of an association.
 
 \section{Discussion}
 \label{sec:discussion}
-
-\textcolor{red}{**Maria will edit further}
-
-1-2pages
-Explain what the replication confirms, where it differs from the original
-study, and what the extensions contribute. Separate computational
-discrepancies from economically meaningful differences.
-
-Note: I'm not sure whether this section is useful. TBC
-
-ChatGPT draft for now 
-
-I’d keep the discussion to one page. Its job is to explain which findings hold up across the replication and extensions, and why the evidence for hours is more sensitive. The conclusion can then give the shorter takeaway.
-\\
-\\
-
-
+% \textcolor{red}{**Maria will edit further}
+% 1-2pages
+% Explain what the replication confirms, where it differs from the original
+% study, and what the extensions contribute. Separate computational
+% discrepancies from economically meaningful differences.
+% Note: I'm not sure whether this section is useful. TBC
+% ChatGPT draft for now 
+% I’d keep the discussion to one page. Its job is to explain which findings hold up across the replication and extensions, and why the evidence for hours is more sensitive. The conclusion can then give the shorter takeaway.
+% \\
+% \\
 The replication confirms the main finding of the minimum-wage application in \citet{mackinnon_nielsen_webb_2023}: the same coefficient estimates can support different conclusions depending on how uncertainty is estimated. The minimum-wage coefficients match the published values at the reported precision. For employment, the analytical \(P\)-value rises from \(0.0082\) under state-year clustering to \(0.1775\) under state clustering, even though the estimated coefficient is identical. The score-variance tests support allowing dependence across years within states for all three outcomes. The employment test also provides evidence in favor of region clustering, although that choice leaves only nine clusters.
  
 The computational discrepancies concern the bootstrap results. Small differences in some of the \(P\)-values in \Cref{tab:table1} are consistent with simulation variability when the bootstrap draws are randomly sampled. For the score-variance tests in \Cref{tab:table2}, the replication reproduces the test statistics and asymptotic \(P\)-values. The local bootstrap run used two draws as a computational check, so the comparison with bootstrap inference relies on the published \(P\)-values based on 99,999 draws.
@@ -1046,7 +1035,7 @@ The positive enrollment association remains statistically significant across the
 
 \section{Conclusion}
 \label{sec:conclusion}
-\textcolor{red}{**Maria will further edit this}
+% \textcolor{red}{**Maria will further edit this}
 
 This paper replicates the minimum-wage application in
 \citet{mackinnon_nielsen_webb_2023} and examines how the results change
@@ -1081,23 +1070,12 @@ from more than one inference method, helps show how sensitive the
 conclusions are to those choices.
 
 
-
 \section*{Data and Code Availability}
 
-
-The Stata code for the replication and both extensions, along with the
-generated tables and instructions for reproducing the results, is available in the
-\href{https://github.com/audgoat/econ761-cluster-robust-replication}
+The Stata code for the replication and both extensions, along with the generated tables and instructions for reproducing the results, is available in the \href{https://github.com/audgoat/econ761-cluster-robust-replication}
 {accompanying GitHub repository}. \textcolor{red}{(NOTE LINK NOT WORKING AS PRIVATE FOR NOW)}
 
-The minimum-wage data are distributed with the original replication
-package for \citet{mackinnon_nielsen_webb_2023}. Download
-\texttt{MNW-guide-datasets.zip} from the
-\href{http://qed.econ.queensu.ca/pub/faculty/mackinnon/guide/}
-{authors' replication page} and extract
-\texttt{min\_wage\_teen\_empop.csv} and
-\texttt{min\_wage\_teen\_hours2.csv} into the repository's
-\texttt{data/} directory. The data files are excluded from version control.
+The minimum-wage data are distributed with the original replication package for \citet{mackinnon_nielsen_webb_2023}. Download \texttt{MNW-guide-datasets.zip} from the \href{http://qed.econ.queensu.ca/pub/faculty/mackinnon/guide/} {authors' replication page} and extract \textt {min\_wage\_teen\_empop.csv} and \texttt{min\_wage\_teen\_hours2.csv} into the repository's \texttt{data/} directory. The data files are excluded from version control.
 
 \newpage
 \bibliographystyle{apalike}
