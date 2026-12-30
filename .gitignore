@@ -32,3 +32,19 @@ MacKinnon_Nielsen_Webb_2023_Cluster_Robust_Inference.pdf
 *.bbl
 *.blg
 *.vrb
+
+# Credentials and local environment files
+.env
+.env.*
+!.env.example
+credentials.json
+private.pem
+private.key
+id_rsa
+
+# Editor and Office temporary files
+*.swp
+~$*
+
+# Stata datasets
+*.dta
