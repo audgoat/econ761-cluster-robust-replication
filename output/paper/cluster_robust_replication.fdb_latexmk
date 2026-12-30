@@ -1,19 +1,19 @@
 # Fdb version 4
-["bibtex cluster_robust_replication"] 1798630944.5729 "cluster_robust_replication.aux" "cluster_robust_replication.bbl" "cluster_robust_replication" 1798630978.32768 0
-  "./references.bib" 1798585681.4217 4215 fad03ea01057c2e6339a1c4f2323166c ""
+["bibtex cluster_robust_replication"] 1798631528.35608 "cluster_robust_replication.aux" "cluster_robust_replication.bbl" "cluster_robust_replication" 1798631547.47395 0
+  "./references.bib" 1798631374.14805 5310 d5ddf6e86d6223135e8f34eadbe6d4d4 ""
   "/usr/local/texlive/2025/texmf-dist/bibtex/bst/base/apalike.bst" 1292289607 24635 604dafcc79f521a11ea73e506e1fbd98 ""
-  "cluster_robust_replication.aux" 1798630977.86163 12273 9f60f0839bb5a2c063b4145e30feba70 "pdflatex"
+  "cluster_robust_replication.aux" 1798631546.99924 12540 f3f08017d71067b4f23e3be7a51826ef "pdflatex"
   (generated)
   "cluster_robust_replication.bbl"
   "cluster_robust_replication.blg"
   (rewritten before read)
-["pdflatex"] 1798630976.7324 "/Users/maria/Documents/GitHub/econ761-cluster-robust-replication/output/paper/cluster_robust_replication.tex" "cluster_robust_replication.pdf" "cluster_robust_replication" 1798630978.32787 0
+["pdflatex"] 1798631545.91852 "/Users/maria/Documents/GitHub/econ761-cluster-robust-replication/output/paper/cluster_robust_replication.tex" "cluster_robust_replication.pdf" "cluster_robust_replication" 1798631547.47419 0
   "../tables/extension_table_1.tex" 1798420688.90953 2403 ee933c663705809f46864ed2448982fa ""
   "../tables/extension_table_2.tex" 1795768795.93043 1342 f78ea486dc222fba46200d5e83533d2c ""
   "../tables/table_1.tex" 1794172470.82734 2021 1039074a54b7c3a7bfc84f1d76f75c08 ""
   "../tables/table_2.tex" 1794174002.55156 1786 0da49fba5b918566ae6053f58903cd8e ""
   "../tables/table_3.tex" 1794175254.65337 1406 aa57044f269f297f5898ed5c0fa8de90 ""
-  "/Users/maria/Documents/GitHub/econ761-cluster-robust-replication/output/paper/cluster_robust_replication.tex" 1798630977.88533 53617 4d2b94ad4766c53e4f5784e6cadec517 ""
+  "/Users/maria/Documents/GitHub/econ761-cluster-robust-replication/output/paper/cluster_robust_replication.tex" 1798631545.79996 55503 9503e5103feb5ede6c5ff40345249535 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2025/texmf-dist/fonts/tfm/jknappen/ec/ecbx1000.tfm" 1136768653 3584 2d666ecf6d466d8b007246bc2f94d9da ""
@@ -184,10 +184,10 @@
   "/usr/local/texlive/2025/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1759955955 5467155 19efa205003f9ecad95fbbaa6ff24da1 ""
   "/usr/local/texlive/2025/texmf-var/web2c/pdftex/pdflatex.fmt" 1741450574 3345740 46b66fdb0378f7bf5921b5eabf1762b8 ""
   "/usr/local/texlive/2025/texmf.cnf" 1741450484 577 418a7058ec8e006d8704f60ecd22c938 ""
-  "cluster_robust_replication.aux" 1798630977.86163 12273 9f60f0839bb5a2c063b4145e30feba70 "pdflatex"
-  "cluster_robust_replication.bbl" 1798630944.70918 2595 b22bd94047a25a507bee8dc42bb1a732 "bibtex cluster_robust_replication"
-  "cluster_robust_replication.out" 1798630977.86294 3700 e4613d4afb7226f890ee47e5b28dd00b "pdflatex"
-  "cluster_robust_replication.tex" 1798630977.88533 53617 4d2b94ad4766c53e4f5784e6cadec517 ""
+  "cluster_robust_replication.aux" 1798631546.99924 12540 f3f08017d71067b4f23e3be7a51826ef "pdflatex"
+  "cluster_robust_replication.bbl" 1798631528.47956 3173 73977f9ed8c74a086c96436dbcf6be7e "bibtex cluster_robust_replication"
+  "cluster_robust_replication.out" 1798631547.00053 3700 e4613d4afb7226f890ee47e5b28dd00b "pdflatex"
+  "cluster_robust_replication.tex" 1798631545.79996 55503 9503e5103feb5ede6c5ff40345249535 ""
   (generated)
   "cluster_robust_replication.aux"
   "cluster_robust_replication.log"

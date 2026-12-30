@@ -900,7 +900,7 @@ not establish which estimator provides the most reliable inference.
 \subsection{Logit robustness check for binary outcomes}
 \label{sec:extension-logit}
 
-\textcolor{red}{**Maria will edit further}
+% \textcolor{red}{**Maria will edit further}
 
 The second extension examines whether the minimum-wage results for teenage
 employment and school enrollment are sensitive to the choice of probability
@@ -925,10 +925,12 @@ fixed effects. The logit model specifies
 \]
 The LPM coefficient gives a constant slope for the fitted probability.
 In the logit model, \(\beta_{\mathrm{MW}}\) gives the change in log-odds
+per dollar, and the probability slope depends on the fitted probability
+\citep{hellevik_2009}. In the logit model, \(\beta_{\mathrm{MW}}\) gives the change in log-odds
 per dollar, and the probability slope depends on the fitted probability.
 The average marginal effect (AME) puts the logit estimate on the same
-probability scale as the LPM coefficient. It averages the slope across
-observations at their observed covariate values:
+probability scale as the LPM coefficient. It averages the slope across observations at their observed covariate
+values \citep{williams_2012}.
 \[
     \widehat{\mathrm{AME}}_{\mathrm{MW}}
     =
@@ -974,13 +976,7 @@ by state and by region.
                 logit average marginal effect, along with their standard
                 errors, in percentage points per dollar. Both standard
                 errors are based on conventional cluster-robust covariance
-                estimates. The delta method is used to obtain the standard
-                error of the logit AME. Panel B reports \(P\)-values for
-                the null that the minimum-wage logit coefficient equals
-                zero. The bootstrap uses 99,999 draws, with Rademacher
-                weights for state clustering and Webb weights for
-                region clustering. \(N\) is the number of observations
-                and \(G\) is the number of clusters.
+                estimates. The standard error of the logit AME is obtained using the delta method \citep{oehlert_1992}. Panel B reports \(P\)-values for  the null that the minimum-wage logit coefficient equals zero. The bootstrap uses 99,999 draws, with Rademacher weights for state clustering and Webb weights for region clustering. \(N\) is the number of observations and \(G\) is the number of clusters.
             \end{tablenotes}
         \end{threeparttable}
     \end{singlespace}
@@ -1051,9 +1047,39 @@ The positive enrollment association remains statistically significant across the
 
 \section{Conclusion}
 \label{sec:conclusion}
-\textcolor{red}{**Maria will work on the conclusion}
+\textcolor{red}{**Maria will further edit this}
 
-Summarize the main findings, limitations, and lessons for empirical practice.
+This paper replicates the minimum-wage application in
+\citet{mackinnon_nielsen_webb_2023} and examines how the results change
+under two extensions. The replicated coefficients match the published
+estimates at the reported precision, while the strength of the evidence
+depends on the clustering level and inference method. The asymptotic
+score-variance tests support state-level clustering as a baseline, with
+region clustering as a sensitivity check for employment. The cluster
+diagnostics also show that the 51 state clusters contribute unevenly
+to the hours regression, yielding an effective cluster count of \(16.2\)
+for the minimum-wage coefficient.
+
+The first extension applies a two-way cluster jackknife to the original
+OLS models. The jackknife gives larger standard errors, while the
+analytical tests reach the same decisions at the \(5\%\) level as the
+conventional two-way tests. The evidence for hours worked remains
+sensitive to the inference method. Under state-and-year clustering,
+the max jackknife rejects the null at the \(5\%\) level, while the
+wild cluster restricted bootstrap fails to reject it.
+
+The second extension compares the linear probability model with logit
+for employment and school enrollment. The estimated probability effects
+and their state-clustered standard errors are similar across the two
+models. Under both state and region clustering, the results continue to
+support a positive association between the minimum wage and school
+enrollment, while the employment estimates remain imprecise.
+
+The main lesson from this application is that the choice of clustering
+level should reflect where dependence is likely to arise in the data.
+Reporting how much individual clusters contribute, along with results
+from more than one inference method, helps show how sensitive the
+conclusions are to those choices.
 
 
 
@@ -1074,6 +1100,7 @@ package for \citet{mackinnon_nielsen_webb_2023}. Download
 \texttt{min\_wage\_teen\_hours2.csv} into the repository's
 \texttt{data/} directory. The data files are excluded from version control.
 
+\newpage
 \bibliographystyle{apalike}
 \bibliography{references}
 

@@ -3,44 +3,44 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: cluster_robust_replication.aux
 The style file: apalike.bst
 Database file #1: references.bib
-You've used 10 entries,
+You've used 13 entries,
             1935 wiz_defined-function locations,
-            531 strings with 5393 characters,
-and the built_in function-call counts, 4134 in all, are:
-= -- 413
-> -- 164
-< -- 4
-+ -- 59
-- -- 54
-* -- 373
-:= -- 717
-add.period$ -- 30
-call.type$ -- 10
-change.case$ -- 77
-chr.to.int$ -- 9
-cite$ -- 10
-duplicate$ -- 144
-empty$ -- 288
-format.name$ -- 68
-if$ -- 794
+            551 strings with 5758 characters,
+and the built_in function-call counts, 5191 in all, are:
+= -- 523
+> -- 185
+< -- 7
++ -- 67
+- -- 60
+* -- 462
+:= -- 899
+add.period$ -- 39
+call.type$ -- 13
+change.case$ -- 95
+chr.to.int$ -- 12
+cite$ -- 13
+duplicate$ -- 186
+empty$ -- 374
+format.name$ -- 77
+if$ -- 999
 int.to.chr$ -- 2
 int.to.str$ -- 0
-missing$ -- 10
-newline$ -- 53
-num.names$ -- 30
-pop$ -- 58
+missing$ -- 13
+newline$ -- 68
+num.names$ -- 39
+pop$ -- 67
 preamble$ -- 1
-purify$ -- 77
+purify$ -- 95
 quote$ -- 0
-skip$ -- 109
+skip$ -- 142
 stack$ -- 0
-substring$ -- 334
-swap$ -- 15
+substring$ -- 435
+swap$ -- 18
 text.length$ -- 1
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 60
+type$ -- 78
 warning$ -- 0
-while$ -- 39
+while$ -- 51
 width$ -- 0
-write$ -- 131
+write$ -- 170
