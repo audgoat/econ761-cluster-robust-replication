@@ -963,26 +963,32 @@ The other inference methods used are two versions of the restricted wild cluster
     \label{tab:extension2}
     \small
 
-    \begin{singlespace}
-        \setlength{\tabcolsep}{3.5pt}
-        \begin{threeparttable}
-            \resizebox{\linewidth}{!}{%
-                \input{\tabdir/extension_table_2.tex}%
-            }
-
-            \begin{tablenotes}[flushleft]
-                \footnotesize
-                \item \textit{Notes.}
-                Each outcome uses the full logit estimation sample for
-                both models. Panel A reports the LPM coefficient and the
-                logit average marginal effect, along with their standard
-                errors, in percentage points per dollar. Both standard
-                errors are based on conventional cluster-robust covariance
-                estimates. The standard error of the logit AME is obtained using the delta method \citep{oehlert_1992}. Panel B reports \(P\)-values for  the null that the minimum-wage logit coefficient equals zero. The bootstrap uses 99,999 draws, with Rademacher weights for state clustering and Webb weights for region clustering. \(N\) is the number of observations and \(G\) is the number of clusters.
-            \end{tablenotes}
-        \end{threeparttable}
-    \end{singlespace}
+\begin{singlespace}
+    \setlength{\tabcolsep}{3.5pt}
+    \begin{minipage}{\linewidth}
+        \resizebox{\linewidth}{!}{%
+            \input{\tabdir/extension_table_2.tex}%
+        }\par
+        \vspace{2pt}
+        \footnotesize
+        \raggedright
+        \noindent\textit{Notes.}
+        Each outcome uses the full logit estimation sample for both
+        models. Panel A reports the LPM coefficient and the logit
+        average marginal effect, along with their standard errors,
+        in percentage points per dollar. Both standard errors are
+        based on conventional cluster-robust covariance estimates.
+        The standard error of the logit AME is obtained using the
+        delta method \citep{oehlert_1992}. Panel B reports \(P\)-values
+        for the null that the minimum-wage logit coefficient equals
+        zero. The bootstrap uses 99,999 draws, with Rademacher weights
+        for state clustering and Webb weights for region clustering.
+        \(N\) is the number of observations and \(G\) is the number
+        of clusters.
+    \end{minipage}
+\end{singlespace}
 \end{table}
+
 
 % ---------- Extension 2: Interpretation ----------
 
@@ -998,11 +1004,18 @@ under the exact jackknife and to \(0.0262\) under WCLR-S. With region
 clustering, the corresponding values are \(0.0095\), \(0.0226\), and
 \(0.0367\). 
 
+The two models therefore seem to suggest that the impact of the minimum
+wage on school enrolment is similar in size. When comparing the inference
+methods, we note that the bootstrap \(P\)-values for logit are larger than
+the analytical \(P\)-values, but the positive association remains
+statistically significant at the \(5\%\) level under both clustering
+choices.
 
-The logit results preserve the main conclusion from the LPM under state
-and region clustering. The estimated association between the minimum wage
-and school enrollment is positive and statistically significant, while
-the employment estimates provide weaker evidence of an association.
+For employment, both models give negative estimates. The LPM coefficient
+is \(-0.367\) percentage points per dollar, and the logit average marginal
+effect is \(-0.307\). The estimates seem to be statistically insignificant
+at the \(5\%\) level under both state and region clustering.
+
 
 % ============================================================
 % SECTION 5: Discussion
@@ -1010,16 +1023,7 @@ the employment estimates provide weaker evidence of an association.
 
 \section{Discussion}
 \label{sec:discussion}
-% \textcolor{red}{**Maria will edit further}
-% 1-2pages
-% Explain what the replication confirms, where it differs from the original
-% study, and what the extensions contribute. Separate computational
-% discrepancies from economically meaningful differences.
-% Note: I'm not sure whether this section is useful. TBC
-% ChatGPT draft for now 
-% I’d keep the discussion to one page. Its job is to explain which findings hold up across the replication and extensions, and why the evidence for hours is more sensitive. The conclusion can then give the shorter takeaway.
-% \\
-% \\
+
 The replication confirms the main finding of the minimum-wage application in \citet{mackinnon_nielsen_webb_2023}: the same coefficient estimates can support different conclusions depending on how uncertainty is estimated. The minimum-wage coefficients match the published values at the reported precision. For employment, the analytical \(P\)-value rises from \(0.0082\) under state-year clustering to \(0.1775\) under state clustering, even though the estimated coefficient is identical. The score-variance tests support allowing dependence across years within states for all three outcomes. The employment test also provides evidence in favor of region clustering, although that choice leaves only nine clusters.
  
 The computational discrepancies concern the bootstrap results. Small differences in some of the \(P\)-values in \Cref{tab:table1} are consistent with simulation variability when the bootstrap draws are randomly sampled. For the score-variance tests in \Cref{tab:table2}, the replication reproduces the test statistics and asymptotic \(P\)-values. The local bootstrap run used two draws as a computational check, so the comparison with bootstrap inference relies on the published \(P\)-values based on 99,999 draws.
@@ -1073,9 +1077,13 @@ conclusions are to those choices.
 \section*{Data and Code Availability}
 
 The Stata code for the replication and both extensions, along with the generated tables and instructions for reproducing the results, is available in the \href{https://github.com/audgoat/econ761-cluster-robust-replication}
-{accompanying GitHub repository}. \textcolor{red}{(NOTE LINK NOT WORKING AS PRIVATE FOR NOW)}
+{accompanying GitHub repository}. \textcolor{red}{(NOTE LINK NOT WORKING AS PRIVATE FOR NOW)} The minimum-wage data are distributed with the original replication package for \citet{mackinnon_nielsen_webb_2023}. Download
+\texttt{MNW-guide-datasets.zip} from the
+\href{http://qed.econ.queensu.ca/pub/faculty/mackinnon/guide/}{authors' replication page}
+and extract \texttt{min\_wage\_teen\_empop.csv} and
+\texttt{min\_wage\_teen\_hours2.csv} into the repository's
+\texttt{data/} directory. The data files are excluded from version control.
 
-The minimum-wage data are distributed with the original replication package for \citet{mackinnon_nielsen_webb_2023}. Download \texttt{MNW-guide-datasets.zip} from the \href{http://qed.econ.queensu.ca/pub/faculty/mackinnon/guide/} {authors' replication page} and extract \textt {min\_wage\_teen\_empop.csv} and \texttt{min\_wage\_teen\_hours2.csv} into the repository's \texttt{data/} directory. The data files are excluded from version control.
 
 \newpage
 \bibliographystyle{apalike}
