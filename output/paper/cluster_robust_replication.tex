@@ -55,14 +55,28 @@
 \maketitle
 
 \begin{abstract}
-This paper replicates the principal empirical results in
-\citet{mackinnon_nielsen_webb_2023} and evaluates their robustness to
-alternative approaches to cluster-robust inference. We document the data and
-computational workflow, compare the reproduced estimates with the published
-results, and report the findings from our extensions.
+This paper replicates the minimum-wage application of
+\citet{mackinnon_nielsen_webb_2023} and examines the 
+sensitivity of statistical inference to alternative clustering 
+structures, variance estimators, and reference distributions.
+We reproduce the original coefficient estimates and show 
+that conclusions regarding statistical significance depend 
+on the inference procedure. We then conduct two extensions. 
+First, we implement two-way cluster-jackknife inference, 
+which increases estimated standard errors without changing 
+the analytical conclusions at the 5\% significance level. 
+Second, we compare the linear probability model with a logit 
+model for the binary outcomes and obtain similar estimated 
+probability effects. Across these approaches, the association 
+between the minimum wage and school enrollment remains 
+statistically significant, while the evidence for hours worked 
+is sensitive to the inference procedure and employment 
+estimates remain imprecise under state and region clustering.
+Our findings highlight the importance of assessing the 
+robustness of statistical inference in empirical applications.
 \end{abstract}
 
-\noindent\textbf{Keywords:} cluster-robust inference; replication; wild cluster bootstrap
+\noindent\textbf{Keywords:} cluster-robust inference; replication; cluster jackknife; wild cluster bootstrap
 
 \medskip
 \noindent\textbf{JEL codes:} C12; C15; C21; C23
@@ -84,7 +98,7 @@ results, and report the findings from our extensions.
 % % and summarize the main replication and extension findings. The target article
 % % is \citet{mackinnon_nielsen_webb_2023}.
 
-In empirical settings, it is common to see certain divisions and subgroups of the data exposed to common shocks. These common shocks can often lead to correlation among regression scores within a group. Conventional OLS inference that treats these scores as independent can lead to smaller standard errors, causing researchers to overstate statistical significance Cluster-robust inference can account for the dependence that arises when observations in the same cluster experience common shocks. The choice of inference method depends on the application, including how the clusters are defined and how much they differ in size and influence on the estimates.
+In empirical settings, it is common to see certain divisions and subgroups of the data exposed to common shocks. These common shocks can often lead to correlation among regression scores within a group. Conventional OLS inference that treats these scores as independent can lead to smaller standard errors, causing researchers to overstate statistical significance. Cluster-robust inference can account for the dependence that arises when observations in the same cluster experience common shocks. The choice of inference method depends on the application, including how the clusters are defined and how much they differ in size and influence on the estimates.
 
 \citet{mackinnon_nielsen_webb_2023} illustrate this problem using a minimum-wage application. Minimum wage varies from state to state and from year to year, while certain labour market outcomes are measured for teenagers. Teenagers in the same state may face similar employment conditions, and these conditions may persist across years. As a result, regression scores may be correlated within a state across years, and the choice of clustering level can affect the estimated uncertainty. Their paper goes through the different inference methods and clustering levels that may be used. Building on that analysis, this paper asks how the evidence linking the minimum wage to weekly hours worked, employment, and school enrollment changes with the choice of clustering level, inference method, and model for the binary outcomes.
 
@@ -98,7 +112,7 @@ the score-variance statistics and the asymptotic \(P\)-values used to
 assess the clustering level. These tests support the use of state-level
 clustering as a baseline. Employment is the only outcome for which the
 state-versus-region comparison rejects state clustering at the \(5\%\)
-level.The bootstrap comparisons use \(99{,}999\) draws, with the null set to the finer clustering level. The bootstrap tests reach the same conclusions as the asymptotic tests in the sequential comparisons. At the \(5\%\) level, both support state-level clustering for hours worked and school enrollment and reject state clustering in favor of region clustering for employment. At the state level, the replication confirms the authors' finding that clusters contribute unevenly to the estimation of the minimum-wage coefficient in the hours regression, yielding an effective cluster count of \(16.2\).
+level. The bootstrap comparisons use \(99{,}999\) draws, with the null set to the finer clustering level. The bootstrap tests reach the same conclusions as the asymptotic tests in the sequential comparisons. At the \(5\%\) level, both support state-level clustering for hours worked and school enrollment and reject state clustering in favor of region clustering for employment. At the state level, the replication confirms the authors' finding that clusters contribute unevenly to the estimation of the minimum-wage coefficient in the hours regression, yielding an effective cluster count of \(16.2\).
 
 % To extend these findings, the first extension looks at the implications of applying a two-way cluster jackknife to the original OLS models. The second extension assesses whether using a nonlinear model such as logit changes the estimated probability effects or the resulting inference for employment and school enrollment.
 
@@ -164,9 +178,8 @@ The true score for cluster $g$ is defined as:
 \end{equation}
 
 where $X_g$ and $u_g$ denote the regressors and disturbances 
-associated with cluster $g$. The score captures the joint 
-contribution of a cluster's regressors and disturbances to 
-the OLS estimation error.
+associated with cluster $g$, and $x_i$ is the vector of 
+regressors for observation $i$.
 
 We can express the OLS estimation error in terms of the scores:
 \begin{equation}
@@ -322,11 +335,14 @@ where $N_g$ is the number of observations in cluster $g$.
 
 The transformation $M_{gg}^{-1}$ adjusts the residuals for 
 cluster leverage, aiming to provide a better approximation of 
-the true scores. 
+the true scores. Also, when cluster-specific fixed effects are present, additional 
+care is required to account for potentially singular matrices 
+\citep{mackinnon_nielsen_webb_summclust_2023}.
 
 Although CV$_3$ aims to improve finite-sample inference, it 
 does not guarantee reliable inference when the number of 
-clusters is small or cluster heterogeneity is substantial.
+clusters is small or cluster heterogeneity is substantial. 
+
 
 We can also express CV$_3$ using its jackknife representation:
 \begin{equation}
@@ -348,9 +364,9 @@ provides the foundation for our first extension, presented in
 \label{sec:two-way-theory}
 
 One-way clustering may be insufficient when there are multiple
-sources of dependence. Two-way clustering allows for dependence 
-between observations within clusters along two different dimensions
-simultaneously. Following \citet{cameron_gelbach_miller_2011}, 
+sources of dependence.Two-way clustering allows for dependence between observations 
+that share a cluster in either of the two clustering dimensions. 
+Following \citet{cameron_gelbach_miller_2011}, 
 the conventional two-way 
 cluster-robust variance estimator can be defined as:
 
@@ -365,9 +381,9 @@ cluster-robust variance estimator can be defined as:
 where $G$ and $H$ denote the two clustering dimensions, and $I$ denotes their
 intersection. Each component is computed using the one-way CV$_1$ estimator defined
 in \Cref{eq:cv1}, with its respective clustering dimension and finite-sample 
-correction factor. We substract the intersection component to avoid double counting
-the contribution of observations that belong to the same cluster in both dimensions. 
-
+correction factor. We subtract the intersection component to avoid double 
+counting covariance terms associated with observations that 
+share a cluster in both dimensions.
 
 \subsection{Hypothesis testing and bootstrap inference}
 \label{sec:testing}
@@ -479,7 +495,7 @@ such as the cluster jackknife and the wild cluster bootstrap.
 
 To illustrate how different choices can impact the statistical significance of the estimates, we use the same 
 empirical application as \citet{mackinnon_nielsen_webb_2023}, and examine the relationship 
-between minimum wages and teennagers' outcomes. The outcomes of interest are the usual hours worked per week
+between minimum wages and teenagers' outcomes. The outcomes of interest are the usual hours worked per week
 among employed teenagers, and two binary variables denoting employment status and student status. 
 
 Individual-level data are from the American Community Survey, covering 2005-2019, and the minimum-wage data
@@ -513,23 +529,21 @@ changing the variance estimator, clustering level, or reference distribution.
 \subsection{Replication results}
 \label{sec:replication-results}
 
-This section reproduces the main empirical results. For all replicated results, we use the 
-original datasets provided in the replication package. 
 
 \subsubsection{Minimum-wage estimates}
 
 \Cref{tab:table1} reports the replicated minimum-wage coefficients and inference
 results for hours worked, employment, and school enrollment. There are no major discrepancies between 
-our replication and the results of \citet{mackinnon_nielsen_webb_2023}, with minor differences
-in bootstrap p-values consistent with simulation variability.  
+our replication and the results of \citet{mackinnon_nielsen_webb_2023}, with only minor differences
+in bootstrap \(P\)-values consistent with simulation variability.  
 
 For each outcome, we first estimate the original OLS specification with heteroskedasticity-robust standard errors
-and use the standard normal distribution to obtain the p-value. We then compute CV$_1$ and CV$_3$ 
-t-statistics and p-values using Student's $t$ distribution under different one-way clustering levels. 
-We also compute the wild cluster restricted bootstrap p-values
+and use the standard normal distribution to obtain the \(P\)-value. We then compute CV$_1$ and CV$_3$ 
+t-statistics and \(P\)-values using Student's $t$ distribution under different one-way clustering levels. 
+We also compute the wild cluster restricted bootstrap \(P\)-values
 using the Stata package \texttt{boottest} developed by
 \citet{roodman_et_al_2019}. Lastly, we compute CV$_1$ 
-t-statistics, analytical p-values, and WCR bootstrap p-values under two-way clustering. 
+t-statistics, analytical \(P\)-values, and WCR bootstrap \(P\)-values under two-way clustering. 
 
 We follow \citet{mackinnon_nielsen_webb_2023}'s choice of bootstrap weights, using Webb weights when 
 bootstrapping by region and Rademacher weights otherwise. 
@@ -581,37 +595,37 @@ dependence across states within the same region. Two-way clustering allows for
  dependence along both the geographical and temporal dimensions. 
 
 All estimates are statistically significant when no clustering is used. In this application, moving to 
-coarser one-way clustering levels generally reduces statistical significance. Reporting p-values across 
+coarser one-way clustering levels generally reduces statistical significance. Reporting \(P\)-values across 
 different clustering levels is not sufficient to conclude which level is preferable. 
 \Cref{sec:score} aims to provide guidance on this question.  
 
-For instance, using CV$_1$, the p-value associated with employment increases from 0.0082 to 0.1775 when moving
+For instance, using CV$_1$, the \(P\)-value associated with employment increases from 0.0082 to 0.1775 when moving
 from state-year to state clustering. This highlights the importance of accounting for potential dependence across
 years within states. In contrast, the coefficient for student status remains statistically significant at the
-5 \% level across all clustering levels considered.
+5\% level across all clustering levels considered.
 
 \textbf{Variance estimator.}
 \Cref{sec:variance_estimators} introduces the different variance estimators used in \Cref{tab:table1}, along with 
-their respective limitations. Holding the clustering level fixed, we can see that the analytical p-value
+their respective limitations. Holding the clustering level fixed, we can see that the analytical \(P\)-value
 differs depending on the choice of variance estimator. In this specific context, the choice between 
-CV$_1$ and CV$_3$ does not modify the statistical conclusions at the 5 \% significance level, although 
+CV$_1$ and CV$_3$ does not modify the statistical conclusions at the 5\% significance level, although 
 it could in other applications. 
 \Cref{tab:table3} provides further insights into the potential limitations of conventional variance estimators 
 in this application.   
 
-For hours worked under state clustering, moving from CV$_1$ to CV$_3$ increases the analytical p-value from 
+For hours worked under state clustering, moving from CV$_1$ to CV$_3$ increases the analytical \(P\)-value from 
 0.0170 to 0.0261. Since both estimators rely on the same reference distribution, this difference is entirely
 attributable to the change in the estimated variance. 
 
 \textbf{Reference distribution.}
-As for the reference distribution, \Cref{tab:table1} shows that the p-values obtained through the wild cluster 
-restricted bootstrap are generally higher than those obtained using the Student's $t$ distribution. The choice
-of reference distribution is particularly consequential for hours worked under state and yeat clustering.
-While the analytical p-value of 0.0245 leads to rejection of the null hypothesis at the 5 \% level, the 
-WCR bootstrap p-value of 0.1281 does not. Both procedures rely on the same observed t-statistics.
+As for the reference distribution, \Cref{tab:table1} shows that the \(P\)-values obtained through the wild cluster 
+restricted bootstrap are generally higher than those obtained using Student's $t$ distribution. The choice
+of reference distribution is particularly consequential for hours worked under state and year clustering.
+While the analytical \(P\)-value of 0.0245 leads to rejection of the null hypothesis at the 5\% level, the 
+WCR bootstrap \(P\)-value of 0.1281 does not. Both procedures rely on the same observed t-statistic.
 
 \Cref{sec:testing} provides details on the differences between the two approaches. 
-Practitionners should report both analytical and bootstrap p-values
+Practitioners should report both analytical and bootstrap \(P\)-values
 to assess the robustness of inference to the choice of reference distribution. 
 
 \subsubsection{Score-variance tests for the level of clustering}
@@ -672,7 +686,7 @@ level. Similarly, the wild bootstrap estimates the same probability using draws 
   \end{singlespace}
 \end{table}
 
-The tests start by comparing no clustering with the coarser state-year clustering level. Across both inference methods and all three outcomes, the finer level is rejected at the \(5\%\) level. The same is observed when state-year clustering is compared with the coarser state level. For example, when state-year clustering is compared with state clustering for hours worked, the test statistic is \(\widehat{\tau}=2.2800\) and the asymptotic \(P\)-value. is \(0.0113\). 
+The tests start by comparing no clustering with the coarser state-year clustering level. Across both inference methods and all three outcomes, the finer level is rejected at the \(5\%\) level. The same is observed when state-year clustering is compared with the coarser state level. For example, when state-year clustering is compared with state clustering for hours worked, the test statistic is \(\widehat{\tau}=2.2800\) and the asymptotic \(P\)-value is \(0.0113\). 
 
 When testing state clustering against region clustering, we can see that
 the conclusions differ across outcomes. For hours worked and school
@@ -686,7 +700,7 @@ for this model. Since the null that the difference in variances is zero
 was rejected for employment, including regional clustering as a
 sensitivity check for employment may be relevant. Beyond these tests,
 it is important to note that state-level clustering gives 51 clusters,
-while regional clustering gives provides nine. \citet{mackinnon_nielsen_webb_2023} argue that a smaller number of clusters introduces challenges for inference, so it may be reasonable to use state-level clustering even for employment.
+while regional clustering provides nine. \citet{mackinnon_nielsen_webb_2023} argue that a smaller number of clusters introduces challenges for inference, so it may be reasonable to use state-level clustering even for employment.
 
 \subsubsection{Cluster heterogeneity and effective cluster counts}
 
@@ -727,9 +741,10 @@ the effective number of clusters is only 16.2 for hours worked and 13.1 for
 employment and student status, compared to 51 actual clusters. Moreover, even though
 the cluster size is homogeneous when clustering by year, the effective number 
 of clusters is less than half the actual number. 
-These findings suggest that cluster size and 
-the nominal number of clusters alone are insufficient to assess 
-the reliability of inference.
+These findings suggest that cluster size and the nominal 
+number of clusters alone are insufficient to assess the 
+reliability of inference, motivating the use of alternative 
+procedures that account for cluster heterogeneity.
 
 % ============================================================
 % SECTION 4: Extensions
@@ -789,7 +804,7 @@ where $\widehat{V}_J^{JK}$ denotes the jackknife covariance matrix
 estimator for clustering dimension $J \in \{G,H,I\}$. 
 
 In finite samples, the intersection component may be large relative to the other two
-components, such that substracting it results in a very small or even negative variance
+components, such that subtracting it results in a very small or even negative variance
 estimate. The authors recommend using the maximum procedure as a safeguard
 against small variance estimates. The idea is to select the 
 largest variance estimate among the three-term cluster-jackknife estimator and the 
@@ -828,8 +843,8 @@ use the same reference distribution and coefficient estimates, such that
 only the variance estimator changes. Comparing \(\mathrm{CV}_1^{(3)}\) with
 \(\mathrm{CV}_3^{(3)}\) isolates the jackknife adjustment, while comparing
 \(\mathrm{CV}_3^{(3)}\) with \(\mathrm{CV}_3^{(\max)}\) isolates the
-additional effect of the maximum procedure. The WCR column
-allows us to compare these results with bootstrap inference.
+additional effect of the maximum procedure. The WCR column provides a benchmark based on the conventional 
+two-way CV$_1$ statistic and a bootstrap reference distribution.
 
 \begin{table}[H]
     \centering
@@ -862,7 +877,7 @@ ${}^{***}P<0.01$, ${}^{**}P<0.05$, ${}^{*}P<0.10$.
     \end{singlespace}
 \end{table}
 
-The jackknife adjustment increases the p-values for all outcomes under
+The jackknife adjustment increases the \(P\)-values for all outcomes under
 the two clustering specifications considered. However, in this empirical application, 
 it does not change the statistical conclusions at the 5\% 
 significance level.
@@ -871,8 +886,8 @@ For hours worked, the maximum procedure does not further increase
 the estimated variance, since the \(\mathrm{CV}_3^{(3)}\) estimate is 
 already the largest under both clustering specifications. However,
 for employment and student status, \(\mathrm{CV}_3^{(\max)}\) yields
-larger variance estimates and, consequently, largerp-values.
-Under state-and-year clustering, the p-value for the student 
+larger variance estimates and, consequently, larger \(P\)-values.
+Under state-and-year clustering, the \(P\)-value for the student 
 outcome increases from 0.0039 to 0.0043 with the jackknife adjustment,
 and to 0.0145 with the maximum procedure. Most of the increase 
 therefore comes from the maximum procedure rather than the 
@@ -954,7 +969,7 @@ cluster jackknife \(\mathrm{CV}_3\), and its linearised approximation
 \(\mathrm{CV}_{3L}\). 
 The exact jackknife estimates the standard error by dropping one cluster at a time and re-estimating the logit model after each drop. If dropping one of the clusters leads to a noticeable change in the coefficient, that cluster contributes more to the jackknife variance estimate \citep{mackinnon_nielsen_webb_2025}.
 
-The linearised version approximates the same variance estimate by using the scores and curvature from the full-sample model to evaluate how much the coefficient would change when each cluster is dropped. The score shows how the observations in a cluster pull on the fitted coefficients, while the curvature indicates how much the coefficients are likely tomove in response to that pull \citep{mackinnon_nielsen_webb_2025}.
+The linearised version approximates the same variance estimate by using the scores and curvature from the full-sample model to evaluate how much the coefficient would change when each cluster is dropped. The score shows how the observations in a cluster pull on the fitted coefficients, while the curvature indicates how much the coefficients are likely to move in response to that pull \citep{mackinnon_nielsen_webb_2025}.
 
 The other inference methods used are two versions of the restricted wild cluster bootstrap. When clustering by state, the classic version (WCLR-C) applies random Rademacher weights to each cluster's score assessed under the null. The score-adjusted version (WCLR-S) adjusts those scores before applying the Rademacher weights. This is a jackknife-based adjustment that accounts for each cluster's influence by approximating how much the fitted coefficients would change if that cluster were dropped \citep{mackinnon_nielsen_webb_2025}. The idea behind WCLR-S is that an influential cluster can pull the fitted model toward its own observations, which affects the score calculated for that cluster. For region clustering both versions use the six-point weights proposed by \citet{webb_2023}. In each bootstrap draw, each region receives one weight from the six possible values \(\pm\sqrt{1/2}\), \(\pm 1\), and \(\pm\sqrt{3/2}\), each with probability \(1/6\). With only nine regions, these six values give the bootstrap more possible weight combinations than the two-point Rademacher distribution.
 
@@ -999,16 +1014,16 @@ The other inference methods used are two versions of the restricted wild cluster
 
 Panel A of \Cref{tab:extension2} shows that the two models yield similar
 estimated probability effects and standard errors. For employment, the
-LPM coefficient is \(-0.367\) and the logit AME is \(-0.307\) percentage points per dollar. The state-clustered standard errors are \(0.268\) and \(0.267\), respectively. For school enrolment, the corresponding estimates are \(0.221\) and \(0.217\) percentage points per dollar, with state-clustered standard errors of \(0.074\) and \(0.069\).
+LPM coefficient is \(-0.367\) and the logit AME is \(-0.307\) percentage points per dollar. The state-clustered standard errors are \(0.268\) and \(0.267\), respectively. For school enrollment, the corresponding estimates are \(0.221\) and \(0.217\) percentage points per dollar, with state-clustered standard errors of \(0.074\) and \(0.069\).
 
-Panel B shows that the significance of these coefficient for school enrolment can vary depending on the inference method. At the state clustering level, the
+Panel B shows that the significance of these coefficients for school enrollment can vary depending on the inference method. At the state clustering level, the
 \(P\)-value rises from \(0.0029\) under \(\mathrm{CV}_1\) to \(0.0059\)
 under the exact jackknife and to \(0.0262\) under WCLR-S. With region
 clustering, the corresponding values are \(0.0095\), \(0.0226\), and
 \(0.0367\). 
 
 The two models therefore seem to suggest that the impact of the minimum
-wage on school enrolment is similar in size. When comparing the inference
+wage on school enrollment is similar in size. When comparing the inference
 methods, we note that the bootstrap \(P\)-values for logit are larger than
 the analytical \(P\)-values, but the positive association remains
 statistically significant at the \(5\%\) level under both clustering
